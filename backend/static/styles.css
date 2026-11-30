@@ -283,3 +283,13 @@ button.part.open { border-color: var(--jacaranda); background: #fbfaff; }
 .sim-wrap { position: relative; width: 100%; aspect-ratio: 16 / 10; margin-top: 12px; border-radius: var(--r-md); overflow: hidden; background: #000; }
 .sim-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .tryit-opt:disabled { opacity: 1; color: var(--ink); } .tryit-opt:disabled:not(.correct) { opacity: .55; }
+
+/* ---------- learning plan ---------- */
+.plan-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.plan-item { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; font: inherit; cursor: pointer;
+  background: #fff; border: 2px solid var(--line); border-radius: var(--r-md); padding: 10px 14px; }
+.plan-item:hover { border-color: var(--jacaranda); }
+.plan-item.now { border-color: var(--sun); background: var(--sun-soft); }
+.plan-ico { font-size: 22px; flex: none; }
+.plan-txt { flex: 1; min-width: 0; }
+.plan-go { font-weight: 800; color: var(--jacaranda); flex: none; }

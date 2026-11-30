@@ -202,3 +202,15 @@ def test_teacher_class_stats(client):
     assert k["spotlight"]["top_mastery"]["is_simulated"] == 1
     assert set(k["strand_mastery"]) <= {"Scientific Investigation", "Mixtures, Elements and Compounds",
                                         "Living Things and their Environment", "Force and Energy"}
+
+
+def test_plan_lists_every_weak_topic_not_just_one(client):
+    h = login(client, "brian")
+    onboard(client, h, grade=7)
+    qs = client.get("/api/student/diagnostic", headers=h).json()
+    r = client.post("/api/student/diagnostic", json={"answers": {q["id"]: None for q in qs}}, headers=h).json()
+    weak = {x["outcome_id"].rsplit("-", 1)[0] for x in r["results"] if not x["correct"]}
+    planned = {p["sub_strand_id"] for p in r["plan"]}
+    assert len(weak) > 1 and len(r["plan"]) > 1
+    assert r["plan"][0]["sub_strand_id"] == r["recommendation"]["sub_strand_id"]
+    assert weak <= planned  # every topic the learner missed is in the plan

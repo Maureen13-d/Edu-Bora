@@ -142,3 +142,11 @@
 - Build an Atom was not mapped to IS-G9-1.1 because it shows the periodic table, which KICD lists as out of scope.
 - PhET licence: historical HTML simulations are CC BY 4.0 with attribution shown next to the simulation; terms for versions published after 29 March 2026 must be checked before a public launch.
 - Old lessons stay in the library (reuse-first), so reset the database (or reject old lessons) to see the new format.
+
+## 2026-11-30 21:00 — Full learning plan instead of one next topic
+**Why:** after the check-in quiz the learner only saw one topic to work on, even when they missed several.
+
+**Changes**
+- `learning.plan()`: every topic that needs work, in order: teacher assignments, weak topics (weakest first, each preceded by a weak foundation topic it builds on), topics to practise, topics the learner said are hard, then new topics. `recommend()` is now the first item of the plan, so the two always agree.
+- `plan` is returned by the diagnostic, progress and quiz endpoints; shown as "Your learning plan" after the check-in and "My learning plan" on the home page.
+- Picture cards: cards with nothing to reveal are plain labels; sample content only draws a diagram when the scope is a real short list.

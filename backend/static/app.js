@@ -200,6 +200,7 @@ async function viewStudentHome() {
     <div class="home-grid">
       <div>
         ${recCard(rec)}
+        ${planHtml(p.plan)}
         ${Object.entries(byStrand).map(([strand, ts]) => { const [emo, soft] = strandMeta(strand); return `
           <div class="strand-head"><span class="badge" style="background:${soft}">${emo}</span><h2>${esc(strand)}</h2></div>
           <div class="grid">${ts.map(t => `
@@ -229,6 +230,7 @@ async function viewStudentHome() {
       </aside>
     </div>`;
   bindRec(rec);
+  bindPlan($app);
   $app.querySelectorAll(".topic").forEach(c => { c.onclick = () => go("lesson", { id: c.dataset.id }); c.onkeydown = e => { if (e.key === "Enter") c.click(); }; });
   document.getElementById("edit-profile").onclick = () => viewOnboarding(me.profile);
   if (st.total_minutes > 0) {
@@ -250,6 +252,19 @@ function recCard(rec) {
       ${rec.focus?.length ? `<div class="muted small" style="margin-top:6px">Focus on: ${rec.focus.map(f => esc(f.text)).join("; ")}</div>` : ""}
     </div><button class="btn sun" id="rec-go">Let's go (${esc(rec.level)})</button></div></div>`;
 }
+const PLAN_ICON = { assigned: "📌", review_prerequisite: "🧱", restudy: "🔁", practise: "💪", start: "🚀" };
+function planHtml(plan, title = "My learning plan") {
+  const rest = (plan || []);
+  if (rest.length < 2) return "";
+  return `<div class="card plan"><h3>${esc(title)}</h3>
+    <p class="muted small" style="margin:0 0 8px">Every topic to work on, in the best order. Topics that others build on come first.</p>
+    <ol class="plan-list">${rest.map((r, i) => `<li><button class="plan-item ${i === 0 ? "now" : ""}" data-id="${r.sub_strand_id}" data-level="${esc(r.level)}">
+      <span class="plan-ico">${PLAN_ICON[r.action] || "•"}</span>
+      <span class="plan-txt"><b>${esc(r.title)}</b>${r.grade ? ` <span class="muted small">Grade ${r.grade}</span>` : ""}<br>
+        <span class="small">${esc(r.action === "review_prerequisite" ? `Foundation for ${r.for_topic || "a weak topic"}` : r.reason)}</span></span>
+      <span class="plan-go">${i === 0 ? "Start" : "Open"} ›</span></button></li>`).join("")}</ol></div>`;
+}
+function bindPlan(root) { root.querySelectorAll(".plan-item").forEach(b => b.onclick = () => go("lesson", { id: b.dataset.id, level: b.dataset.level })); }
 function bindRec(rec) { const b = document.getElementById("rec-go"); if (b) b.onclick = () => go("lesson", { id: rec.sub_strand_id, level: rec.level }); }
 
 async function viewOnboarding(existing) {
@@ -323,8 +338,9 @@ async function viewDiagnostic() {
       $app.innerHTML = `<div class="card wizard">
         <h1>You got ${r.score} of ${r.total} ✨</h1><p class="muted">Here's where you start. Topics you missed get simpler explanations first.</p>
         ${r.results.map(x => `<div class="row spread" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>${esc(x.topic)}</span><span class="pill ${x.correct ? "EE" : "AE"}">${x.correct ? "Got it" : "Let's work on it"}</span></div>`).join("")}
-        <div style="margin-top:14px">${recCard(r.recommendation)}</div><button class="btn secondary" onclick="go('home')">Go to my home page</button></div>`;
+        <div style="margin-top:14px">${planHtml(r.plan, "Your learning plan") || recCard(r.recommendation)}</div><button class="btn secondary" onclick="go('home')">Go to my home page</button></div>`;
       bindRec(r.recommendation);
+      bindPlan($app);
     } catch (e) { toast(e.message); }
   };
 }

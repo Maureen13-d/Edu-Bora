@@ -249,7 +249,8 @@ def submit_diagnostic(body: DiagnosticIn, user: dict = Depends(auth.require_stud
     conn.commit()
     return {"score": sum(r["correct"] for r in results), "total": len(results),
             "results": [r | {"topic": get_kb().get(r["outcome_id"].rsplit("-", 1)[0]).title} for r in results],
-            "recommendation": learning.recommend(user["id"], p["grade"], p["difficult_topics"])}
+            "recommendation": learning.recommend(user["id"], p["grade"], p["difficult_topics"]),
+            "plan": learning.plan(user["id"], p["grade"], p["difficult_topics"])}
 
 
 @app.get("/api/student/progress")
@@ -266,7 +267,8 @@ def progress(user: dict = Depends(auth.require_student)):
         "SELECT id, sub_strand_id, kind, score, total, created_at FROM attempts WHERE user_id=? ORDER BY id DESC LIMIT 10",
         (user["id"],))]
     return {"profile": p, "topics": topics, "recent_attempts": attempts, "study": study.summary(user["id"]),
-            "recommendation": learning.recommend(user["id"], p["grade"], p["difficult_topics"])}
+            "recommendation": learning.recommend(user["id"], p["grade"], p["difficult_topics"]),
+            "plan": learning.plan(user["id"], p["grade"], p["difficult_topics"])}
 
 
 @app.get("/api/student/lesson/{sub_strand_id}")
@@ -326,7 +328,8 @@ def submit_quiz(resource_id: int, body: AnswersIn, user: dict = Depends(auth.req
     after = learning.sub_strand_mastery(user["id"]).get(r["sub_strand_id"])
     return {"score": sum(x["correct"] for x in results), "total": len(results), "results": results,
             "mastery_before": before, "mastery_after": after, "band": learning.band(after),
-            "recommendation": learning.recommend(user["id"], p["grade"], p["difficult_topics"])}
+            "recommendation": learning.recommend(user["id"], p["grade"], p["difficult_topics"]),
+            "plan": learning.plan(user["id"], p["grade"], p["difficult_topics"])}
 
 
 @app.post("/api/student/study/start")

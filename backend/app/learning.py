@@ -100,48 +100,57 @@ def weakest_outcomes(user_id: int, sub_strand_id: str, n: int = 2) -> list[dict]
     return [{"id": o["id"], "text": o["text"], "mastery": m} for m, o in sorted(scored, key=lambda x: x[0])[:n]]
 
 
-def recommend(user_id: int, grade: int, difficult_topics: list[str] | None = None) -> dict:
+def plan(user_id: int, grade: int, difficult_topics: list[str] | None = None, limit: int = 12) -> list[dict]:
+    """Every topic that needs work, in the order to study it:
+    teacher assignments, then weak topics (weakest first, each preceded by a weak foundation topic it
+    builds on), then topics to practise, then topics the learner finds hard, then new topics."""
     kb = get_kb()
     conn = get_conn()
-    a = conn.execute(
-        "SELECT * FROM assignments WHERE student_id=? AND status='open' ORDER BY id DESC LIMIT 1", (user_id,)
-    ).fetchone()
-    if a is not None:
-        s = kb.get(a["sub_strand_id"])
-        return _rec("assigned", s, "Your teacher assigned this" + (f": {a['note']}" if a["note"] else "."),
-                    level_for(sub_strand_mastery(user_id).get(s.id)), assignment_id=a["id"])
-
     mastery = sub_strand_mastery(user_id)
     in_grade = sorted(kb.by_grade(grade), key=lambda s: s.id)
-    started = [(mastery[s.id], s) for s in in_grade if s.id in mastery]
+    items: list[dict] = []
+    seen: set[str] = set()
 
-    weak = sorted([x for x in started if x[0] < 0.6], key=lambda x: x[0])
-    if weak:
-        m, s = weak[0]
+    def add(item: dict) -> None:
+        if item["sub_strand_id"] not in seen:
+            seen.add(item["sub_strand_id"])
+            items.append(item)
+
+    for a in conn.execute("SELECT * FROM assignments WHERE student_id=? AND status='open' ORDER BY id DESC", (user_id,)):
+        s = kb.get(a["sub_strand_id"])
+        add(_rec("assigned", s, "Your teacher assigned this" + (f": {a['note']}" if a["note"] else "."),
+                 level_for(mastery.get(s.id)), assignment_id=a["id"]))
+
+    started = [(mastery[s.id], s) for s in in_grade if s.id in mastery]
+    for m, s in sorted([x for x in started if x[0] < 0.6], key=lambda x: x[0]):
         for pre_id in kb.prerequisites_of(s.id, hard_only=True):
             pm = mastery.get(pre_id)
             if pm is None or pm < 0.6:
                 pre = kb.get(pre_id)
-                return _rec("review_prerequisite", pre,
-                            f"You are at {band(m)['label'].lower()} on {s.title}. It builds on "
-                            f"{pre.title} (Grade {pre.grade}), so strengthening that first will help.",
-                            level_for(pm))
-        return _rec("restudy", s, f"You are at {band(m)['label'].lower()} on this topic. "
-                    "Here is a simpler version with new examples.", "foundation",
-                    focus=weakest_outcomes(user_id, s.id))
-
-    practise = sorted([x for x in started if x[0] < 0.8], key=lambda x: x[0])
-    if practise:
-        m, s = practise[0]
-        return _rec("practise", s, "You meet expectations here. One more round will push you to exceeding.",
-                    "core", focus=weakest_outcomes(user_id, s.id))
-
+                add(_rec("review_prerequisite", pre,
+                         f"You are at {band(m)['label'].lower()} on {s.title}. It builds on "
+                         f"{pre.title} (Grade {pre.grade}), so strengthening that first will help.",
+                         level_for(pm), for_topic=s.title))
+        add(_rec("restudy", s, f"You are at {band(m)['label'].lower()} on this topic. "
+                 "Here is a simpler version with new examples.", "foundation",
+                 focus=weakest_outcomes(user_id, s.id)))
+    for m, s in sorted([x for x in started if 0.6 <= x[0] < 0.8], key=lambda x: x[0]):
+        add(_rec("practise", s, "You meet expectations here. One more round will push you to exceeding.",
+                 "core", focus=weakest_outcomes(user_id, s.id)))
     for s in in_grade:
         if s.id not in mastery and s.id in (difficult_topics or []) and not kb.is_restricted(s.id):
-            return _rec("start", s, "You said you find this topic hard, so let's tackle it with support.", "foundation")
+            add(_rec("start", s, "You said you find this topic hard, so let's tackle it with support.", "foundation"))
     for s in in_grade:
         if s.id not in mastery and not kb.is_restricted(s.id):
-            return _rec("start", s, "Next topic in your Grade %d plan." % grade, "core")
+            add(_rec("start", s, "Next topic in your Grade %d plan." % grade, "core"))
+    return items[:limit]
+
+
+def recommend(user_id: int, grade: int, difficult_topics: list[str] | None = None) -> dict:
+    """The single next step: the first item of the plan."""
+    items = plan(user_id, grade, difficult_topics, limit=1)
+    if items:
+        return items[0]
     return {"action": "complete", "reason": f"You have worked through all Grade {grade} topics. Great work!"}
 
 

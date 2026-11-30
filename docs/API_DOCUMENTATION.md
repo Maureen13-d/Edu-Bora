@@ -24,7 +24,7 @@ All JSON. Authenticated calls send `Authorization: Bearer <token>` from `/api/au
 | POST | /api/student/profile | `{grade, interests[1–3], avatar, language, difficult_topics[]}`. The first interest is the default for lessons. `interest` (single) is still accepted |
 | GET | /api/student/diagnostic | One question per topic in the grade (no answers sent) |
 | POST | /api/student/diagnostic | `{answers: {question_id: option_index}}` → results + recommendation |
-| GET | /api/student/progress | Mastery per topic, recent attempts, recommendation, `study` (total minutes, minutes per strand, top topics, 16-week calendar, sessions this month, streak) |
+| GET | /api/student/progress | Mastery per topic, recent attempts, recommendation, `plan` (every topic to work on, in order), `study` (total minutes, minutes per strand, top topics, 16-week calendar, sessions this month, streak) |
 | GET | /api/student/lesson/{sub_strand_id}?level=&interest= | Reused or newly generated lesson pack (quiz answers removed; each step's `try_it` keeps its answer, as it is practice marked in the browser); `interest` must be one of the learner's interests; `simulation` is a PhET simulation for the topic or null |
 | POST | /api/student/study/start | `{sub_strand_id, resource_id}` → `{session_id}`: starts timing a lesson |
 | POST | /api/student/study/{session_id} | `{seconds}` adds visible time (max 120 s per call, 3 h per session) |
