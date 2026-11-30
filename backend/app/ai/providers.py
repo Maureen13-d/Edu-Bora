@@ -185,6 +185,9 @@ def authored_lesson(sub_strand_id: str) -> dict | None:
         order = list(range(len(q["options"])))
         random.Random(key).shuffle(order)
         q["options"], q["answer_index"] = [q["options"][i] for i in order], order.index(q["answer_index"])
+        for k in ("feedback", "option_feedback"):
+            if isinstance(q.get(k), list) and len(q[k]) == len(order):
+                q[k] = [q[k][i] for i in order]
 
     for i, q in enumerate(pack["quiz"]):
         shuffle(q, f"{sub_strand_id}-quiz-{i}")

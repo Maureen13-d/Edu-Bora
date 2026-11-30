@@ -29,6 +29,7 @@ All JSON. Authenticated calls send `Authorization: Bearer <token>` from `/api/au
 | POST | /api/student/study/start | `{sub_strand_id, resource_id}` → `{session_id}`: starts timing a lesson |
 | POST | /api/student/study/{session_id} | `{seconds}` adds visible time (max 120 s per call, 3 h per session) |
 | GET | /api/student/sign-ready/{resource_id} | Plain-language + pictures version; approved only (404 otherwise). The lesson response carries `sign_ready_id` when one is approved |
+| POST | /api/student/practice/{resource_id} | `{step, attempts}` from a quick check → small mastery update with partial credit; returns the learner's `pattern` |
 | POST | /api/student/quiz/{resource_id} | `{answers: [option_index]}` → per-question feedback, mastery before/after, recommendation |
 
 ## Teacher

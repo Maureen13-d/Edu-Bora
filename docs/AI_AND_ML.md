@@ -27,3 +27,8 @@ One interface, chosen by `LLM_PROVIDER`: `gemini`, `anthropic`, `openai_compatib
 - Kiswahili output quality depends on the provider and is untested.
 - The question bank (78 items) is hand-written and needs teacher review.
 - The mastery weights are reasonable defaults, not tuned on real learners.
+
+## Learner model (rules, explainable)
+- Mastery per outcome moves with quizzes (weight 0.4) and with every quick check (weight 0.15, partial credit 1 / 0.5 / 0.25 by attempts).
+- Pattern = first-try rate over the last 20 quick checks: below 50% → lessons one level simpler; 85%+ with mastery ≥ 0.7 → stretch.
+- Wrong answers are explained from the option chosen (AI-written per-option feedback, validated for length) and lead back to the one step that teaches that outcome.

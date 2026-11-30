@@ -74,6 +74,15 @@ CREATE TABLE IF NOT EXISTS attempts (
     is_simulated INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS practice_events (
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id),
+    resource_id INTEGER NOT NULL REFERENCES resources(id),
+    sub_strand_id TEXT NOT NULL,
+    step INTEGER NOT NULL,
+    attempts INTEGER NOT NULL,
+    created_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS outcome_mastery (
     user_id INTEGER NOT NULL REFERENCES users(id),
     outcome_id TEXT NOT NULL,

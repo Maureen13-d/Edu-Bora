@@ -44,6 +44,9 @@ def validate_pack(pack: dict, sub_strand_id: str) -> tuple[list[str], list[str]]
         if not isinstance(q, dict):
             errors.append(f"question {n} is not an object")
             continue
+        fb = q.get("option_feedback")
+        if fb is not None and not (isinstance(fb, list) and len(fb) == len(q.get("options") or [])):
+            q.pop("option_feedback")
         opts = q.get("options")
         if not isinstance(opts, list) or len(opts) != 4 or len({str(o).strip().lower() for o in opts}) != 4:
             errors.append(f"question {n} needs 4 different options")
@@ -87,6 +90,9 @@ def tidy_steps(sections: list) -> list[str]:
             s.pop("picture")
             warnings.append(f"Section {i + 1}: picture removed (not in a format the app can draw)")
         t = s.get("try_it")
+        if isinstance(t, dict) and "feedback" in t and not (
+                isinstance(t["feedback"], list) and len(t["feedback"]) == len(t.get("options") or [])):
+            t.pop("feedback")
         if t is not None and not _try_ok(t):
             s.pop("try_it")
             warnings.append(f"Section {i + 1}: 'try it' question removed (needs 2-4 different options and a valid answer)")

@@ -213,6 +213,7 @@ async function viewStudentHome() {
         <p class="muted small" style="margin-top:20px">Levels follow the CBC rubric: Exceeds, Meets, Approaches or Below expectations.</p>
       </div>
       <aside>
+        ${patternCard(p.pattern)}
         <div class="card">
           <h3>What I study most</h3>
           ${st.total_minutes > 0 ? `
@@ -251,6 +252,15 @@ function recCard(rec) {
       <div>${esc(rec.reason)}</div>
       ${rec.focus?.length ? `<div class="muted small" style="margin-top:6px">Focus on: ${rec.focus.map(f => esc(f.text)).join("; ")}</div>` : ""}
     </div><button class="btn sun" id="rec-go">Let's go (${esc(rec.level)})</button></div></div>`;
+}
+function patternCard(pt) {
+  if (!pt || pt.style === "new") return `<div class="card pattern"><h3>🧠 How I learn</h3><p class="small" style="margin:0">Answer the quick checks in your lessons and Edu-Bora will learn how you learn best.</p></div>`;
+  const msg = { flying: ["🚀", "You get most quick checks right first time, so your lessons now stretch you a bit further."],
+                steady: ["🌱", "You often get there with a clue. Lessons stay at your level, with clues when you need them."],
+                needs_support: ["🤝", "Clues are helping you a lot right now, so lessons give you simpler steps and more examples first."] }[pt.style];
+  return `<div class="card pattern"><h3>🧠 How I learn</h3>
+    <div class="pt-row"><div class="pt-big">${Math.round(pt.first_try_rate * 100)}%</div><div class="small">of my last ${pt.checks} quick checks right first time</div></div>
+    <p class="small" style="margin:8px 0 0">${msg[0]} ${msg[1]}</p></div>`;
 }
 const PLAN_ICON = { assigned: "📌", review_prerequisite: "🧱", restudy: "🔁", practise: "💪", start: "🚀" };
 function planHtml(plan, title = "My learning plan") {
@@ -394,7 +404,7 @@ async function viewLesson({ id, level, interest }) {
   const srBtn = document.getElementById("sr-open");
   if (srBtn) srBtn.onclick = () => go("signready", { id: L.sign_ready_id, lesson: { id, level: L.level, interest: L.interest } });
   $app.querySelectorAll("[data-int]").forEach(b => b.onclick = () => go("lesson", { id, level: L.level, interest: b.dataset.int }));
-  bindSteps($app, c.sections || []);
+  const showStep = bindSteps($app, c.sections || [], r.id);
   bindFigures($app);
   bindSim($app);
   $app.querySelectorAll(".flash").forEach(el => el.onclick = () => {
@@ -409,9 +419,14 @@ async function viewLesson({ id, level, interest }) {
           const o = Number(el.dataset.o);
           if (o === x.correct_index) el.classList.add("correct"); else if (o === x.given) el.classList.add("wrong");
         });
-        document.getElementById("ex" + x.index).textContent = (x.correct ? "✔ " : "✘ ") + x.explanation;
+        const ex = document.getElementById("ex" + x.index);
+        if (x.correct) { ex.textContent = "✔ " + x.explanation; return; }
+        const si = (c.sections || []).findIndex(s => (s.outcome_ids || []).includes(x.outcome_id));
+        ex.innerHTML = `✘ ${x.why_not ? esc(x.why_not) + " " : ""}${esc(x.explanation)}
+          ${si >= 0 && showStep ? `<button class="btn small secondary revisit" data-step="${si}">↩ Revisit step ${si + 1}: ${esc(c.sections[si].heading)}</button>` : ""}`;
       });
       document.getElementById("submit").disabled = true;
+      $app.querySelectorAll(".revisit").forEach(b => b.onclick = () => showStep(b.dataset.step));
       document.getElementById("result").innerHTML = `
         <div class="card" style="text-align:center"><h2 style="margin-top:0">${res.score === res.total ? "🏆" : res.score >= res.total / 2 ? "⭐" : "💪"} ${res.score} / ${res.total} correct</h2>
           <p>Your mastery of this topic: <b>${pct(res.mastery_before)}</b> → <b>${pct(res.mastery_after)}</b> ${bandPill(res.band)}</p></div>
@@ -431,7 +446,7 @@ function stepsHtml(sections) {
     ${sections.map((s, i) => `<section class="step ${i === 0 ? "" : "hidden"}" data-step="${i}">
       <h2 class="step-title">${esc(s.heading)}</h2>
       <div class="step-grid ${s.picture ? "" : "solo"}">
-        <div class="step-body">${esc(s.body)}</div>
+        <div class="step-body">${sentences(s.body).map(t => `<span class="sent">${esc(t)}</span>`).join(" ")}</div>
         ${s.picture ? pictureHtml(s.picture, false) : ""}
       </div>
       ${s.try_it ? `<div class="tryit" data-step="${i}"><div class="tryit-q">✋ Quick check: ${esc(s.try_it.question)}</div>
@@ -442,7 +457,20 @@ function stepsHtml(sections) {
     </section>`).join("")}</div>`;
 }
 
-function bindSteps(root, sections) {
+function sentences(text) { return String(text || "").split(/(?<=[.!?])\s+/).filter(Boolean); }
+const STOP = new Set("the a an of to in on and or is are it its this that with for from by as at be your you what which why how into than then".split(" "));
+function words(t) { return new Set(String(t).toLowerCase().match(/[a-z0-9]+/g)?.filter(w => w.length > 2 && !STOP.has(w)) || []); }
+function clueIndex(stepEl, q) {   // the sentence in this step that best leads to the right answer
+  const target = new Set([...words(q.options[q.answer_index]), ...words(q.question)]);
+  let best = -1, bestScore = 0;
+  stepEl.querySelectorAll(".sent").forEach((el, i) => {
+    const w = words(el.textContent); let sc = 0; w.forEach(x => { if (target.has(x)) sc += 1; });
+    if (sc > bestScore) { bestScore = sc; best = i; }
+  });
+  return best;
+}
+
+function bindSteps(root, sections, resourceId) {
   const box = root.querySelector("#steps");
   if (!box) return;
   const show = (i) => {
@@ -455,16 +483,37 @@ function bindSteps(root, sections) {
   };
   box.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
   box.querySelectorAll(".tryit").forEach(t => {
-    const q = sections[Number(t.dataset.step)].try_it;
+    const step = Number(t.dataset.step), q = sections[step].try_it, stepEl = t.closest(".step");
+    let tries = 0, done = false;
+    const fb = t.querySelector(".tryit-fb");
+    const report = () => { if (resourceId) api(`/api/student/practice/${resourceId}`, { method: "POST", body: { step, attempts: tries } }).catch(() => {}); };
     t.querySelectorAll(".tryit-opt").forEach(b => b.onclick = () => {
-      const right = Number(b.dataset.o) === q.answer_index;
-      t.querySelectorAll(".tryit-opt").forEach(x => x.classList.remove("wrong"));
-      b.classList.add(right ? "correct" : "wrong");
-      if (right) t.querySelectorAll(".tryit-opt").forEach(x => x.disabled = true);
-      t.querySelector(".tryit-fb").innerHTML = right ? `<b>Yes!</b> ${esc(q.explanation || "")}` : `Not quite. Have another look at the step and try again.`;
+      if (done) return;
+      const pick = Number(b.dataset.o), right = pick === q.answer_index, why = q.feedback?.[pick];
+      tries++;
+      stepEl.querySelectorAll(".sent").forEach(x => x.classList.remove("clue"));
+      if (right) {
+        done = true; b.classList.add("correct");
+        t.querySelectorAll(".tryit-opt").forEach(x => x.disabled = true);
+        fb.innerHTML = `<b>${tries === 1 ? "Yes, first time!" : "Yes, you got there!"}</b> ${esc(q.explanation || "")}`;
+        return report();
+      }
+      b.classList.add("wrong"); b.disabled = true;
+      if (tries === 1) {   // first slip: a clue from where the learner is, not a restart
+        const i = clueIndex(stepEl, q);
+        if (i >= 0) stepEl.querySelectorAll(".sent")[i].classList.add("clue");
+        fb.innerHTML = `<b>Not quite.</b> ${why ? esc(why) + " " : ""}${i >= 0 ? "Clue: read the <mark>highlighted sentence</mark> again, then try once more." : "Read the step again, then try once more."}`;
+      } else {             // second slip: show the way from their answer to the right one
+        done = true;
+        const ok = t.querySelector(`.tryit-opt[data-o="${q.answer_index}"]`);
+        ok.classList.add("correct"); t.querySelectorAll(".tryit-opt").forEach(x => x.disabled = true);
+        fb.innerHTML = `<b>Here's how to get there.</b> ${why ? esc(why) + " " : ""}The answer is <b>${esc(q.options[q.answer_index])}</b>: ${esc(q.explanation || "")}`;
+        report();
+      }
     });
   });
   bindPictures(box);
+  return show;
 }
 
 function splitLabel(t) { const k = t.indexOf(": "); return k > 0 && k < 40 ? [t.slice(0, k), t.slice(k + 2)] : [t, ""]; }

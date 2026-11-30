@@ -159,6 +159,56 @@ def _rec(action: str, s, reason: str, level: str, **extra) -> dict:
             "reason": reason, "level": level, **extra}
 
 
+# ---------- learning from every quick check, not only quizzes ----------
+PRACTICE_WEIGHT = 0.15          # one quick check moves mastery a little; a quiz moves it more
+PRACTICE_SCORE = {1: 1.0, 2: 0.5}  # right first time = full credit, after one clue = half, after the answer = a little
+
+
+def record_practice(user_id: int, resource_id: int, sub_strand_id: str, step: int,
+                    outcome_ids: list[str], attempts: int) -> None:
+    """A quick check inside a lesson. Partial credit: a slip followed by a fix still counts for something,
+    so one wrong answer never sends the learner back to the start."""
+    conn = get_conn()
+    conn.execute("INSERT INTO practice_events (user_id, resource_id, sub_strand_id, step, attempts, created_at) "
+                 "VALUES (?,?,?,?,?,?)", (user_id, resource_id, sub_strand_id, step, attempts, now()))
+    score_ = PRACTICE_SCORE.get(attempts, 0.25)
+    for oid in outcome_ids:
+        row = conn.execute("SELECT mastery FROM outcome_mastery WHERE user_id=? AND outcome_id=?",
+                           (user_id, oid)).fetchone()
+        old = row["mastery"] if row else 0.5
+        new = old + PRACTICE_WEIGHT * (score_ - old)
+        conn.execute(
+            """INSERT INTO outcome_mastery (user_id, outcome_id, sub_strand_id, mastery, correct, answered, updated_at)
+               VALUES (?,?,?,?,0,0,?)
+               ON CONFLICT(user_id, outcome_id) DO UPDATE SET mastery=excluded.mastery, updated_at=excluded.updated_at""",
+            (user_id, oid, oid.rsplit("-", 1)[0], new, now()))
+    conn.commit()
+
+
+def learning_pattern(user_id: int, recent: int = 20) -> dict:
+    """How this learner learns, from their last quick checks: how often right first time, how many tries."""
+    rows = get_conn().execute("SELECT attempts FROM practice_events WHERE user_id=? ORDER BY id DESC LIMIT ?",
+                              (user_id, recent)).fetchall()
+    n = len(rows)
+    if n == 0:
+        return {"checks": 0, "first_try_rate": None, "avg_attempts": None, "style": "new"}
+    first = sum(1 for r in rows if r["attempts"] == 1) / n
+    avg = sum(r["attempts"] for r in rows) / n
+    style = "new" if n < 4 else "needs_support" if first < 0.5 else "flying" if first >= 0.85 else "steady"
+    return {"checks": n, "first_try_rate": round(first, 2), "avg_attempts": round(avg, 2), "style": style}
+
+
+def personal_level(user_id: int, mastery: float | None) -> str:
+    """Lesson level from mastery, then adjusted by how the learner is actually doing on quick checks."""
+    base = level_for(mastery)
+    style = learning_pattern(user_id)["style"]
+    if style == "needs_support" and base != "foundation":
+        return "foundation" if base == "core" else "core"
+    if style == "flying" and base == "core" and (mastery or 0) >= 0.7:
+        return "stretch"
+    return base
+
+
 def save_attempt(user_id: int, kind: str, results: list[dict], sub_strand_id: str | None = None,
                  resource_id: int | None = None, simulated: bool = False) -> int:
     cur = get_conn().execute(

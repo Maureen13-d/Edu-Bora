@@ -325,3 +325,10 @@ button.part.open { border-color: var(--jacaranda); background: #fbfaff; }
 .fig-info > b { display: block; color: var(--jacaranda-deep); font-size: 17px; margin-bottom: 4px; }
 .atom-pick { display: block; width: 100%; margin: 4px 0 10px; font: inherit; padding: 8px 10px; border-radius: var(--r-sm); border: 2px solid var(--line); }
 .atom-art svg { max-width: 320px; margin: 0 auto; }
+
+/* ---------- learning from mistakes ---------- */
+.sent.clue { background: #fff0a8; box-shadow: 0 0 0 3px #fff0a8; border-radius: 4px; transition: background .3s; }
+.tryit-fb mark { background: #fff0a8; padding: 0 3px; border-radius: 3px; }
+.revisit { display: block; margin-top: 6px; }
+.pattern .pt-row { display: flex; align-items: center; gap: 12px; }
+.pattern .pt-big { font-family: var(--font-display); font-size: 34px; font-weight: 800; color: var(--jacaranda); line-height: 1; }

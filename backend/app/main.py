@@ -58,6 +58,11 @@ class StudyStartIn(BaseModel):
     resource_id: int | None = None
 
 
+class PracticeIn(BaseModel):
+    step: int = Field(ge=0, le=20)
+    attempts: int = Field(ge=1, le=6)
+
+
 class StudyTickIn(BaseModel):
     seconds: int
 
@@ -250,7 +255,8 @@ def submit_diagnostic(body: DiagnosticIn, user: dict = Depends(auth.require_stud
     return {"score": sum(r["correct"] for r in results), "total": len(results),
             "results": [r | {"topic": get_kb().get(r["outcome_id"].rsplit("-", 1)[0]).title} for r in results],
             "recommendation": learning.recommend(user["id"], p["grade"], p["difficult_topics"]),
-            "plan": learning.plan(user["id"], p["grade"], p["difficult_topics"])}
+            "plan": learning.plan(user["id"], p["grade"], p["difficult_topics"]),
+            "pattern": learning.learning_pattern(user["id"])}
 
 
 @app.get("/api/student/progress")
@@ -268,7 +274,8 @@ def progress(user: dict = Depends(auth.require_student)):
         (user["id"],))]
     return {"profile": p, "topics": topics, "recent_attempts": attempts, "study": study.summary(user["id"]),
             "recommendation": learning.recommend(user["id"], p["grade"], p["difficult_topics"]),
-            "plan": learning.plan(user["id"], p["grade"], p["difficult_topics"])}
+            "plan": learning.plan(user["id"], p["grade"], p["difficult_topics"]),
+            "pattern": learning.learning_pattern(user["id"])}
 
 
 @app.get("/api/student/lesson/{sub_strand_id}")
@@ -281,7 +288,7 @@ def lesson(sub_strand_id: str, level: str | None = None, interest: str | None = 
     except KeyError:
         raise HTTPException(status_code=404, detail="Unknown topic")
     lvl = level if level in ("foundation", "core", "stretch") else \
-        learning.level_for(learning.sub_strand_mastery(user["id"]).get(sub_strand_id))
+        learning.personal_level(user["id"], learning.sub_strand_mastery(user["id"]).get(sub_strand_id))
     chosen = p.get("interests") or [p["interest"]]
     use_interest = interest if interest in chosen else chosen[0]
     out = get_lesson(user["id"], sub_strand_id, use_interest, lvl, p["language"])
@@ -308,6 +315,19 @@ def student_sign_ready(resource_id: int, user: dict = Depends(auth.require_stude
     return {"id": r["id"], "lesson_id": r["parent_id"], "sub_strand_id": r["sub_strand_id"], "content": r["content"]}
 
 
+@app.post("/api/student/practice/{resource_id}")
+def practice(resource_id: int, body: PracticeIn, user: dict = Depends(auth.require_student)):
+    """A quick check answered inside a lesson: updates mastery a little, with partial credit."""
+    _require_profile(user)
+    r = _resource(resource_id)
+    sections = r["content"].get("sections", [])
+    if body.step >= len(sections) or not sections[body.step].get("try_it"):
+        raise HTTPException(status_code=422, detail="No quick check in that step")
+    learning.record_practice(user["id"], resource_id, r["sub_strand_id"], body.step,
+                             sections[body.step].get("outcome_ids") or [], body.attempts)
+    return {"pattern": learning.learning_pattern(user["id"])}
+
+
 @app.post("/api/student/quiz/{resource_id}")
 def submit_quiz(resource_id: int, body: AnswersIn, user: dict = Depends(auth.require_student)):
     p = _require_profile(user)
@@ -318,6 +338,10 @@ def submit_quiz(resource_id: int, body: AnswersIn, user: dict = Depends(auth.req
         raise HTTPException(status_code=422, detail="Take the quiz on the full lesson")
     quiz = r["content"].get("quiz", [])
     results = learning.score(quiz, body.answers)
+    for res, q in zip(results, quiz):
+        fb = q.get("option_feedback")
+        if not res["correct"] and isinstance(fb, list) and isinstance(res["given"], int) and res["given"] < len(fb):
+            res["why_not"] = fb[res["given"]]
     before = learning.sub_strand_mastery(user["id"]).get(r["sub_strand_id"])
     learning.update_mastery(user["id"], results)
     learning.save_attempt(user["id"], "quiz", results, r["sub_strand_id"], resource_id)
@@ -329,7 +353,8 @@ def submit_quiz(resource_id: int, body: AnswersIn, user: dict = Depends(auth.req
     return {"score": sum(x["correct"] for x in results), "total": len(results), "results": results,
             "mastery_before": before, "mastery_after": after, "band": learning.band(after),
             "recommendation": learning.recommend(user["id"], p["grade"], p["difficult_topics"]),
-            "plan": learning.plan(user["id"], p["grade"], p["difficult_topics"])}
+            "plan": learning.plan(user["id"], p["grade"], p["difficult_topics"]),
+            "pattern": learning.learning_pattern(user["id"])}
 
 
 @app.post("/api/student/study/start")

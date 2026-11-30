@@ -54,12 +54,16 @@ SCHEMA = {
                     "left": {"title": "compare only", "items": ["2-4 short labels"]},
                     "right": {"title": "compare only", "items": ["2-4 short labels"]}},
         "try_it": {"question": "string", "options": ["3 strings"], "answer_index": "integer 0-2",
-                   "explanation": "string, one sentence"}}],
+                   "explanation": "string, one sentence",
+                   "feedback": ["one string per option: for a wrong option, why it is tempting and the one step "
+                                "from that answer to the right one (without restarting the topic); '' for the right option"]}}],
     "real_world_example": "string, one worked example from the learner's interest area",
     "key_points": ["string, 4-7 lesson takeaways: one short sentence each, covering every section"],
     "flashcards": [{"front": "string, a term or question", "back": "string, short answer"}],
     "quiz": [{"question": "string", "options": ["4 strings"], "answer_index": "integer 0-3",
-              "explanation": "string, why the answer is right", "outcome_id": "outcome id"}],
+              "explanation": "string, why the answer is right", "outcome_id": "outcome id",
+              "option_feedback": ["one string per option: for a wrong option, the likely misunderstanding and how to get "
+                                  "from it to the right answer; '' for the right option"]}],
     "sdg12_connection": "string or null, one sentence linking to responsible consumption if sdg12_hook is given",
 }
 

@@ -159,3 +159,17 @@
 
 **Decisions and reasons**
 - Drawn diagrams rather than photos: original work (no licence checks), light on data, and each part can be tapped and explained. Real micrographs could be added later from openly licensed sources with attribution.
+
+## 2026-11-30 21:40 — Learning from mistakes, and a learner model that adapts
+**Why:** Maureen wants the system to learn how each learner learns, and to explain from a wrong answer instead of sending the learner back to the start.
+
+**Changes**
+- Quick checks: hint ladder. First wrong answer → a clue (the sentence in the step that best matches the right answer is highlighted) plus the AI's explanation of that option if it wrote one. Second wrong answer → the answer, explained. No restart.
+- Quiz review: each wrong answer shows why that option is wrong (AI lessons) and a "Revisit step N" button that opens only the step teaching that outcome.
+- `practice_events` table and `POST /api/student/practice/{resource_id}`: every quick check updates outcome mastery a little (weight 0.15) with partial credit: first try 1.0, after a clue 0.5, after the answer 0.25.
+- `learning.learning_pattern()`: first-try rate over the last 20 checks → style new / steady / flying / needs_support. `personal_level()` moves the lesson level down a step for learners who need support and up to stretch for learners flying through. Shown to the learner as "How I learn".
+- Prompt: the AI writes feedback for every wrong option (quick checks and quiz). Quiz option feedback stays on the server and is returned only after answering.
+- `tests/test_learning_from_mistakes.py` (6 tests).
+
+**Decisions and reasons**
+- Explainable rules rather than a trained model: no learner data exists yet to train or validate one, and teachers can see why a level changed. Bayesian Knowledge Tracing is the natural next step once real usage data exists.
