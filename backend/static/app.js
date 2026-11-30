@@ -70,7 +70,8 @@ function viewLogin() {
   $app.innerHTML = `
   <div class="login-wrap">
     <div class="card">
-      <div class="row">${avatarSvg("giraffe", 64)}<h1 style="margin:0">Welcome to Edu-Bora</h1></div>
+      <div class="login-logo"><img src="/static/logo.svg" alt=""><div class="wm">Edu-Bora</div><div class="tg">One curriculum. Many learning experiences.</div></div>
+      <h1 style="margin:0">Welcome</h1>
       <p class="muted">Kenya CBC Integrated Science, Grades 7–9. Lessons adapt to each learner's interests, level and language, and teachers stay in control.</p>
       <h3 style="margin-top:16px">Try the demo</h3>
       <div class="demo-btns">
