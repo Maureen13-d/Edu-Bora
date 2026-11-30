@@ -1,5 +1,16 @@
 # Development Log
 
+## 2026-11-30 — Partner review, pitch, demo script
+**Changes**
+- Added `docs/PARTNER_REVIEW.md`, `docs/DEPLOY_RENDER.md`, `pitch/index.html`, `pitch/DEMO_SCRIPT.md`.
+- Pointed HANDOVER at the timed Final plan so it no longer reads as if no model and no split had been decided.
+
+**Decisions and reasons**
+- Did not invent a pace model, a clustering result, or a reuse rate. The three problem figures are printed as the plan’s headlines, with that status on the slide.
+- Kenya 2009 is stated because the raw out-of-school file ends there for Kenya. Learning-adjusted years for 2020 are kept as a separate series.
+- Did not create a Render account or a deploy manifest. There is no web app on the branch, and an account needs the team’s email.
+- Deck specimen is labelled as not a screenshot, so a judge cannot mistake it for the live product.
+
 ## 2026-11-30 — Curriculum knowledge base
 **Changes**
 - Added `curriculum/kenya-cbc/integrated-science/` (manifest, grade-7/8/9 JSON, annotations).
