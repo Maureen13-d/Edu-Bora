@@ -23,3 +23,7 @@ dist/
 .DS_Store
 .vscode/
 .idea/
+
+# Local database
+backend/edubora.db
+*.db

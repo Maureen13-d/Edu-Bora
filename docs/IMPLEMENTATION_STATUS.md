@@ -1,32 +1,27 @@
 # Implementation Status
 
-_Last updated: 2026-11-30_
+_Last updated: 2026-11-30 (hackathon day; deadline 01:00 EAT, 1 Dec)_
 
-## Completed (implemented and tested)
-- Curriculum knowledge base for Kenya CBC Integrated Science, Grades 7–9: 26 sub-strands, 121 learning outcomes.
-- Team annotations: SDG 12 links, prerequisite graph, content policy.
-- Loader with integrity validation, search, prerequisite lookup and LLM grounding context (`backend/app/curriculum/loader.py`). 15 tests passing.
+## Completed (implemented and tested; 29 tests passing; full flow clicked through in a browser)
+- Curriculum knowledge base: Grades 7–9 Integrated Science, 26 sub-strands, 121 outcomes, plus SDG 12, prerequisite and content-policy annotations.
+- Data pipeline and three analyses with limitations; analytics page with charts.
+- Auth with student and teacher roles (demo accounts).
+- Student flow: onboarding (grade, interest, language, hard topics) → diagnostic → recommendation → personalised lesson pack → quiz with feedback → mastery update → next recommendation.
+- Reuse-first resource library with generation/reuse logging and SDG 12 efficiency metrics.
+- Teacher: class overview, needs-support flags, hardest topics chart, student detail, assignments, library with approve/reject, versioned edits, neutral drafts for restricted topics.
+- AI providers: Gemini, Claude, OpenAI-compatible, mock; validator; automatic fallback.
+- Render deployment blueprint.
 
-## In progress
-- Verification of Grade 8 and 9 outcome wording against the source PDFs.
+## Not verified
+- Real AI providers have not been called from the build environment (no key, network blocked). The code paths are covered only up to the HTTP call. **Test with a real key before the demo.**
+- Deployment on Render not yet run.
 
-## Partner deliverables, 30 Nov (drafted, not the product)
-- Review of the repo as it stands: `docs/PARTNER_REVIEW.md`. Tests were run: 15 passed. No UI exists, so there are no screens in that review.
-- Pitch deck: `pitch/index.html`. The three problem figures are the Final plan’s headlines. They are not a new calculation from the raw CSVs.
-- Demo script and role proposal: `pitch/DEMO_SCRIPT.md`.
-- Render runbook: `docs/DEPLOY_RENDER.md`. Account not created. Nothing to deploy until the MVP branch exists.
-
-## Pending
-- Dataset cleaning pipeline and analytics (Phase 5 groundwork)
-- Repository foundation: FastAPI app, Next.js app, PostgreSQL schema, auth (Phase 2)
-- Generation prompts and output validator (Phase 3)
-- Kiswahili content
+## Pending / out of scope today
+- Grade 8 and 9 outcome wording checked against the KICD PDFs.
+- Kiswahili quality check.
+- PostgreSQL (SQLite used for the deadline).
+- Teacher review of the 78-item question bank.
 
 ## Known issues
-- Grade 9 assessment indicators missing for strands 2.0 and 3.0.
-- No runnable app. `main` is empty and `feature/mvp` is not on the remote. The only code branch is `feature/curriculum-kb`.
-- Pitch headlines (94 of 114, SSA out-of-school +6.9%, 6.5-year learning gap) are not reproducible from the raw CSVs with a method stored in the repo. Kenya’s out-of-school rows do stop in 2009; that one was checked.
-
-## Unresolved decisions
-- Which LLM provider to use.
-- Whether to seed the KB into PostgreSQL or keep it as read-only JSON loaded at startup (current recommendation: JSON in repo as source of truth, seeded into a `curriculum_units` table for foreign keys).
+- Render free disk is temporary: the database resets (and re-seeds) on each restart.
+- Mock content is template text, not real teaching prose.

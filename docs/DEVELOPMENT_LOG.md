@@ -36,3 +36,20 @@
 - `CLAUDE.md` added because both team members may use AI assistants; it points every session at HANDOVER first.
 - `*.pdf` gitignored so KICD source PDFs are never committed by accident.
 - `frontend/` and `data-science/src` not created yet, to avoid empty placeholder files.
+
+## 2026-11-30 — MVP build (deadline 01:00 EAT, 1 Dec)
+**Changes**
+- `data-science/src/pipeline.py`: cleaning plus three analyses → `datasets/processed/`, `outputs/analytics.json`.
+- `backend/app/`: config, SQLite db, auth, learning loop (`learning.py`), API (`main.py`), seed with demo and simulated students.
+- `backend/app/ai/`: providers (Gemini, Claude, OpenAI-compatible, mock), prompts, validator, reuse-first generator, 78-item question bank.
+- `backend/static/`: single-page frontend (student, teacher, analytics), Chart.js bundled.
+- `curriculum/.../content-policy.json`: added exclusion and safety keyword lists used by the validator.
+- `tests/test_api.py` (15 tests), `render.yaml`, `.env.example`, and docs for datasets, AI and API.
+
+**Decisions and reasons (architecture change from the plan)**
+- **Dropped Next.js and PostgreSQL for one FastAPI app plus SQLite plus a plain-JS frontend.** With about 13 hours left, one process with no build step and no database server has the fewest failure points and deploys as one free Render service. Swapping in PostgreSQL later means replacing `db.py`.
+- **One AI call returns a whole lesson pack**, to keep requests within free-tier rate limits.
+- **Reuse key is interest|level|language per sub-strand.** It is coarse enough to give real reuse, but still personalised.
+- **Students see drafts for normal topics (labelled "awaiting teacher review")** so the loop works live. Restricted topics show nothing until approved.
+- **Simulated students only have quiz history, never resource events**, so the SDG 12 reuse figures always reflect real use.
+- **Mastery bands reuse the CBC rubric terms** so teachers read them without training.

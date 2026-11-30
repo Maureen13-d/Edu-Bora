@@ -11,6 +11,21 @@
     {"sub_strand": "IS-G9-1.3", "rule": "Tasting water only from known safe sources, as the design specifies"},
     {"sub_strand": "IS-G7-4.1", "rule": "Circuits use dry cells only; never mains electricity"}
   ],
+  "exclusion_keywords": {
+    "_about": "Words that signal content KICD excludes for that sub-strand. A hit does not block content; it becomes a warning on the teacher's review screen.",
+    "IS-G7-3.2": ["nephron", "osmoregulation", "homeostasis", "glomerulus"],
+    "IS-G8-2.3": ["blastocyst", "oestrogen", "progesterone", "FSH"],
+    "IS-G9-1.1": ["periodic table", "group 1", "period 3"],
+    "IS-G9-1.3": ["ion exchange", "ion-exchange"],
+    "IS-G9-2.1": ["light-dependent", "light-independent", "calvin cycle", "photolysis"],
+    "IS-G9-2.3": ["double fertilisation", "double fertilization"]
+  },
+  "safety_keywords": {
+    "_about": "Words that should not appear in generated activities for that sub-strand. A hit becomes a warning for the teacher.",
+    "IS-G7-2.2": ["taste", "lick", "drink the"],
+    "IS-G7-4.1": ["mains", "wall socket", "240 v", "240v"],
+    "IS-G8-1.3": ["light a fire", "start a fire", "petrol"]
+  },
   "generation_rules": [
     "Stay within content_scope; do not teach anything listed in exclusions",
     "Every generated item must cite the learning outcome ids it targets",

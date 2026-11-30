@@ -1,0 +1,439 @@
+{
+  "generated_by": "data-science/src/pipeline.py",
+  "level_of_data": "Country and regional aggregates only. Never used to judge individual learners.",
+  "analyses": [
+    {
+      "id": "out_of_school",
+      "title": "Out-of-school children fell worldwide but rose in Sub-Saharan Africa",
+      "source_file": "out_of_school_children.csv",
+      "unit": "millions of children, adolescents and youth of primary and secondary school age",
+      "series": {
+        "years": [
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019
+        ],
+        "world_total_m": [
+          375.4,
+          372.9,
+          366.5,
+          349.1,
+          339.2,
+          330.3,
+          322.8,
+          303.5,
+          292.5,
+          287.4,
+          278.5,
+          273.2,
+          268.2,
+          263.6,
+          263.9,
+          260.5,
+          257.6,
+          255.6,
+          256.7,
+          257.0
+        ],
+        "ssa_total_m": [
+          95.8,
+          95.0,
+          93.9,
+          92.3,
+          91.2,
+          89.7,
+          88.7,
+          87.6,
+          86.6,
+          86.7,
+          87.8,
+          88.1,
+          89.6,
+          90.7,
+          92.8,
+          95.6,
+          96.9,
+          98.2,
+          102.1,
+          102.4
+        ],
+        "ssa_girls_m": [
+          52.0,
+          51.7,
+          51.3,
+          50.5,
+          49.8,
+          49.0,
+          48.3,
+          48.1,
+          47.3,
+          47.1,
+          47.5,
+          47.6,
+          48.1,
+          48.7,
+          49.7,
+          51.1,
+          51.6,
+          52.2,
+          54.3,
+          54.4
+        ],
+        "ssa_boys_m": [
+          43.8,
+          43.3,
+          42.6,
+          41.8,
+          41.4,
+          40.8,
+          40.5,
+          39.5,
+          39.3,
+          39.6,
+          40.2,
+          40.4,
+          41.5,
+          42.0,
+          43.2,
+          44.4,
+          45.2,
+          46.0,
+          47.9,
+          48.0
+        ],
+        "ssa_share_of_world_pct": [
+          25.5,
+          25.5,
+          25.6,
+          26.4,
+          26.9,
+          27.2,
+          27.5,
+          28.9,
+          29.6,
+          30.2,
+          31.5,
+          32.2,
+          33.4,
+          34.4,
+          35.2,
+          36.7,
+          37.6,
+          38.4,
+          39.8,
+          39.8
+        ]
+      },
+      "key_figures": {
+        "world_change_pct": -31.5,
+        "ssa_change_pct": 6.9,
+        "ssa_share_first_pct": 25.5,
+        "ssa_share_last_pct": 39.8,
+        "ssa_girls_minus_boys_last_m": 6.4,
+        "first_year": 2000,
+        "last_year": 2019
+      },
+      "limitations": [
+        "Counts, not rates: the file has no population denominator, so part of the rise in Sub-Saharan Africa may reflect population growth.",
+        "Regional totals are as supplied in the dataset (World Bank regional aggregate), not recomputed from countries.",
+        "Latest year is 2019, before COVID-19 school closures."
+      ]
+    },
+    {
+      "id": "learning_adjusted_years",
+      "title": "A child in a low-income country gets about 6.5 fewer years of effective learning",
+      "source_file": "learning_adjusted_years.csv",
+      "unit": "learning-adjusted years of school (years of schooling adjusted for how much is actually learned)",
+      "income_groups": {
+        "Low-income countries": {
+          "2017": 4.32,
+          "2018": 4.34,
+          "2020": 4.31
+        },
+        "Lower-middle-income countries": {
+          "2017": 6.26,
+          "2018": 6.82,
+          "2020": 6.88
+        },
+        "Upper-middle-income countries": {
+          "2010": 8.29,
+          "2017": 9.19,
+          "2018": 8.93,
+          "2020": 8.91
+        },
+        "High-income countries": {
+          "2010": 10.8,
+          "2017": 11.21,
+          "2018": 11.05,
+          "2020": 10.81
+        },
+        "Africa": {
+          "2017": 4.93,
+          "2018": 5.12,
+          "2020": 5.12
+        }
+      },
+      "east_africa_latest": {
+        "Kenya": {
+          "year": 2020,
+          "lays": 8.47
+        },
+        "Burundi": {
+          "year": 2020,
+          "lays": 5.16
+        },
+        "Democratic Republic of Congo": {
+          "year": 2020,
+          "lays": 4.53
+        },
+        "Tanzania": {
+          "year": 2020,
+          "lays": 4.48
+        },
+        "Ethiopia": {
+          "year": 2020,
+          "lays": 4.35
+        },
+        "Uganda": {
+          "year": 2020,
+          "lays": 4.34
+        },
+        "Rwanda": {
+          "year": 2020,
+          "lays": 3.93
+        },
+        "South Sudan": {
+          "year": 2020,
+          "lays": 2.51
+        }
+      },
+      "key_figures": {
+        "high_income_2020": 10.81,
+        "low_income_2020": 4.31,
+        "gap_years_2020": 6.5,
+        "africa_2020": 5.12
+      },
+      "limitations": [
+        "Only four years (2010, 2017, 2018, 2020); 2010 covers few countries, so trends are short.",
+        "No split by sex or by region within a country.",
+        "2020 values may not fully reflect COVID-19 disruption."
+      ]
+    },
+    {
+      "id": "gender_parity",
+      "title": "Gender gaps in enrolment run both ways",
+      "source_file": "gender_edu_gap.csv",
+      "unit": "gender parity index = girls' net enrolment rate ÷ boys' net enrolment rate (1.00 = parity; 0.97–1.03 treated as parity)",
+      "levels": {
+        "primary": {
+          "countries": 113,
+          "bands": {
+            "girls_disadvantaged": 17,
+            "near_parity": 88,
+            "boys_disadvantaged": 8
+          },
+          "lowest_gpi": [
+            {
+              "country": "South Sudan",
+              "year": 2015,
+              "gpi": 0.76,
+              "girls_ner": 30.4,
+              "boys_ner": 39.9
+            },
+            {
+              "country": "Chad",
+              "year": 2016,
+              "gpi": 0.78,
+              "girls_ner": 64.1,
+              "boys_ner": 82.2
+            },
+            {
+              "country": "Guinea",
+              "year": 2016,
+              "gpi": 0.83,
+              "girls_ner": 68.8,
+              "boys_ner": 83.2
+            },
+            {
+              "country": "Pakistan",
+              "year": 2018,
+              "gpi": 0.84,
+              "girls_ner": 61.6,
+              "boys_ner": 73.2
+            },
+            {
+              "country": "Niger",
+              "year": 2017,
+              "gpi": 0.86,
+              "girls_ner": 60.2,
+              "boys_ner": 69.9
+            },
+            {
+              "country": "Yemen",
+              "year": 2016,
+              "gpi": 0.88,
+              "girls_ner": 78.7,
+              "boys_ner": 89.4
+            },
+            {
+              "country": "Mali",
+              "year": 2018,
+              "gpi": 0.9,
+              "girls_ner": 55.8,
+              "boys_ner": 62.0
+            },
+            {
+              "country": "Tuvalu",
+              "year": 2016,
+              "gpi": 0.91,
+              "girls_ner": 72.4,
+              "boys_ner": 79.9
+            }
+          ],
+          "highest_gpi": [
+            {
+              "country": "Senegal",
+              "year": 2017,
+              "gpi": 1.12
+            },
+            {
+              "country": "Gambia",
+              "year": 2018,
+              "gpi": 1.1
+            },
+            {
+              "country": "Kuwait",
+              "year": 2018,
+              "gpi": 1.1
+            },
+            {
+              "country": "Marshall Islands",
+              "year": 2016,
+              "gpi": 1.05
+            },
+            {
+              "country": "Zambia",
+              "year": 2017,
+              "gpi": 1.04
+            }
+          ]
+        },
+        "secondary": {
+          "countries": 147,
+          "bands": {
+            "girls_disadvantaged": 27,
+            "near_parity": 60,
+            "boys_disadvantaged": 60
+          },
+          "lowest_gpi": [
+            {
+              "country": "Chad",
+              "year": 2016,
+              "gpi": 0.48,
+              "girls_ner": 12.3,
+              "boys_ner": 25.4
+            },
+            {
+              "country": "Afghanistan",
+              "year": 2018,
+              "gpi": 0.58,
+              "girls_ner": 36.7,
+              "boys_ner": 62.9
+            },
+            {
+              "country": "Central African Republic",
+              "year": 2017,
+              "gpi": 0.62,
+              "girls_ner": 9.7,
+              "boys_ner": 15.7
+            },
+            {
+              "country": "Togo",
+              "year": 2017,
+              "gpi": 0.69,
+              "girls_ner": 33.5,
+              "boys_ner": 48.5
+            },
+            {
+              "country": "South Sudan",
+              "year": 2015,
+              "gpi": 0.7,
+              "girls_ner": 4.5,
+              "boys_ner": 6.5
+            },
+            {
+              "country": "Yemen",
+              "year": 2016,
+              "gpi": 0.73,
+              "girls_ner": 40.2,
+              "boys_ner": 54.7
+            },
+            {
+              "country": "Niger",
+              "year": 2017,
+              "gpi": 0.74,
+              "girls_ner": 17.1,
+              "boys_ner": 23.0
+            },
+            {
+              "country": "Benin",
+              "year": 2015,
+              "gpi": 0.75,
+              "girls_ner": 39.8,
+              "boys_ner": 53.2
+            }
+          ],
+          "highest_gpi": [
+            {
+              "country": "Lesotho",
+              "year": 2016,
+              "gpi": 1.53
+            },
+            {
+              "country": "Eswatini",
+              "year": 2015,
+              "gpi": 1.3
+            },
+            {
+              "country": "Burundi",
+              "year": 2018,
+              "gpi": 1.29
+            },
+            {
+              "country": "Suriname",
+              "year": 2015,
+              "gpi": 1.23
+            },
+            {
+              "country": "South Africa",
+              "year": 2017,
+              "gpi": 1.2
+            }
+          ]
+        }
+      },
+      "limitations": [
+        "Uses each country's latest year from 2015 onward, so countries are compared across different years.",
+        "Only countries with data since 2015 are included; many low-income countries are missing.",
+        "Enrolment measures access, not learning or completion."
+      ]
+    }
+  ]
+}

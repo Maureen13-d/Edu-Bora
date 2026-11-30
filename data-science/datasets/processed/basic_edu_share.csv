@@ -1,0 +1,469 @@
+entity,code,year,pct_no_formal_edu,pct_some_formal_edu,is_country
+Albania,ALB,2015,2.0,98.0,True
+Albania,ALB,2020,1.0,99.0,True
+Algeria,DZA,2015,16.0,84.0,True
+Algeria,DZA,2020,13.0,87.0,True
+Argentina,ARG,2015,2.0,98.0,True
+Argentina,ARG,2020,2.0,98.0,True
+Armenia,ARM,2015,1.0,99.0,True
+Armenia,ARM,2020,0.0,100.0,True
+Aruba,ABW,2015,6.0,94.0,True
+Aruba,ABW,2020,5.0,95.0,True
+Australia,AUS,2015,1.0,99.0,True
+Australia,AUS,2020,0.0,100.0,True
+Austria,AUT,2015,0.0,100.0,True
+Austria,AUT,2020,0.0,100.0,True
+Azerbaijan,AZE,2015,1.0,99.0,True
+Azerbaijan,AZE,2020,1.0,99.0,True
+Bahamas,BHS,2015,1.0,99.0,True
+Bahamas,BHS,2020,1.0,99.0,True
+Bahrain,BHR,2015,6.0,94.0,True
+Bahrain,BHR,2020,5.0,95.0,True
+Bangladesh,BGD,2015,28.0,72.0,True
+Bangladesh,BGD,2020,25.0,75.0,True
+Belarus,BLR,2015,0.0,100.0,True
+Belarus,BLR,2020,0.0,100.0,True
+Belgium,BEL,2015,3.0,97.0,True
+Belgium,BEL,2020,2.0,98.0,True
+Belize,BLZ,2015,6.0,94.0,True
+Belize,BLZ,2020,5.0,95.0,True
+Benin,BEN,2015,45.0,55.0,True
+Benin,BEN,2020,41.0,59.0,True
+Bhutan,BTN,2015,44.0,56.0,True
+Bhutan,BTN,2020,39.0,61.0,True
+Bolivia,BOL,2015,6.0,94.0,True
+Bolivia,BOL,2020,5.0,95.0,True
+Bosnia and Herzegovina,BIH,2015,6.0,94.0,True
+Bosnia and Herzegovina,BIH,2020,4.0,96.0,True
+Brazil,BRA,2015,8.0,92.0,True
+Brazil,BRA,2020,6.0,94.0,True
+Bulgaria,BGR,2015,1.0,99.0,True
+Bulgaria,BGR,2020,1.0,99.0,True
+Burkina Faso,BFA,2015,69.0,31.0,True
+Burkina Faso,BFA,2020,64.0,36.0,True
+Burundi,BDI,2015,37.0,63.0,True
+Burundi,BDI,2020,34.0,66.0,True
+Cambodia,KHM,2015,20.0,80.0,True
+Cambodia,KHM,2020,17.0,83.0,True
+Cameroon,CMR,2015,16.0,84.0,True
+Cameroon,CMR,2020,12.0,88.0,True
+Canada,CAN,2015,1.0,99.0,True
+Canada,CAN,2020,1.0,99.0,True
+Cape Verde,CPV,2015,11.0,89.0,True
+Cape Verde,CPV,2020,9.0,91.0,True
+Central African Republic,CAF,2015,25.0,75.0,True
+Central African Republic,CAF,2020,21.0,79.0,True
+Chad,TCD,2015,58.999996,41.000004,True
+Chad,TCD,2020,56.0,44.0,True
+Chile,CHL,2015,2.0,98.0,True
+Chile,CHL,2020,2.0,98.0,True
+China,CHN,2015,7.0,93.0,True
+China,CHN,2020,5.0,95.0,True
+Colombia,COL,2015,6.0,94.0,True
+Colombia,COL,2020,5.0,95.0,True
+Comoros,COM,2015,24.0,76.0,True
+Comoros,COM,2020,19.0,81.0,True
+Congo,COG,2015,7.0,93.0,True
+Congo,COG,2020,4.0,96.0,True
+Costa Rica,CRI,2015,3.0,97.0,True
+Costa Rica,CRI,2020,2.0,98.0,True
+Cote d'Ivoire,CIV,2015,40.0,60.0,True
+Cote d'Ivoire,CIV,2020,35.0,65.0,True
+Croatia,HRV,2015,1.0,99.0,True
+Croatia,HRV,2020,1.0,99.0,True
+Cuba,CUB,2015,1.0,99.0,True
+Cuba,CUB,2020,1.0,99.0,True
+Cyprus,CYP,2015,1.0,99.0,True
+Cyprus,CYP,2020,0.0,100.0,True
+Czechia,CZE,2015,0.0,100.0,True
+Czechia,CZE,2020,0.0,100.0,True
+Democratic Republic of Congo,COD,2015,12.0,88.0,True
+Democratic Republic of Congo,COD,2020,10.0,90.0,True
+Denmark,DNK,2015,0.0,100.0,True
+Denmark,DNK,2020,0.0,100.0,True
+Dominican Republic,DOM,2015,1.0,99.0,True
+Dominican Republic,DOM,2020,1.0,99.0,True
+East Asia (OECD),,1870,75.7,24.3,False
+East Asia (OECD),,1880,74.4,25.6,False
+East Asia (OECD),,1890,72.4,27.6,False
+East Asia (OECD),,1900,69.8,30.2,False
+East Asia (OECD),,1910,67.2,32.8,False
+East Asia (OECD),,1920,64.1,35.9,False
+East Asia (OECD),,1930,62.1,37.9,False
+East Asia (OECD),,1940,57.9,42.1,False
+East Asia (OECD),,1950,54.2,45.8,False
+East Asia (OECD),,1960,43.8,56.2,False
+East Asia (OECD),,1970,28.2,71.8,False
+East Asia (OECD),,1980,27.6,72.4,False
+East Asia (OECD),,1990,20.0,80.0,False
+East Asia (OECD),,2000,10.2,89.8,False
+East Asia (OECD),,2010,12.9,87.1,False
+East Timor,TLS,2015,27.000002,73.0,True
+East Timor,TLS,2020,21.0,79.0,True
+Eastern Europe (OECD),,1870,74.9,25.1,False
+Eastern Europe (OECD),,1880,72.6,27.4,False
+Eastern Europe (OECD),,1890,69.2,30.8,False
+Eastern Europe (OECD),,1900,66.1,33.9,False
+Eastern Europe (OECD),,1910,63.9,36.1,False
+Eastern Europe (OECD),,1920,50.9,49.1,False
+Eastern Europe (OECD),,1930,35.6,64.4,False
+Eastern Europe (OECD),,1940,7.2,92.8,False
+Eastern Europe (OECD),,1950,2.9,97.1,False
+Eastern Europe (OECD),,1960,1.5,98.5,False
+Eastern Europe (OECD),,1970,1.5,98.5,False
+Eastern Europe (OECD),,1980,1.5,98.5,False
+Eastern Europe (OECD),,1990,0.3,99.7,False
+Ecuador,ECU,2015,6.0,94.0,True
+Ecuador,ECU,2020,5.0,95.0,True
+Egypt,EGY,2015,27.000002,73.0,True
+Egypt,EGY,2020,23.0,77.0,True
+El Salvador,SLV,2015,14.0,86.0,True
+El Salvador,SLV,2020,12.0,88.0,True
+Equatorial Guinea,GNQ,2015,7.0,93.0,True
+Equatorial Guinea,GNQ,2020,6.0,94.0,True
+Estonia,EST,2015,0.0,100.0,True
+Estonia,EST,2020,0.0,100.0,True
+Eswatini,SWZ,2015,8.0,92.0,True
+Eswatini,SWZ,2020,6.0,94.0,True
+Ethiopia,ETH,2015,43.0,57.0,True
+Ethiopia,ETH,2020,38.0,62.0,True
+Finland,FIN,2015,0.0,100.0,True
+Finland,FIN,2020,0.0,100.0,True
+France,FRA,2015,2.0,98.0,True
+France,FRA,2020,1.0,99.0,True
+French Polynesia,PYF,2015,3.0,97.0,True
+French Polynesia,PYF,2020,2.0,98.0,True
+Gabon,GAB,2015,7.0,93.0,True
+Gabon,GAB,2020,5.0,95.0,True
+Gambia,GMB,2015,35.0,65.0,True
+Gambia,GMB,2020,31.0,69.0,True
+Georgia,GEO,2015,0.0,100.0,True
+Georgia,GEO,2020,0.0,100.0,True
+Germany,DEU,2015,1.0,99.0,True
+Germany,DEU,2020,1.0,99.0,True
+Ghana,GHA,2015,33.0,67.0,True
+Ghana,GHA,2020,29.0,71.0,True
+Greece,GRC,2015,2.0,98.0,True
+Greece,GRC,2020,1.0,99.0,True
+Guatemala,GTM,2015,21.0,79.0,True
+Guatemala,GTM,2020,19.0,81.0,True
+Guinea,GIN,2015,63.0,37.0,True
+Guinea,GIN,2020,58.0,42.0,True
+Guinea-Bissau,GNB,2015,46.0,54.0,True
+Guinea-Bissau,GNB,2020,41.0,59.0,True
+Guyana,GUY,2015,2.0,98.0,True
+Guyana,GUY,2020,2.0,98.0,True
+Haiti,HTI,2015,20.0,80.0,True
+Haiti,HTI,2020,16.0,84.0,True
+Honduras,HND,2015,13.0,87.0,True
+Honduras,HND,2020,11.0,89.0,True
+Hong Kong,HKG,2015,4.0,96.0,True
+Hong Kong,HKG,2020,3.0,97.0,True
+Hungary,HUN,2015,0.0,100.0,True
+Hungary,HUN,2020,0.0,100.0,True
+Iceland,ISL,2015,0.0,100.0,True
+Iceland,ISL,2020,0.0,100.0,True
+India,IND,2015,30.000002,70.0,True
+India,IND,2020,27.000002,73.0,True
+Indonesia,IDN,2015,7.0,93.0,True
+Indonesia,IDN,2020,5.0,95.0,True
+Iran,IRN,2015,15.000001,85.0,True
+Iran,IRN,2020,12.0,88.0,True
+Iraq,IRQ,2015,13.0,87.0,True
+Iraq,IRQ,2020,10.0,90.0,True
+Ireland,IRL,2015,0.0,100.0,True
+Ireland,IRL,2020,0.0,100.0,True
+Israel,ISR,2015,2.0,98.0,True
+Israel,ISR,2020,1.0,99.0,True
+Italy,ITA,2015,1.0,99.0,True
+Italy,ITA,2020,1.0,99.0,True
+Jamaica,JAM,2015,1.0,99.0,True
+Jamaica,JAM,2020,1.0,99.0,True
+Japan,JPN,2015,0.0,100.0,True
+Japan,JPN,2020,0.0,100.0,True
+Jordan,JOR,2015,9.0,91.0,True
+Jordan,JOR,2020,6.0,94.0,True
+Kazakhstan,KAZ,2015,0.0,100.0,True
+Kazakhstan,KAZ,2020,0.0,100.0,True
+Kenya,KEN,2015,9.0,91.0,True
+Kenya,KEN,2020,6.0,94.0,True
+Kuwait,KWT,2015,10.0,90.0,True
+Kuwait,KWT,2020,8.0,92.0,True
+Kyrgyzstan,KGZ,2015,0.0,100.0,True
+Kyrgyzstan,KGZ,2020,0.0,100.0,True
+Laos,LAO,2015,20.0,80.0,True
+Laos,LAO,2020,17.0,83.0,True
+Latin America and Caribbean (OECD),,1870,86.5,13.5,False
+Latin America and Caribbean (OECD),,1880,83.8,16.2,False
+Latin America and Caribbean (OECD),,1890,80.5,19.5,False
+Latin America and Caribbean (OECD),,1900,77.0,23.0,False
+Latin America and Caribbean (OECD),,1910,73.3,26.7,False
+Latin America and Caribbean (OECD),,1920,68.0,32.0,False
+Latin America and Caribbean (OECD),,1930,64.3,35.7,False
+Latin America and Caribbean (OECD),,1940,57.3,42.7,False
+Latin America and Caribbean (OECD),,1950,46.0,54.0,False
+Latin America and Caribbean (OECD),,1960,44.5,55.5,False
+Latin America and Caribbean (OECD),,1970,34.6,65.4,False
+Latin America and Caribbean (OECD),,1980,28.5,71.5,False
+Latin America and Caribbean (OECD),,1990,16.7,83.3,False
+Latin America and Caribbean (OECD),,2000,6.5,93.5,False
+Latin America and Caribbean (OECD),,2010,10.0,90.0,False
+Latvia,LVA,2015,0.0,100.0,True
+Latvia,LVA,2020,0.0,100.0,True
+Lebanon,LBN,2015,7.0,93.0,True
+Lebanon,LBN,2020,5.0,95.0,True
+Lesotho,LSO,2015,8.0,92.0,True
+Lesotho,LSO,2020,6.0,94.0,True
+Liberia,LBR,2015,69.0,31.0,True
+Liberia,LBR,2020,65.0,35.0,True
+Lithuania,LTU,2015,0.0,100.0,True
+Lithuania,LTU,2020,0.0,100.0,True
+Luxembourg,LUX,2015,5.0,95.0,True
+Luxembourg,LUX,2020,4.0,96.0,True
+Macao,MAC,2015,2.0,98.0,True
+Macao,MAC,2020,2.0,98.0,True
+Madagascar,MDG,2015,21.0,79.0,True
+Madagascar,MDG,2020,19.0,81.0,True
+Malawi,MWI,2015,21.0,79.0,True
+Malawi,MWI,2020,18.0,82.0,True
+Malaysia,MYS,2015,6.0,94.0,True
+Malaysia,MYS,2020,5.0,95.0,True
+Maldives,MDV,2015,12.0,88.0,True
+Maldives,MDV,2020,10.0,90.0,True
+Mali,MLI,2015,73.0,27.0,True
+Mali,MLI,2020,70.0,30.0,True
+Malta,MLT,2015,1.0,99.0,True
+Malta,MLT,2020,0.0,100.0,True
+Mauritius,MUS,2015,5.0,95.0,True
+Mauritius,MUS,2020,4.0,96.0,True
+Mexico,MEX,2015,6.0,94.0,True
+Mexico,MEX,2020,5.0,95.0,True
+Middle East and North Africa (OECD),,1870,95.8,4.2,False
+Middle East and North Africa (OECD),,1880,95.3,4.7,False
+Middle East and North Africa (OECD),,1890,94.7,5.3,False
+Middle East and North Africa (OECD),,1900,94.2,5.8,False
+Middle East and North Africa (OECD),,1910,92.9,7.1,False
+Middle East and North Africa (OECD),,1920,92.5,7.5,False
+Middle East and North Africa (OECD),,1930,91.3,8.7,False
+Middle East and North Africa (OECD),,1940,89.5,10.5,False
+Middle East and North Africa (OECD),,1950,86.0,14.0,False
+Middle East and North Africa (OECD),,1960,78.9,21.1,False
+Middle East and North Africa (OECD),,1970,71.2,28.8,False
+Middle East and North Africa (OECD),,1980,60.6,39.4,False
+Middle East and North Africa (OECD),,1990,44.8,55.2,False
+Middle East and North Africa (OECD),,2000,26.2,73.8,False
+Middle East and North Africa (OECD),,2010,33.7,66.3,False
+Moldova,MDA,2015,0.0,100.0,True
+Moldova,MDA,2020,0.0,100.0,True
+Mongolia,MNG,2015,1.0,99.0,True
+Mongolia,MNG,2020,1.0,99.0,True
+Montenegro,MNE,2015,2.0,98.0,True
+Montenegro,MNE,2020,1.0,99.0,True
+Morocco,MAR,2015,39.0,61.0,True
+Morocco,MAR,2020,34.0,66.0,True
+Mozambique,MOZ,2015,58.0,42.0,True
+Mozambique,MOZ,2020,54.000004,45.999996,True
+Myanmar,MMR,2015,7.0,93.0,True
+Myanmar,MMR,2020,6.0,94.0,True
+Namibia,NAM,2015,8.0,92.0,True
+Namibia,NAM,2020,7.0,93.0,True
+Nepal,NPL,2015,38.0,62.0,True
+Nepal,NPL,2020,33.0,67.0,True
+Netherlands,NLD,2015,3.0,97.0,True
+Netherlands,NLD,2020,3.0,97.0,True
+New Caledonia,NCL,2015,4.0,96.0,True
+New Caledonia,NCL,2020,3.0,97.0,True
+New Zealand,NZL,2015,0.0,100.0,True
+New Zealand,NZL,2020,0.0,100.0,True
+Nicaragua,NIC,2015,17.0,83.0,True
+Nicaragua,NIC,2020,15.000001,85.0,True
+Niger,NER,2015,72.0,28.0,True
+Niger,NER,2020,67.0,33.0,True
+Nigeria,NGA,2015,28.0,72.0,True
+Nigeria,NGA,2020,23.0,77.0,True
+North Macedonia,MKD,2015,3.0,97.0,True
+North Macedonia,MKD,2020,2.0,98.0,True
+Norway,NOR,2015,0.0,100.0,True
+Norway,NOR,2020,0.0,100.0,True
+Pakistan,PAK,2015,47.0,53.0,True
+Pakistan,PAK,2020,43.0,57.0,True
+Palestine,PSE,2015,7.0,93.0,True
+Palestine,PSE,2020,5.0,95.0,True
+Panama,PAN,2015,5.0,95.0,True
+Panama,PAN,2020,4.0,96.0,True
+Paraguay,PRY,2015,4.0,96.0,True
+Paraguay,PRY,2020,3.0,97.0,True
+Peru,PER,2015,5.0,95.0,True
+Peru,PER,2020,4.0,96.0,True
+Philippines,PHL,2015,2.0,98.0,True
+Philippines,PHL,2020,1.0,99.0,True
+Poland,POL,2015,1.0,99.0,True
+Poland,POL,2020,0.0,100.0,True
+Portugal,PRT,2015,4.0,96.0,True
+Portugal,PRT,2020,3.0,97.0,True
+Puerto Rico,PRI,2015,2.0,98.0,True
+Puerto Rico,PRI,2020,2.0,98.0,True
+Qatar,QAT,2015,4.0,96.0,True
+Qatar,QAT,2020,3.0,97.0,True
+Romania,ROU,2015,2.0,98.0,True
+Romania,ROU,2020,1.0,99.0,True
+Russia,RUS,2015,0.0,100.0,True
+Russia,RUS,2020,0.0,100.0,True
+Rwanda,RWA,2015,24.0,76.0,True
+Rwanda,RWA,2020,20.0,80.0,True
+Saint Lucia,LCA,2015,2.0,98.0,True
+Saint Lucia,LCA,2020,1.0,99.0,True
+Saint Vincent and the Grenadines,VCT,2015,1.0,99.0,True
+Saint Vincent and the Grenadines,VCT,2020,1.0,99.0,True
+Samoa,WSM,2015,0.0,100.0,True
+Samoa,WSM,2020,0.0,100.0,True
+Sao Tome and Principe,STP,2015,9.0,91.0,True
+Sao Tome and Principe,STP,2020,7.0,93.0,True
+Saudi Arabia,SAU,2015,10.0,90.0,True
+Saudi Arabia,SAU,2020,8.0,92.0,True
+Senegal,SEN,2015,52.0,48.0,True
+Senegal,SEN,2020,47.0,53.0,True
+Serbia,SRB,2015,1.0,99.0,True
+Serbia,SRB,2020,1.0,99.0,True
+Sierra Leone,SLE,2015,52.0,48.0,True
+Sierra Leone,SLE,2020,49.0,51.0,True
+Singapore,SGP,2015,4.0,96.0,True
+Singapore,SGP,2020,3.0,97.0,True
+Slovakia,SVK,2015,0.0,100.0,True
+Slovakia,SVK,2020,0.0,100.0,True
+Slovenia,SVN,2015,0.0,100.0,True
+Slovenia,SVN,2020,0.0,100.0,True
+Somalia,SOM,2015,48.0,52.0,True
+Somalia,SOM,2020,43.0,57.0,True
+South Africa,ZAF,2015,5.0,95.0,True
+South Africa,ZAF,2020,4.0,96.0,True
+South Korea,KOR,2015,3.0,97.0,True
+South Korea,KOR,2020,2.0,98.0,True
+South and South-East Asia (OECD),,1870,98.2,1.8,False
+South and South-East Asia (OECD),,1880,97.8,2.2,False
+South and South-East Asia (OECD),,1890,97.5,2.5,False
+South and South-East Asia (OECD),,1900,95.0,5.0,False
+South and South-East Asia (OECD),,1910,93.7,6.3,False
+South and South-East Asia (OECD),,1920,91.4,8.6,False
+South and South-East Asia (OECD),,1930,88.5,11.5,False
+South and South-East Asia (OECD),,1940,84.8,15.2,False
+South and South-East Asia (OECD),,1950,80.3,19.7,False
+South and South-East Asia (OECD),,1960,74.4,25.6,False
+South and South-East Asia (OECD),,1970,65.6,34.4,False
+South and South-East Asia (OECD),,1980,59.5,40.5,False
+South and South-East Asia (OECD),,1990,46.3,53.7,False
+South and South-East Asia (OECD),,2000,29.7,70.3,False
+South and South-East Asia (OECD),,2010,34.1,65.9,False
+Spain,ESP,2015,1.0,99.0,True
+Spain,ESP,2020,1.0,99.0,True
+Sub-Sahara Africa (OECD),,1870,98.2,1.8,False
+Sub-Sahara Africa (OECD),,1880,98.0,2.0,False
+Sub-Sahara Africa (OECD),,1890,97.6,2.4,False
+Sub-Sahara Africa (OECD),,1900,97.1,2.9,False
+Sub-Sahara Africa (OECD),,1910,96.4,3.6,False
+Sub-Sahara Africa (OECD),,1920,95.6,4.4,False
+Sub-Sahara Africa (OECD),,1930,93.7,6.3,False
+Sub-Sahara Africa (OECD),,1940,90.5,9.5,False
+Sub-Sahara Africa (OECD),,1950,86.6,13.4,False
+Sub-Sahara Africa (OECD),,1960,79.6,20.4,False
+Sub-Sahara Africa (OECD),,1970,74.9,25.1,False
+Sub-Sahara Africa (OECD),,1980,67.9,32.1,False
+Sub-Sahara Africa (OECD),,1990,54.8,45.2,False
+Sub-Sahara Africa (OECD),,2000,34.6,65.4,False
+Sub-Sahara Africa (OECD),,2010,41.6,58.4,False
+Sudan,SDN,2015,56.0,44.0,True
+Sudan,SDN,2020,50.0,50.0,True
+Suriname,SUR,2015,0.0,100.0,True
+Suriname,SUR,2020,0.0,100.0,True
+Sweden,SWE,2015,0.0,100.0,True
+Sweden,SWE,2020,0.0,100.0,True
+Switzerland,CHE,2015,0.0,100.0,True
+Switzerland,CHE,2020,0.0,100.0,True
+Syria,SYR,2015,15.000001,85.0,True
+Syria,SYR,2020,12.0,88.0,True
+Tajikistan,TJK,2015,2.0,98.0,True
+Tajikistan,TJK,2020,2.0,98.0,True
+Tanzania,TZA,2015,15.000001,85.0,True
+Tanzania,TZA,2020,12.0,88.0,True
+Thailand,THA,2015,4.0,96.0,True
+Thailand,THA,2020,3.0,97.0,True
+Tonga,TON,2015,1.0,99.0,True
+Tonga,TON,2020,1.0,99.0,True
+Trinidad and Tobago,TTO,2015,1.0,99.0,True
+Trinidad and Tobago,TTO,2020,1.0,99.0,True
+Tunisia,TUN,2015,19.0,81.0,True
+Tunisia,TUN,2020,16.0,84.0,True
+Turkey,TUR,2015,7.0,93.0,True
+Turkey,TUR,2020,5.0,95.0,True
+Turkmenistan,TKM,2015,0.0,100.0,True
+Turkmenistan,TKM,2020,0.0,100.0,True
+Uganda,UGA,2015,17.0,83.0,True
+Uganda,UGA,2020,15.000001,85.0,True
+Ukraine,UKR,2015,0.0,100.0,True
+Ukraine,UKR,2020,0.0,100.0,True
+United Arab Emirates,ARE,2015,7.0,93.0,True
+United Arab Emirates,ARE,2020,6.0,94.0,True
+United Kingdom,GBR,2015,1.0,99.0,True
+United Kingdom,GBR,2020,1.0,99.0,True
+United States,USA,2015,1.0,99.0,True
+United States,USA,2020,0.0,100.0,True
+Uruguay,URY,2015,1.0,99.0,True
+Uruguay,URY,2020,1.0,99.0,True
+Vanuatu,VUT,2015,14.0,86.0,True
+Vanuatu,VUT,2020,11.0,89.0,True
+Venezuela,VEN,2015,4.0,96.0,True
+Venezuela,VEN,2020,3.0,97.0,True
+Vietnam,VNM,2015,5.0,95.0,True
+Vietnam,VNM,2020,5.0,95.0,True
+Western Europe (OECD),,1870,40.0,60.0,False
+Western Europe (OECD),,1880,30.8,69.2,False
+Western Europe (OECD),,1890,24.7,75.3,False
+Western Europe (OECD),,1900,19.1,80.9,False
+Western Europe (OECD),,1910,17.4,82.6,False
+Western Europe (OECD),,1920,13.3,86.7,False
+Western Europe (OECD),,1930,13.2,86.8,False
+Western Europe (OECD),,1940,9.1,90.9,False
+Western Europe (OECD),,1950,8.7,91.3,False
+Western Europe (OECD),,1960,6.1,93.9,False
+Western Europe (OECD),,1970,4.0,96.0,False
+Western Europe (OECD),,1980,1.4,98.6,False
+Western Europe (OECD),,1990,0.5,99.5,False
+Western Europe (OECD),,2000,0.2,99.8,False
+Western Europe (OECD),,2010,0.4,99.6,False
+Western Offshoots (OECD),,1870,17.7,82.3,False
+Western Offshoots (OECD),,1880,13.5,86.5,False
+Western Offshoots (OECD),,1890,7.5,92.5,False
+Western Offshoots (OECD),,1900,3.1,96.9,False
+Western Offshoots (OECD),,1910,3.3,96.7,False
+Western Offshoots (OECD),,1920,2.0,98.0,False
+Western Offshoots (OECD),,1930,1.2,98.8,False
+Western Offshoots (OECD),,1940,0.0,100.0,False
+Western Offshoots (OECD),,1950,0.0,100.0,False
+Western Offshoots (OECD),,1960,0.0,100.0,False
+Western Offshoots (OECD),,1970,0.0,100.0,False
+Western Offshoots (OECD),,1980,0.0,100.0,False
+Western Offshoots (OECD),,1990,0.0,100.0,False
+Western Offshoots (OECD),,2000,0.0,100.0,False
+Western Offshoots (OECD),,2010,0.0,100.0,False
+World,OWID_WRL,1820,82.81073,17.189274,False
+World,OWID_WRL,1870,76.1,23.9,False
+World,OWID_WRL,1880,73.3,26.7,False
+World,OWID_WRL,1890,70.4,29.6,False
+World,OWID_WRL,1900,66.8,33.2,False
+World,OWID_WRL,1910,64.4,35.6,False
+World,OWID_WRL,1920,61.4,38.6,False
+World,OWID_WRL,1930,59.1,40.9,False
+World,OWID_WRL,1940,54.1,45.9,False
+World,OWID_WRL,1950,51.0,49.0,False
+World,OWID_WRL,1960,46.3,53.7,False
+World,OWID_WRL,1970,39.1,60.9,False
+World,OWID_WRL,1980,37.0,63.0,False
+World,OWID_WRL,1990,28.9,71.1,False
+World,OWID_WRL,2000,18.5,81.5,False
+World,OWID_WRL,2010,21.5,78.5,False
+World,OWID_WRL,2015,14.0,86.0,False
+World,OWID_WRL,2020,13.0,87.0,False
+Zambia,ZMB,2015,6.0,94.0,True
+Zambia,ZMB,2020,5.0,95.0,True
+Zimbabwe,ZWE,2015,4.0,96.0,True
+Zimbabwe,ZWE,2020,3.0,97.0,True

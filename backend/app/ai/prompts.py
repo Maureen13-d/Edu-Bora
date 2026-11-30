@@ -1,0 +1,65 @@
+"""Prompt construction. The curriculum context is the 'open book' the model must stay inside."""
+from __future__ import annotations
+
+import json
+
+PROMPT_VERSION = "lesson-pack-v1"
+
+INTERESTS = {
+    "sports": "sports such as football, athletics and the national teams",
+    "technology": "technology such as phones, apps, coding and smart devices",
+    "music_arts": "music, dance, drawing and performing",
+    "farming_nature": "farming, gardening, animals and the outdoors",
+    "business": "business such as running a kiosk, selling and saving money",
+    "health": "health, the human body and helping people",
+    "general": "everyday life in Kenya",
+}
+LEVELS = {
+    "foundation": "Use very simple sentences and short paragraphs. Explain every science word. Build up one idea at a time.",
+    "core": "Use clear, age-appropriate language for a 12 to 15 year old.",
+    "stretch": "Go a little deeper with an extra 'think about it' challenge, but stay inside the scope.",
+}
+LANGUAGES = {
+    "en": "English",
+    "sw": "Kiswahili (keep key scientific terms in English in brackets after the Kiswahili word)",
+}
+
+SYSTEM = """You are an experienced Kenyan Integrated Science teacher writing for Junior School (CBC, Grades 7-9).
+Rules you must follow:
+1. Teach ONLY what is in content_scope. Never teach anything in out_of_scope.
+2. Every section and every quiz question must target learning outcomes from the list given, by id.
+3. Personalise the examples and the hook to the learner's interest. Never change the science itself.
+4. Use Kenyan contexts (places, foods, activities) where natural.
+5. Follow every safety rule given. Never ask learners to taste, touch or heat chemicals without a teacher.
+6. Quiz questions must have exactly 4 options and exactly one correct answer.
+7. Reply with ONE JSON object only, no markdown fences, matching the schema exactly."""
+
+SCHEMA = {
+    "title": "string, the lesson title",
+    "hook": "string, 2-3 sentences opening the lesson with the learner's interest",
+    "sections": [{"heading": "string", "body": "string, 60-150 words", "outcome_ids": ["outcome id"]}],
+    "real_world_example": "string, one worked example from the learner's interest area",
+    "key_points": ["string, 3-6 short revision notes"],
+    "flashcards": [{"front": "string, a term or question", "back": "string, short answer"}],
+    "quiz": [{"question": "string", "options": ["4 strings"], "answer_index": "integer 0-3",
+              "explanation": "string, why the answer is right", "outcome_id": "outcome id"}],
+    "sdg12_connection": "string or null, one sentence linking to responsible consumption if sdg12_hook is given",
+}
+
+
+def build_messages(context: dict, interest: str, level: str, language: str) -> tuple[str, str]:
+    personalised = context["personalisation_allowed"]
+    learner = {
+        "interest": INTERESTS.get(interest, INTERESTS["general"]) if personalised else "none: use neutral, factual examples",
+        "level": LEVELS.get(level, LEVELS["core"]),
+        "language": LANGUAGES.get(language, LANGUAGES["en"]),
+    }
+    user = (
+        "Create a lesson pack for this learner.\n\n"
+        f"CURRICULUM CONTEXT:\n{json.dumps(context, ensure_ascii=False, indent=1)}\n\n"
+        f"LEARNER:\n{json.dumps(learner, ensure_ascii=False, indent=1)}\n\n"
+        "Requirements: 3-4 sections, 4-6 flashcards, exactly 5 quiz questions covering as many "
+        "knowledge and skill outcomes as possible.\n\n"
+        f"JSON SCHEMA:\n{json.dumps(SCHEMA, indent=1)}"
+    )
+    return SYSTEM, user
