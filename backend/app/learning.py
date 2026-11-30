@@ -185,6 +185,18 @@ def record_practice(user_id: int, resource_id: int, sub_strand_id: str, step: in
     conn.commit()
 
 
+def nudge_mastery(user_id: int, outcome_id: str, score_: float) -> None:
+    """A companion answer moves the existing mastery figure a little (same weight as a quick check)."""
+    conn = get_conn()
+    row = conn.execute("SELECT mastery FROM outcome_mastery WHERE user_id=? AND outcome_id=?", (user_id, outcome_id)).fetchone()
+    old = row["mastery"] if row else 0.5
+    conn.execute(
+        """INSERT INTO outcome_mastery (user_id, outcome_id, sub_strand_id, mastery, correct, answered, updated_at)
+           VALUES (?,?,?,?,0,0,?) ON CONFLICT(user_id, outcome_id) DO UPDATE SET mastery=excluded.mastery,
+           updated_at=excluded.updated_at""",
+        (user_id, outcome_id, outcome_id.rsplit("-", 1)[0], old + PRACTICE_WEIGHT * (score_ - old), now()))
+
+
 def learning_pattern(user_id: int, recent: int = 20) -> dict:
     """How this learner learns, from their last quick checks: how often right first time, how many tries."""
     rows = get_conn().execute("SELECT attempts FROM practice_events WHERE user_id=? ORDER BY id DESC LIMIT ?",

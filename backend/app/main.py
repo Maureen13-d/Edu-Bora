@@ -16,6 +16,7 @@ from .ai.generator import JSON_FIELDS, create_resource, generate_pack, get_lesso
 from .ai.prompts import INTERESTS
 from .ai.providers import provider_status
 from .ai.validator import validate_pack
+from .agent import orchestrator, policy
 from .curriculum import get_kb
 from .db import get_conn, now, row_to_dict
 
@@ -62,6 +63,16 @@ class PracticeIn(BaseModel):
     step: int = Field(ge=0, le=20)
     attempts: int = Field(ge=1, le=6)
     wrong_options: list[int] = []   # options tried before the right one, in order
+
+
+class CompanionIn(BaseModel):
+    step: int | None = None
+    event: dict
+
+
+class ConsentIn(BaseModel):
+    given: bool
+    note: str | None = Field(default=None, max_length=200)
 
 
 class StudyTickIn(BaseModel):
@@ -626,6 +637,141 @@ def assign(body: AssignIn, user: dict = Depends(auth.require_teacher)):
 # ---------- web app ----------
 if STATIC.exists():
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+
+# ---------- learning companion (agent) ----------
+@app.post("/api/student/companion/{resource_id}")
+def companion_turn(resource_id: int, body: CompanionIn, user: dict = Depends(auth.require_student)):
+    _require_profile(user)
+    policy.purge_expired()
+    try:
+        return orchestrator.handle_turn(user["id"], resource_id, body.step, body.event)
+    except orchestrator.CompanionError as e:
+        raise HTTPException(status_code=e.status, detail=e.detail)
+
+
+@app.get("/api/student/companion/{resource_id}/history")
+def companion_history(resource_id: int, user: dict = Depends(auth.require_student)):
+    rows = get_conn().execute("SELECT id, role, text, meta, created_at FROM companion_messages WHERE user_id=? AND resource_id=? "
+                              "ORDER BY id DESC LIMIT 30", (user["id"], resource_id)).fetchall()
+    out = []
+    for r in rows[::-1]:
+        meta = json.loads(r["meta"])
+        out.append({"id": r["id"], "role": r["role"], "text": r["text"], "reason": meta.get("reason"),
+                    "sources": meta.get("sources", []), "action": meta.get("action")})
+    return {"messages": out, "consent": policy.has_consent(user["id"])}
+
+
+@app.get("/api/student/learner-model")
+def my_learner_model(user: dict = Depends(auth.require_student)):
+    """Everything Edu-Bora believes about this learner, so they can check and correct it."""
+    _require_profile(user)
+    return learner_model.learner_view(user["id"]) | {"consent": policy.has_consent(user["id"])}
+
+
+@app.post("/api/student/learner-model/hypotheses/{hid}/reject")
+def reject_my_hypothesis(hid: int, user: dict = Depends(auth.require_student)):
+    if not learner_model.reject_hypothesis(user["id"], hid):
+        raise HTTPException(status_code=404, detail="Not found")
+    return {"ok": True}
+
+
+def _real_students() -> list[dict]:
+    return [dict(r) for r in get_conn().execute(
+        "SELECT u.id, u.display_name FROM users u WHERE u.role='student' AND u.is_simulated=0 ORDER BY u.display_name")]
+
+
+@app.get("/api/teacher/insights")
+def teacher_insights(user: dict = Depends(auth.require_teacher)):
+    """Evidence only: misconceptions, what teaching approaches worked, who needs a person. No inferred profiles."""
+    conn, kb = get_conn(), get_kb()
+    mis = [dict(r) for r in conn.execute(
+        """SELECT c.id, c.description, c.sub_strand_id, lm.status, COUNT(*) n FROM learner_misconceptions lm
+           JOIN misconception_catalogue c ON c.id = lm.misconception_id GROUP BY c.id, lm.status ORDER BY n DESC""")]
+    by_m: dict = {}
+    for r in mis:
+        m = by_m.setdefault(r["id"], {"id": r["id"], "description": r["description"], "topic": kb.get(r["sub_strand_id"]).title,
+                                      "suspected": 0, "confirmed": 0, "resolved": 0})
+        m[r["status"]] = r["n"]
+    approaches = [dict(r) for r in conn.execute(
+        """SELECT sub_strand_id, approach, SUM(status='helped') helped, SUM(status='no_change') no_change,
+           SUM(status='unclear') unclear FROM interventions WHERE status != 'open' AND approach IS NOT NULL
+           GROUP BY sub_strand_id, approach""")]
+    for a in approaches:
+        a["topic"] = kb.get(a["sub_strand_id"]).title
+    attention = [dict(r) for r in conn.execute(
+        """SELECT u.id, u.display_name, c.description, i.outcome_id, COUNT(*) failed FROM interventions i
+           JOIN users u ON u.id = i.user_id LEFT JOIN learner_misconceptions lm ON lm.user_id = i.user_id
+           AND lm.status != 'resolved' LEFT JOIN misconception_catalogue c ON c.id = lm.misconception_id
+           AND c.outcome_id = i.outcome_id WHERE i.status='no_change' GROUP BY u.id, i.outcome_id HAVING failed >= 2""")]
+    proposed = [dict(r) for r in conn.execute("SELECT id, description, sub_strand_id, outcome_id FROM misconception_catalogue "
+                                               "WHERE status='proposed'")]
+    consent = {r["user_id"] for r in conn.execute("SELECT user_id FROM guardian_consent")}
+    alerts = conn.execute("SELECT COUNT(*) FROM safeguarding_alerts WHERE status='open'").fetchone()[0]
+    return {"misconceptions": sorted(by_m.values(), key=lambda m: -(m["suspected"] + m["confirmed"])),
+            "approaches": approaches, "attention": attention, "proposed_misconceptions": proposed,
+            "students": [s | {"consent": s["id"] in consent} for s in _real_students()],
+            "safeguarding": {"is_lead": bool(user.get("safeguarding_lead")), "open_alerts": alerts if user.get("safeguarding_lead") else None}}
+
+
+@app.post("/api/teacher/misconceptions/{mid}/review")
+def review_misconception(mid: str, body: ReviewIn, user: dict = Depends(auth.require_teacher)):
+    if body.action not in ("approve", "reject"):
+        raise HTTPException(status_code=422, detail="action must be approve or reject")
+    cur = get_conn().execute("UPDATE misconception_catalogue SET status=? WHERE id=? AND status='proposed'",
+                             ("approved" if body.action == "approve" else "rejected", mid))
+    policy.audit(user["id"], f"misconception_{body.action}", mid)
+    get_conn().commit()
+    if cur.rowcount != 1:
+        raise HTTPException(status_code=404, detail="No proposed misconception with that id")
+    return {"ok": True}
+
+
+@app.post("/api/teacher/students/{student_id}/consent")
+def record_consent(student_id: int, body: ConsentIn, user: dict = Depends(auth.require_teacher)):
+    row = get_conn().execute("SELECT 1 FROM users WHERE id=? AND role='student'", (student_id,)).fetchone()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Student not found")
+    policy.set_consent(student_id, user["id"], body.given, body.note)
+    return {"consent": body.given}
+
+
+def _require_lead(user: dict) -> None:
+    if not user.get("safeguarding_lead"):
+        raise HTTPException(status_code=403, detail="Safeguarding lead only")
+
+
+@app.get("/api/teacher/safeguarding")
+def safeguarding_alerts(user: dict = Depends(auth.require_teacher)):
+    _require_lead(user)
+    return [dict(r) for r in get_conn().execute(
+        """SELECT a.id, a.category, a.status, a.created_at, u.display_name FROM safeguarding_alerts a
+           JOIN users u ON u.id = a.user_id ORDER BY a.id DESC LIMIT 50""")]
+
+
+@app.get("/api/teacher/safeguarding/{alert_id}/transcript")
+def safeguarding_transcript(alert_id: int, user: dict = Depends(auth.require_teacher)):
+    """Only the safeguarding lead, only while the 14-day transcript exists, and every look is logged."""
+    _require_lead(user)
+    a = get_conn().execute("SELECT * FROM safeguarding_alerts WHERE id=?", (alert_id,)).fetchone()
+    if a is None:
+        raise HTTPException(status_code=404, detail="Alert not found")
+    policy.audit(user["id"], "viewed_transcript", f"alert:{alert_id}")
+    get_conn().commit()
+    since = (datetime.fromisoformat(a["created_at"]) - timedelta(days=1)).isoformat(timespec="seconds")
+    rows = get_conn().execute("SELECT role, text, created_at FROM companion_messages WHERE user_id=? AND created_at >= ? "
+                              "ORDER BY id LIMIT 40", (a["user_id"], since)).fetchall()
+    return {"alert": dict(a), "messages": [dict(r) for r in rows]}
+
+
+@app.post("/api/teacher/safeguarding/{alert_id}/acknowledge")
+def acknowledge_alert(alert_id: int, user: dict = Depends(auth.require_teacher)):
+    _require_lead(user)
+    get_conn().execute("UPDATE safeguarding_alerts SET status='acknowledged', acknowledged_by=?, acknowledged_at=? WHERE id=?",
+                       (user["id"], now(), alert_id))
+    policy.audit(user["id"], "acknowledged_alert", f"alert:{alert_id}")
+    get_conn().commit()
+    return {"ok": True}
 
 
 @app.get("/", include_in_schema=False)
