@@ -81,7 +81,8 @@ def test_quiz_updates_mastery(client):
     onboard(client, h)
     lesson = client.get("/api/student/lesson/IS-G7-2.1", headers=h).json()["resource"]
     rid = lesson["id"]
-    correct = [q["answer_index"] for q in bank.for_sub_strand("IS-G7-2.1")]
+    full = client.get(f"/api/teacher/resources/{rid}", headers=login(client, "teacher")).json()["content"]
+    correct = [q["answer_index"] for q in full["quiz"]]
     r = client.post(f"/api/student/quiz/{rid}", json={"answers": correct}, headers=h).json()
     assert r["score"] == r["total"] and r["mastery_after"] == 1.0
     r2 = client.post(f"/api/student/quiz/{rid}", json={"answers": [None] * len(correct)}, headers=h).json()

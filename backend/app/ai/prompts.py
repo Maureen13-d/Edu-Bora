@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 
-PROMPT_VERSION = "lesson-pack-v1"
+PROMPT_VERSION = "lesson-pack-v2"
 
 INTERESTS = {
     "sports": "sports such as football, athletics and the national teams",
@@ -32,12 +32,27 @@ Rules you must follow:
 4. Use Kenyan contexts (places, foods, activities) where natural.
 5. Follow every safety rule given. Never ask learners to taste, touch or heat chemicals without a teacher.
 6. Quiz questions must have exactly 4 options and exactly one correct answer.
-7. Reply with ONE JSON object only, no markdown fences, matching the schema exactly."""
+7. Teach like a good teacher, not a summary: each section is ONE step that explains ONE idea in plain,
+   friendly words ("you"), with a concrete Kenyan example, real facts and numbers from the scope.
+   Never write filler such as "in this part we look at" or "your teacher will guide you".
+8. Each section has a simple picture (a few short labels the app draws as a diagram) and a quick
+   "try it" question with 3 options that checks that step before moving on.
+9. Reply with ONE JSON object only, no markdown fences, matching the schema exactly."""
 
 SCHEMA = {
     "title": "string, the lesson title",
     "hook": "string, 2-3 sentences opening the lesson with the learner's interest",
-    "sections": [{"heading": "string", "body": "string, 60-150 words", "outcome_ids": ["outcome id"]}],
+    "sections": [{
+        "heading": "string, short step title",
+        "body": "string, 60-120 words explaining one idea with a concrete example",
+        "outcome_ids": ["outcome id"],
+        "picture": {"kind": "flow | parts | compare",
+                    "title": "string, short",
+                    "items": ["flow: 3-5 steps in order; parts: 3-6 labelled parts (each under 8 words)"],
+                    "left": {"title": "compare only", "items": ["2-4 short labels"]},
+                    "right": {"title": "compare only", "items": ["2-4 short labels"]}},
+        "try_it": {"question": "string", "options": ["3 strings"], "answer_index": "integer 0-2",
+                   "explanation": "string, one sentence"}}],
     "real_world_example": "string, one worked example from the learner's interest area",
     "key_points": ["string, 3-6 short revision notes"],
     "flashcards": [{"front": "string, a term or question", "back": "string, short answer"}],
@@ -58,7 +73,7 @@ def build_messages(context: dict, interest: str, level: str, language: str) -> t
         "Create a lesson pack for this learner.\n\n"
         f"CURRICULUM CONTEXT:\n{json.dumps(context, ensure_ascii=False, indent=1)}\n\n"
         f"LEARNER:\n{json.dumps(learner, ensure_ascii=False, indent=1)}\n\n"
-        "Requirements: 3-4 sections, 4-6 flashcards, exactly 5 quiz questions covering as many "
+        "Requirements: 3-5 sections (steps), each with a picture and a try_it, 4-6 flashcards, exactly 5 quiz questions covering as many "
         "knowledge and skill outcomes as possible.\n\n"
         f"JSON SCHEMA:\n{json.dumps(SCHEMA, indent=1)}"
     )

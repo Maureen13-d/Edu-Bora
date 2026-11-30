@@ -1,0 +1,293 @@
+{
+  "_about": "Hand-written lessons for the demo topics, used when no AI is connected or the AI fails. Drafted by the AI assistant from the curriculum scope; a teacher must review and approve them like any other resource. Format: lesson-pack-v2 (each section is a step with an optional picture and a 'try it' check).",
+  "lessons": {
+    "IS-G7-2.1": {
+      "title": "Mixtures and How to Separate Them",
+      "hook": "Think of a cup of chai. The sugar disappears, but it is still there: you can taste it. Today you will learn how scientists get dissolved things back out of a mixture.",
+      "sections": [
+        {
+          "heading": "Solutions: solute + solvent",
+          "body": "A mixture is two or more substances mixed together but not joined chemically. In a homogeneous mixture you cannot see the separate parts: salt stirred into water looks like plain water. The substance that dissolves (the salt) is the solute. The liquid it dissolves in (the water) is the solvent. Together they make a solution. If you can see the parts, like sand in water, the mixture is heterogeneous. Homogeneous mixtures can be solid-solid (brass, made of copper and zinc), solid-liquid (sugar in tea), liquid-liquid (ethanol in water) or gas-gas (air).",
+          "outcome_ids": ["IS-G7-2.1-a"],
+          "picture": {"kind": "compare", "title": "Two kinds of mixture",
+                      "left": {"title": "Homogeneous", "items": ["Looks the same all through", "Salt in water", "Sugar in tea", "Air"]},
+                      "right": {"title": "Heterogeneous", "items": ["You can see the parts", "Sand in water", "Beans and maize", "Oil on water"]}},
+          "try_it": {"question": "In salty water, which part is the solute?", "options": ["The salt", "The water", "The cup"], "answer_index": 0,
+                     "explanation": "The solute is the substance that dissolves. The salt dissolves in the water, which is the solvent."}
+        },
+        {
+          "heading": "Evaporation and crystallisation",
+          "body": "To get salt back from salty water, heat it. The water turns into vapour and escapes, and the salt is left behind: this is evaporation. Crystallisation is gentler. You heat the solution only until it is very concentrated, then leave it to cool slowly. Neat crystals grow as it cools. Sugar factories use crystallisation, and salt works near Malindi let the sun evaporate sea water in shallow pans.",
+          "outcome_ids": ["IS-G7-2.1-a", "IS-G7-2.1-b"],
+          "picture": {"kind": "flow", "title": "Getting salt from salty water",
+                      "items": ["Salty water in a dish", "Heat it (or leave it in the sun)", "Water turns to vapour and escapes", "Salt crystals are left behind"]},
+          "try_it": {"question": "Evaporation gets the salt back. What happens to the water?", "options": ["It escapes as vapour", "It turns into salt", "It stays in the dish"], "answer_index": 0,
+                     "explanation": "During evaporation the water becomes vapour and leaves. That is why evaporation cannot give you the water back."}
+        },
+        {
+          "heading": "Distillation: getting the liquid back",
+          "body": "What if you want the water, not the salt? Use simple distillation. Boil the solution. The vapour travels into a condenser, a tube kept cold by running water, and turns back into liquid. This pure liquid, the distillate, drips into a beaker while the salt stays in the flask. Fractional distillation separates liquids that boil at different temperatures, such as ethanol (78 °C) and water (100 °C). Oil refineries use it to split crude oil into petrol, kerosene and diesel.",
+          "outcome_ids": ["IS-G7-2.1-a", "IS-G7-2.1-b"],
+          "picture": {"kind": "flow", "title": "Simple distillation",
+                      "items": ["Boil the solution in a flask", "Vapour rises into the condenser", "Cold water cools the vapour", "Pure liquid (distillate) drips out"]},
+          "try_it": {"question": "Why is the condenser kept cold?", "options": ["To turn the vapour back into liquid", "To make the salt melt", "To stop the flask boiling"], "answer_index": 0,
+                     "explanation": "Cooling the vapour makes it condense back into a liquid, so it can be collected."}
+        },
+        {
+          "heading": "Sublimation, solvent extraction and chromatography",
+          "body": "Some solids turn straight into a gas when heated, without melting first. This is sublimation, and it separates a solid like ammonium chloride from salt (your teacher will show this). Solvent extraction uses a solvent to pull one substance out of a mixture: making tea uses hot water to extract the flavour from tea leaves. Chromatography separates colours. Put a dot of ink on filter paper and dip the end in water. As the water climbs, it carries each dye a different distance, so the colours spread apart.",
+          "outcome_ids": ["IS-G7-2.1-a", "IS-G7-2.1-b"],
+          "picture": {"kind": "parts", "title": "More ways to separate",
+                      "items": ["Sublimation: solid turns straight to gas", "Solvent extraction: a solvent pulls one part out", "Chromatography: dyes travel different distances"]},
+          "try_it": {"question": "Which method would show the different dyes in black ink?", "options": ["Chromatography", "Sublimation", "Evaporation"], "answer_index": 0,
+                     "explanation": "In chromatography each dye moves a different distance up the paper, so the colours separate."}
+        }
+      ],
+      "real_world_example": "At salt works near Malindi, sea water fills wide, shallow pans. Day after day the sun evaporates the water, and workers rake up the salt crystals that are left. It is evaporation and crystallisation powered by the sun.",
+      "key_points": [
+        "Solute + solvent = solution (a homogeneous mixture).",
+        "Evaporation and crystallisation get the dissolved solid back.",
+        "Simple distillation gets the pure liquid back; fractional distillation separates liquids with different boiling points.",
+        "Sublimation, solvent extraction and chromatography separate other mixtures.",
+        "We use these methods for salt, sugar, clean water, fuels and testing dyes."
+      ],
+      "flashcards": [
+        {"front": "Solute", "back": "The substance that dissolves (e.g. salt)."},
+        {"front": "Solvent", "back": "The liquid that does the dissolving (e.g. water)."},
+        {"front": "Distillate", "back": "The pure liquid collected after distillation."},
+        {"front": "Fractional distillation", "back": "Separates liquids that boil at different temperatures."},
+        {"front": "Chromatography", "back": "Separates the colours (dyes) in a mixture such as ink."}
+      ],
+      "quiz": [
+        {"question": "Which method gives you pure water from salty water?", "options": ["Simple distillation", "Filtration", "Chromatography", "Sublimation"], "answer_index": 0,
+         "explanation": "Distillation boils off the water and condenses it again. Filtration cannot remove dissolved salt.", "outcome_id": "IS-G7-2.1-a"},
+        {"question": "Ethanol boils at 78 °C and water at 100 °C. Which method separates them?", "options": ["Fractional distillation", "Evaporation", "Using a magnet", "Picking by hand"], "answer_index": 0,
+         "explanation": "Fractional distillation separates liquids with different boiling points.", "outcome_id": "IS-G7-2.1-a"},
+        {"question": "Which of these is a homogeneous mixture?", "options": ["Sugar dissolved in tea", "Sand in water", "Beans mixed with maize", "Oil floating on water"], "answer_index": 0,
+         "explanation": "Dissolved sugar cannot be seen: the tea looks the same all through.", "outcome_id": "IS-G7-2.1-a"},
+        {"question": "Salt works near Malindi get salt from sea water mainly by:", "options": ["Evaporation by the sun", "Chromatography", "Distillation in a condenser", "Sublimation"], "answer_index": 0,
+         "explanation": "The sun evaporates the water in shallow pans and the salt is left behind.", "outcome_id": "IS-G7-2.1-b"},
+        {"question": "Chromatography is used in daily life to:", "options": ["Check the dyes in food colouring or ink", "Boil drinking water", "Dry clothes faster", "Make iron rods"], "answer_index": 0,
+         "explanation": "Chromatography separates and identifies the colours in a mixture.", "outcome_id": "IS-G7-2.1-b"}
+      ],
+      "sdg12_connection": "Separating mixtures lets us recover and reuse materials, like getting clean water back by distillation or sorting waste so it can be recycled."
+    },
+
+    "IS-G7-2.2": {
+      "title": "Acids, Bases and Indicators",
+      "hook": "Lemon juice, vinegar, soap and toothpaste are all in a Kenyan home. Some are acids and some are bases. Today you will learn how scientists tell them apart without tasting or touching them.",
+      "sections": [
+        {
+          "heading": "Acids and bases at home",
+          "body": "Many things around you are acids: lemon juice, vinegar, sour milk (maziwa lala) and soda. Others are bases: soap, toothpaste, baking soda and antacid tablets. A base that dissolves in water is called an alkali. Some substances are neither, like pure water and salt solution: they are neutral. In the laboratory, never taste or touch a substance to find out what it is. Scientists use indicators instead.",
+          "outcome_ids": ["IS-G7-2.2-a", "IS-G7-2.2-d"],
+          "picture": {"kind": "compare", "title": "Acids or bases?",
+                      "left": {"title": "Acids", "items": ["Lemon juice", "Vinegar", "Sour milk", "Soda"]},
+                      "right": {"title": "Bases", "items": ["Soap", "Toothpaste", "Baking soda", "Antacid tablets"]}},
+          "try_it": {"question": "Pure water is:", "options": ["Neutral", "An acid", "A base"], "answer_index": 0,
+                     "explanation": "Pure water is neither an acid nor a base, so it is neutral."}
+        },
+        {
+          "heading": "Testing with litmus paper",
+          "body": "Litmus is an indicator: a substance that changes colour in acids and bases. It comes as blue and red paper strips. Dip a strip into the liquid with a dropper or glass rod. Acids turn blue litmus red. Bases turn red litmus blue. A neutral liquid leaves both colours unchanged. Always test with both strips, and wash the glass rod between tests so one liquid does not mix with the next.",
+          "outcome_ids": ["IS-G7-2.2-a"],
+          "picture": {"kind": "compare", "title": "What litmus shows",
+                      "left": {"title": "In an acid", "items": ["Blue litmus turns red", "Red litmus stays red"]},
+                      "right": {"title": "In a base", "items": ["Red litmus turns blue", "Blue litmus stays blue"]}},
+          "try_it": {"question": "Red litmus paper turns blue. The liquid is:", "options": ["A base", "An acid", "Neutral"], "answer_index": 0,
+                     "explanation": "Bases turn red litmus blue."}
+        },
+        {
+          "heading": "Make your own indicator",
+          "body": "Coloured flowers and some vegetables contain dyes that act as indicators. Collect a few brightly coloured petals, such as bougainvillea or hibiscus, or a red cabbage leaf. Crush them in a mortar with a little water, then filter the mixture. The coloured liquid you collect is your indicator. Add a few drops to different liquids and watch: it shows one colour in acids and a different colour in bases. Use only a few petals so you do not waste the plants.",
+          "outcome_ids": ["IS-G7-2.2-b"],
+          "picture": {"kind": "flow", "title": "Making a plant indicator",
+                      "items": ["Collect a few coloured petals", "Crush them with a little water", "Filter out the solid bits", "Coloured liquid = your indicator"]},
+          "try_it": {"question": "Why do you filter the crushed petals?", "options": ["To remove the solid bits", "To make the colour stronger", "To turn it into an acid"], "answer_index": 0,
+                     "explanation": "Filtering separates the coloured liquid from the crushed petal pieces."}
+        },
+        {
+          "heading": "Properties and uses",
+          "body": "Acids taste sour, which is why lemons are sour, and strong acids can burn. Bases taste bitter and feel slippery, like soap. Strong bases can also burn skin, so in the lab you never taste or touch. Acids and bases are useful. Vinegar preserves food. Toothpaste, a mild base, cancels acid in your mouth that damages teeth. Antacids ease stomach acid. Farmers test their soil with indicators and add lime, a base, when the soil is too acidic for crops.",
+          "outcome_ids": ["IS-G7-2.2-c", "IS-G7-2.2-d"],
+          "picture": {"kind": "parts", "title": "Where we use them",
+                      "items": ["Vinegar keeps food from spoiling", "Toothpaste cancels mouth acid", "Antacids ease indigestion", "Lime fixes acidic soil"]},
+          "try_it": {"question": "A farmer adds lime to the soil. Why?", "options": ["The soil is too acidic", "The soil is too wet", "Lime is a fertiliser for leaves"], "answer_index": 0,
+                     "explanation": "Lime is a base. It cancels out (neutralises) acid in the soil."}
+        }
+      ],
+      "real_world_example": "A farmer in Kericho mixes soil with water and adds a few drops of a plant indicator. The colour shows the soil is acidic, so she spreads agricultural lime before planting. An indicator test saved her from guessing.",
+      "key_points": [
+        "Acids turn blue litmus red; bases turn red litmus blue.",
+        "Neutral substances do not change litmus.",
+        "Coloured petals can be crushed and filtered to make an indicator.",
+        "Acids taste sour; bases taste bitter and feel slippery. Never taste or touch lab chemicals.",
+        "Uses: preserving food, toothpaste, antacids, correcting soil acidity."
+      ],
+      "flashcards": [
+        {"front": "Indicator", "back": "A substance that changes colour in acids and bases."},
+        {"front": "Acid + blue litmus", "back": "The litmus turns red."},
+        {"front": "Base + red litmus", "back": "The litmus turns blue."},
+        {"front": "Alkali", "back": "A base that dissolves in water."},
+        {"front": "Neutral", "back": "Neither acid nor base, e.g. pure water."}
+      ],
+      "quiz": [
+        {"question": "Blue litmus paper is dipped in vinegar. It turns:", "options": ["Red", "It stays blue", "Green", "White"], "answer_index": 0,
+         "explanation": "Vinegar is an acid, and acids turn blue litmus red.", "outcome_id": "IS-G7-2.2-a"},
+        {"question": "Which of these is a base?", "options": ["Soap solution", "Lemon juice", "Vinegar", "Sour milk"], "answer_index": 0,
+         "explanation": "Soap is a base. The others are acids.", "outcome_id": "IS-G7-2.2-a"},
+        {"question": "What is the first step in making an indicator from flowers?", "options": ["Crush a few coloured petals with water", "Boil the petals in vinegar", "Dry the petals in the sun", "Mix the petals with soap"], "answer_index": 0,
+         "explanation": "Crushing with water releases the coloured dye; then you filter it.", "outcome_id": "IS-G7-2.2-b"},
+        {"question": "Which describes bases?", "options": ["Bitter and slippery", "Sour and sharp", "Sweet and sticky", "Salty and gritty"], "answer_index": 0,
+         "explanation": "Bases taste bitter and feel slippery like soap. In the lab, never taste or touch them.", "outcome_id": "IS-G7-2.2-c"},
+        {"question": "Why do farmers add lime to some soils?", "options": ["To reduce soil acidity", "To make the soil wetter", "To kill all insects", "To change the soil colour"], "answer_index": 0,
+         "explanation": "Lime is a base that neutralises acid in the soil.", "outcome_id": "IS-G7-2.2-d"}
+      ],
+      "sdg12_connection": "Use only a few petals for indicators and dispose of laboratory liquids the way your teacher shows: small habits that waste less and protect water."
+    },
+
+    "IS-G8-3.1": {
+      "title": "Transformation of Energy",
+      "hook": "When a matatu speeds along Thika Road, a torch lights a path at night, or water rushes through a dam, energy is changing from one form to another. Today you will learn to spot those changes.",
+      "sections": [
+        {
+          "heading": "Forms of energy",
+          "body": "Energy is what makes things happen: it makes things move, heat up, light up or make sound. It comes in different forms. Kinetic energy is the energy of moving things, like a running athlete. Gravitational potential energy is stored in things that are high up, like water held behind a dam. Chemical energy is stored in food, firewood, charcoal and batteries. Electrical energy flows in wires. Heat, light and sound are forms too, and nuclear energy is released in the Sun.",
+          "outcome_ids": ["IS-G8-3.1-a"],
+          "picture": {"kind": "parts", "title": "Forms of energy",
+                      "items": ["Kinetic: moving things", "Potential: things high up", "Chemical: food, fuel, batteries", "Electrical: current in wires", "Heat, light and sound", "Nuclear: in the Sun"]},
+          "try_it": {"question": "Charcoal stores which form of energy?", "options": ["Chemical", "Kinetic", "Sound"], "answer_index": 0,
+                     "explanation": "Fuels like charcoal and firewood store chemical energy, released as heat and light when they burn."}
+        },
+        {
+          "heading": "Renewable or non-renewable?",
+          "body": "Some energy sources never run out because nature keeps replacing them: these are renewable. Sunlight, wind, flowing water and the heat from inside the Earth (geothermal) are renewable. Kenya produces electricity from geothermal steam at Olkaria and from wind near Lake Turkana. Petrol, diesel, coal and natural gas took millions of years to form and are being used up much faster: they are non-renewable. Burning them also pollutes the air.",
+          "outcome_ids": ["IS-G8-3.1-b"],
+          "picture": {"kind": "compare", "title": "Energy sources",
+                      "left": {"title": "Renewable", "items": ["Sunlight", "Wind", "Flowing water", "Geothermal (Olkaria)"]},
+                      "right": {"title": "Non-renewable", "items": ["Petrol", "Diesel", "Coal", "Natural gas"]}},
+          "try_it": {"question": "Geothermal energy at Olkaria is:", "options": ["Renewable", "Non-renewable", "Not a source of energy"], "answer_index": 0,
+                     "explanation": "Heat from inside the Earth keeps being replaced, so geothermal energy is renewable."}
+        },
+        {
+          "heading": "Energy changes form",
+          "body": "Energy is never used up; it changes from one form to another. In a hydroelectric dam on the Tana River, water held high up has potential energy. As it falls it gains kinetic energy, spins a turbine, and a generator changes that into electrical energy. A torch changes chemical energy in its batteries into electrical energy and then into light (with a little heat). A solar panel changes light into electrical energy, and a bicycle dynamo changes kinetic energy into electrical energy.",
+          "outcome_ids": ["IS-G8-3.1-c", "IS-G8-3.1-e"],
+          "picture": {"kind": "flow", "title": "Inside a hydroelectric dam",
+                      "items": ["Water held behind the dam (potential)", "Water falls (kinetic)", "Spins a turbine and generator", "Electricity for homes (electrical)"]},
+          "try_it": {"question": "A solar panel changes:", "options": ["Light into electrical energy", "Sound into heat", "Electrical energy into light"], "answer_index": 0,
+                     "explanation": "Solar panels take in sunlight and produce electricity."}
+        },
+        {
+          "heading": "Staying safe with energy",
+          "body": "Energy is useful but can be dangerous. A fast vehicle has a lot of kinetic energy, so wear a seatbelt and cross roads carefully. Fire releases heat quickly: keep paraffin and gas away from flames. Electricity can kill: never touch switches or sockets with wet hands, do not overload sockets, and stay away from fallen power lines. Never look straight at the Sun or a very bright lamp, and protect your ears from very loud sound.",
+          "outcome_ids": ["IS-G8-3.1-d"],
+          "picture": {"kind": "parts", "title": "Energy safety",
+                      "items": ["Road: seatbelts and safe crossing", "Fire: fuel away from flames", "Electricity: dry hands, no overloading", "Light: never stare at the Sun", "Sound: protect your ears"]},
+          "try_it": {"question": "Why should you not touch a switch with wet hands?", "options": ["Water conducts electricity, so you could get a shock", "The switch will rust immediately", "Wet hands make the bulb dimmer"], "answer_index": 0,
+                     "explanation": "Water lets current pass into your body, which can cause an electric shock."}
+        }
+      ],
+      "real_world_example": "On a bicycle at night, the dynamo rubbing on the wheel changes kinetic energy into electrical energy, and the bulb changes that into light. The harder you pedal, the brighter the light.",
+      "key_points": [
+        "Forms of energy: kinetic, potential, chemical, electrical, heat, light, sound, nuclear.",
+        "Renewable sources (sun, wind, water, geothermal) are replaced by nature; non-renewable ones (petrol, coal, gas) run out.",
+        "Energy changes form: a dam turns potential into kinetic, then electrical energy.",
+        "Solar panels: light to electrical. Torches: chemical to electrical to light.",
+        "Stay safe around fast vehicles, fire, electricity, bright light and loud sound."
+      ],
+      "flashcards": [
+        {"front": "Kinetic energy", "back": "Energy of moving things."},
+        {"front": "Potential energy", "back": "Energy stored in things that are high up."},
+        {"front": "Renewable source", "back": "A source nature keeps replacing, e.g. sunlight or wind."},
+        {"front": "Dynamo", "back": "Changes kinetic energy into electrical energy."},
+        {"front": "Torch", "back": "Chemical to electrical to light energy."}
+      ],
+      "quiz": [
+        {"question": "Water held behind a dam has mainly:", "options": ["Potential energy", "Sound energy", "Light energy", "Nuclear energy"], "answer_index": 0,
+         "explanation": "It is stored high up, so it has gravitational potential energy.", "outcome_id": "IS-G8-3.1-a"},
+        {"question": "Which energy source is non-renewable?", "options": ["Diesel", "Wind", "Sunlight", "Geothermal steam"], "answer_index": 0,
+         "explanation": "Diesel comes from crude oil, which is being used up faster than it forms.", "outcome_id": "IS-G8-3.1-b"},
+        {"question": "What energy change happens in a torch?", "options": ["Chemical to electrical to light", "Light to chemical to sound", "Kinetic to nuclear", "Heat to chemical"], "answer_index": 0,
+         "explanation": "Batteries store chemical energy, which becomes electrical energy and then light in the bulb.", "outcome_id": "IS-G8-3.1-c"},
+        {"question": "A bicycle dynamo changes:", "options": ["Kinetic energy into electrical energy", "Electrical energy into kinetic energy", "Light into sound", "Heat into potential energy"], "answer_index": 0,
+         "explanation": "The spinning wheel turns the dynamo, which produces electricity.", "outcome_id": "IS-G8-3.1-c"},
+        {"question": "Which is a safe way to behave around electricity?", "options": ["Keep hands dry and do not overload sockets", "Pull plugs out by the cable", "Touch fallen power lines to check them", "Use many adapters on one socket"], "answer_index": 0,
+         "explanation": "Dry hands and not overloading sockets prevent shocks and fires.", "outcome_id": "IS-G8-3.1-d"}
+      ],
+      "sdg12_connection": "Choosing renewable sources like solar and geothermal, and switching off what we are not using, saves non-renewable fuels and reduces pollution."
+    },
+
+    "IS-G9-1.1": {
+      "title": "Structure of the Atom",
+      "hook": "Everything around you, from a chapati to your phone, is made of atoms too small to see. Today you will look inside an atom and learn to draw how its electrons are arranged.",
+      "sections": [
+        {
+          "heading": "Inside the atom",
+          "body": "An atom has a tiny centre called the nucleus. The nucleus holds protons, which have a positive charge, and neutrons, which have no charge. Around the nucleus, electrons move in energy levels, also called shells. Electrons have a negative charge and are much lighter than protons and neutrons. An atom has the same number of protons as electrons, so the charges balance and the atom is neutral overall.",
+          "outcome_ids": ["IS-G9-1.1-a"],
+          "picture": {"kind": "parts", "title": "Parts of an atom",
+                      "items": ["Nucleus: the tiny centre", "Proton: positive (+), in the nucleus", "Neutron: no charge, in the nucleus", "Electron: negative (−), in shells around the nucleus"]},
+          "try_it": {"question": "Which particle has no charge?", "options": ["Neutron", "Proton", "Electron"], "answer_index": 0,
+                     "explanation": "Neutrons are neutral. Protons are positive and electrons are negative."}
+        },
+        {
+          "heading": "Atomic number and mass number",
+          "body": "The atomic number is the number of protons in an atom. Every element has its own atomic number: hydrogen is 1, carbon is 6, sodium is 11. The mass number is the number of protons plus neutrons, because these two make up almost all of an atom's mass. A sodium atom has 11 protons and 12 neutrons, so its mass number is 11 + 12 = 23. To find the neutrons, subtract: neutrons = mass number − atomic number.",
+          "outcome_ids": ["IS-G9-1.1-b"],
+          "picture": {"kind": "flow", "title": "Mass number of sodium",
+                      "items": ["11 protons", "+ 12 neutrons", "= mass number 23"]},
+          "try_it": {"question": "Aluminium has 13 protons and 14 neutrons. Its mass number is:", "options": ["27", "13", "14"], "answer_index": 0,
+                     "explanation": "Mass number = protons + neutrons = 13 + 14 = 27."}
+        },
+        {
+          "heading": "Electron arrangement",
+          "body": "Electrons fill shells from the inside out. For the first 20 elements, the first shell holds up to 2 electrons, the second up to 8 and the third up to 8, with any extra going into the fourth. Oxygen has 8 electrons, so its arrangement is 2,6. Sodium has 11: 2,8,1. Calcium has 20: 2,8,8,2. In a dot-and-cross diagram you draw the nucleus in the middle, a circle for each shell, and the electrons as dots or crosses on the circles.",
+          "outcome_ids": ["IS-G9-1.1-c"],
+          "picture": {"kind": "flow", "title": "Sodium: 11 electrons",
+                      "items": ["1st shell: 2", "2nd shell: 8", "3rd shell: 1", "Arrangement 2,8,1"]},
+          "try_it": {"question": "Chlorine has 17 electrons. Its arrangement is:", "options": ["2,8,7", "2,7,8", "8,8,1"], "answer_index": 0,
+                     "explanation": "Fill 2, then 8, then the remaining 7: 2,8,7."}
+        },
+        {
+          "heading": "Metals and non-metals",
+          "body": "The outer shell helps classify an element. Most metals have 1, 2 or 3 electrons in their outer shell, like sodium (2,8,1), magnesium (2,8,2) and aluminium (2,8,3). Most non-metals have 4 to 7, like carbon (2,4), oxygen (2,6) and chlorine (2,8,7). Elements with a full outer shell, like neon (2,8), are unreactive non-metals. Hydrogen is an exception: it has 1 electron but is a non-metal. Metals are usually shiny and conduct electricity, which is why copper is used for wires and aluminium for sufurias.",
+          "outcome_ids": ["IS-G9-1.1-d"],
+          "picture": {"kind": "compare", "title": "Outer-shell electrons",
+                      "left": {"title": "Metals (1 to 3)", "items": ["Sodium 2,8,1", "Magnesium 2,8,2", "Aluminium 2,8,3"]},
+                      "right": {"title": "Non-metals (4 to 8)", "items": ["Carbon 2,4", "Oxygen 2,6", "Chlorine 2,8,7"]}},
+          "try_it": {"question": "Magnesium is 2,8,2. It is most likely:", "options": ["A metal", "A non-metal", "A noble gas"], "answer_index": 0,
+                     "explanation": "With 2 electrons in its outer shell, magnesium is a metal."}
+        }
+      ],
+      "real_world_example": "The copper wire in a phone charger works because copper is a metal: its atoms have loosely held outer electrons that can move through the wire and carry electric current.",
+      "key_points": [
+        "Nucleus: protons (+) and neutrons (no charge); electrons (−) move in shells around it.",
+        "Atomic number = number of protons.",
+        "Mass number = protons + neutrons.",
+        "Shells fill 2, 8, 8 for the first 20 elements.",
+        "Most metals have 1 to 3 outer electrons; most non-metals have 4 to 7."
+      ],
+      "flashcards": [
+        {"front": "Atomic number", "back": "The number of protons in an atom."},
+        {"front": "Mass number", "back": "Protons + neutrons."},
+        {"front": "Electron arrangement of oxygen", "back": "2,6"},
+        {"front": "Electron arrangement of calcium", "back": "2,8,8,2"},
+        {"front": "Dot-and-cross diagram", "back": "Shows electrons as dots or crosses on circles (shells)."}
+      ],
+      "quiz": [
+        {"question": "Where are protons and neutrons found?", "options": ["In the nucleus", "In the outer shell", "Spread evenly through the atom", "Outside the atom"], "answer_index": 0,
+         "explanation": "Protons and neutrons make up the nucleus; electrons are in shells around it.", "outcome_id": "IS-G9-1.1-a"},
+        {"question": "Carbon has 6 protons and 6 neutrons. Its mass number is:", "options": ["12", "6", "18", "36"], "answer_index": 0,
+         "explanation": "6 + 6 = 12.", "outcome_id": "IS-G9-1.1-b"},
+        {"question": "An atom has mass number 23 and atomic number 11. How many neutrons does it have?", "options": ["12", "11", "23", "34"], "answer_index": 0,
+         "explanation": "Neutrons = 23 − 11 = 12.", "outcome_id": "IS-G9-1.1-b"},
+        {"question": "Which is the electron arrangement of an atom with 13 electrons?", "options": ["2,8,3", "2,3,8", "8,5", "2,11"], "answer_index": 0,
+         "explanation": "Fill the shells in order: 2, then 8, then the remaining 3.", "outcome_id": "IS-G9-1.1-c"},
+        {"question": "An element has the arrangement 2,6. It is most likely:", "options": ["A non-metal", "A metal", "Not an element", "A mixture"], "answer_index": 0,
+         "explanation": "6 outer electrons is typical of a non-metal (this is oxygen).", "outcome_id": "IS-G9-1.1-d"}
+      ],
+      "sdg12_connection": null
+    }
+  }
+}

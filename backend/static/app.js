@@ -10,7 +10,7 @@ function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;
 function pct(m) { return m == null ? "–" : Math.round(m * 100) + "%"; }
 function bandPill(b) { return `<span class="pill ${b.code}" title="${esc(b.label)}">${esc(b.label)}</span>`; }
 function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.remove("hidden"); setTimeout(() => t.classList.add("hidden"), 3500); }
-function sourceLabel(src) { return src === "mock" ? "Sample content (no AI connected)" : src.startsWith("teacher") ? "Edited by teacher" : "AI-generated · " + src.split(":")[0]; }
+function sourceLabel(src) { return src === "mock" ? "Sample content (no AI connected)" : src === "authored" ? "Edu-Bora lesson" : src.startsWith("teacher") ? "Edited by teacher" : "AI-generated · " + src.split(":")[0]; }
 
 async function api(path, opts = {}) {
   const headers = { "Content-Type": "application/json" };
@@ -358,11 +358,12 @@ async function viewLesson({ id, level, interest }) {
         <div class="chips">${L.interests.map(i => `<button class="chip ${i === L.interest ? "on" : ""}" data-int="${i}">${INTEREST_META[i]?.[0] || ""} ${esc(INTEREST_META[i]?.[1] || i)}</button>`).join("")}</div></div>` : ""}
       <p style="font-size:18px">${esc(c.hook)}</p>
     </div>
-    ${(c.sections || []).map(s => `<div class="card"><h3>${esc(s.heading)}</h3><div class="section-body">${esc(s.body)}</div></div>`).join("")}
+    ${stepsHtml(c.sections || [])}
     ${c.real_world_example ? `<div class="card" style="border:2px dashed #cfc5f3"><h3>🌍 Real-world example</h3><div class="section-body">${esc(c.real_world_example)}</div></div>` : ""}
     <div class="card"><h3>📝 Key points</h3><ul>${(c.key_points || []).map(k => `<li>${esc(k)}</li>`).join("")}</ul>
       ${c.sdg12_connection ? `<p class="notice">♻️ ${esc(c.sdg12_connection)}</p>` : ""}</div>
     ${(c.flashcards || []).length ? `<h2>Flashcards <span class="muted small">tap to flip</span></h2><div class="flashcards">${c.flashcards.map((f, i) => `<button class="flash" data-i="${i}">${esc(f.front)}</button>`).join("")}</div>` : ""}
+    ${simHtml(L.simulation)}
     <h2>Quiz time 🎯</h2>
     <div class="card" id="quiz">${c.quiz.map((q, i) => `<div style="margin-bottom:14px"><b>${i + 1}. ${esc(q.question)}</b>
       ${q.options.map((o, j) => `<label class="choice" data-q="${i}" data-o="${j}"><input type="radio" name="q${i}" value="${j}"> ${esc(o)}</label>`).join("")}<div class="muted small expl" id="ex${i}"></div></div>`).join("")}
@@ -372,6 +373,8 @@ async function viewLesson({ id, level, interest }) {
   const srBtn = document.getElementById("sr-open");
   if (srBtn) srBtn.onclick = () => go("signready", { id: L.sign_ready_id, lesson: { id, level: L.level, interest: L.interest } });
   $app.querySelectorAll("[data-int]").forEach(b => b.onclick = () => go("lesson", { id, level: L.level, interest: b.dataset.int }));
+  bindSteps($app, c.sections || []);
+  bindSim($app);
   $app.querySelectorAll(".flash").forEach(el => el.onclick = () => {
     const f = c.flashcards[el.dataset.i]; const back = el.classList.toggle("back"); el.textContent = back ? f.back : f.front;
   });
@@ -394,6 +397,103 @@ async function viewLesson({ id, level, interest }) {
       bindRec(res.recommendation);
       document.getElementById("result").scrollIntoView({ behavior: "smooth" });
     } catch (e) { toast(e.message); }
+  };
+}
+
+// ---------------- lesson steps, pictures, simulations ----------------
+function stepsHtml(sections) {
+  if (!sections.length) return "";
+  return `<div class="lsteps" id="steps">
+    <div class="lsteps-top"><span class="lsteps-count" id="steps-count">Step 1 of ${sections.length}</span>
+      <div class="lsteps-dots">${sections.map((s, i) => `<button class="dot ${i === 0 ? "on" : ""}" data-go="${i}" aria-label="Step ${i + 1}: ${esc(s.heading)}"></button>`).join("")}</div></div>
+    ${sections.map((s, i) => `<section class="step ${i === 0 ? "" : "hidden"}" data-step="${i}">
+      <h2 class="step-title">${esc(s.heading)}</h2>
+      <div class="step-grid ${s.picture ? "" : "solo"}">
+        <div class="step-body">${esc(s.body)}</div>
+        ${s.picture ? pictureHtml(s.picture, false) : ""}
+      </div>
+      ${s.try_it ? `<div class="tryit" data-step="${i}"><div class="tryit-q">✋ Quick check: ${esc(s.try_it.question)}</div>
+        <div class="tryit-opts">${s.try_it.options.map((o, j) => `<button class="tryit-opt" data-o="${j}">${esc(o)}</button>`).join("")}</div>
+        <div class="tryit-fb" aria-live="polite"></div></div>` : ""}
+      <div class="step-nav">${i > 0 ? `<button class="btn secondary" data-go="${i - 1}">← Back</button>` : "<span></span>"}
+        ${i < sections.length - 1 ? `<button class="btn" data-go="${i + 1}">Next step →</button>` : `<button class="btn sun" data-go="done">On to the quiz ✓</button>`}</div>
+    </section>`).join("")}</div>`;
+}
+
+function bindSteps(root, sections) {
+  const box = root.querySelector("#steps");
+  if (!box) return;
+  const show = (i) => {
+    if (i === "done") return root.querySelector("#quiz")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    i = Number(i);
+    box.querySelectorAll(".step").forEach(el => el.classList.toggle("hidden", Number(el.dataset.step) !== i));
+    box.querySelectorAll(".dot").forEach((d, j) => { d.classList.toggle("on", j === i); d.classList.toggle("seen", j < i); });
+    box.querySelector("#steps-count").textContent = `Step ${i + 1} of ${sections.length}`;
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  box.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
+  box.querySelectorAll(".tryit").forEach(t => {
+    const q = sections[Number(t.dataset.step)].try_it;
+    t.querySelectorAll(".tryit-opt").forEach(b => b.onclick = () => {
+      const right = Number(b.dataset.o) === q.answer_index;
+      t.querySelectorAll(".tryit-opt").forEach(x => x.classList.remove("wrong"));
+      b.classList.add(right ? "correct" : "wrong");
+      if (right) t.querySelectorAll(".tryit-opt").forEach(x => x.disabled = true);
+      t.querySelector(".tryit-fb").innerHTML = right ? `<b>Yes!</b> ${esc(q.explanation || "")}` : `Not quite. Have another look at the step and try again.`;
+    });
+  });
+  bindPictures(box);
+}
+
+function splitLabel(t) { const k = t.indexOf(": "); return k > 0 && k < 40 ? [t.slice(0, k), t.slice(k + 2)] : [t, ""]; }
+
+function pictureHtml(p, staticView) {
+  const title = p.title ? `<div class="pic-title">${esc(p.title)}</div>` : "";
+  if (p.kind === "flow") {
+    return `<figure class="pic flow ${staticView ? "all" : ""}" data-shown="1">${title}
+      <ol class="flow-row">${p.items.map((t, i) => `<li class="flow-box ${i === 0 || staticView ? "in" : ""}"><span class="flow-n">${i + 1}</span>${esc(t)}</li>`).join("")}</ol>
+      ${staticView ? "" : `<button class="btn small flow-next">Show what happens next ▸</button>`}</figure>`;
+  }
+  if (p.kind === "parts") {
+    return `<figure class="pic parts">${title}${staticView ? "" : `<div class="small muted">Tap a card to find out more</div>`}
+      <div class="parts-grid">${p.items.map(t => { const [a, b] = splitLabel(t); return `<button class="part ${b && !staticView ? "" : "open"}" ${b ? "" : "disabled"}><b>${esc(a)}</b>${b ? `<span>${esc(b)}</span>` : ""}</button>`; }).join("")}</div></figure>`;
+  }
+  if (p.kind === "compare") {
+    const col = (side, cls) => `<div class="cmp ${cls}"><div class="cmp-h">${esc(side.title || "")}</div><ul>${side.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>`;
+    return `<figure class="pic compare">${title}<div class="cmp-row">${col(p.left, "l")}<div class="cmp-vs">vs</div>${col(p.right, "r")}</div></figure>`;
+  }
+  return "";
+}
+
+function bindPictures(root) {
+  root.querySelectorAll(".pic.flow").forEach(f => {
+    const btn = f.querySelector(".flow-next"); if (!btn) return;
+    const boxes = f.querySelectorAll(".flow-box");
+    btn.onclick = () => {
+      let n = Number(f.dataset.shown);
+      if (n >= boxes.length) { boxes.forEach((b, i) => b.classList.toggle("in", i === 0)); n = 1; }
+      else { boxes[n].classList.add("in"); n++; }
+      f.dataset.shown = n;
+      btn.textContent = n >= boxes.length ? "Watch it again ↺" : "Show what happens next ▸";
+    };
+  });
+  root.querySelectorAll(".part:not([disabled])").forEach(b => b.onclick = () => b.classList.toggle("open"));
+}
+
+function simHtml(sim) {
+  if (!sim) return "";
+  return `<div class="card sim" id="sim"><div class="row spread"><div><h3 style="margin:0">🔬 Explore it yourself: ${esc(sim.title)}</h3>
+      <p class="small" style="margin:4px 0 0">${esc(sim.prompt)}</p></div>
+      <button class="btn" id="sim-open" data-url="${esc(sim.embed_url)}">Open the simulation</button></div>
+    <div id="sim-frame"></div>
+    <p class="small muted" style="margin:8px 0 0">${esc(sim.attribution)}. Needs internet. <a href="${esc(sim.page_url)}" target="_blank" rel="noopener">Open on PhET's website</a></p></div>`;
+}
+
+function bindSim(root) {
+  const b = root.querySelector("#sim-open"); if (!b) return;
+  b.onclick = () => {  // loaded only when asked for, so learners do not spend data by accident
+    root.querySelector("#sim-frame").innerHTML = `<div class="sim-wrap"><iframe src="${b.dataset.url}" title="PhET simulation" allowfullscreen loading="lazy"></iframe></div>`;
+    b.remove();
   };
 }
 
@@ -548,7 +648,9 @@ async function viewResource(id) {
       <p style="margin-top:12px">${esc(c.hook)}</p>
       ${r.status !== "rejected" ? `<div class="sr-offer"><div><b>🖐️ Deaf learners in your class?</b><br><span class="small">Make a version with short sentences, picture cues and a list of science words to check with a Deaf educator.</span></div>
         ${r.sign_ready ? `<button class="btn secondary" onclick="go('resource', ${r.sign_ready.id})">Open sign-ready version (${esc(r.sign_ready.status)})</button>` : `<button class="btn" id="make-sr">Make sign-ready version</button>`}</div>` : ""}</div>
-    ${(c.sections || []).map(s => `<div class="card"><h3>${esc(s.heading)} <span class="muted small">${(s.outcome_ids || []).map(esc).join(", ")}</span></h3><div class="section-body">${esc(s.body)}</div></div>`).join("")}
+    ${(c.sections || []).map(s => `<div class="card"><h3>${esc(s.heading)} <span class="muted small">${(s.outcome_ids || []).map(esc).join(", ")}</span></h3><div class="section-body">${esc(s.body)}</div>
+      ${s.picture ? pictureHtml(s.picture, true) : ""}
+      ${s.try_it ? `<p class="small" style="margin-top:10px"><b>Try it:</b> ${esc(s.try_it.question)} · ${s.try_it.options.map((o, j) => j === s.try_it.answer_index ? `✔ <b>${esc(o)}</b>` : esc(o)).join(" · ")}</p>` : ""}</div>`).join("")}
     <div class="card"><h3>Quiz (answers shown)</h3>${(c.quiz || []).map((q, i) => `<p><b>${i + 1}. ${esc(q.question)}</b> <span class="muted small">${esc(q.outcome_id)}</span><br>
       ${q.options.map((o, j) => j === q.answer_index ? `✔ <b>${esc(o)}</b>` : esc(o)).join(" · ")}<br><span class="muted small">${esc(q.explanation)}</span></p>`).join("")}</div>
     <div class="card hidden" id="editor"><h3>Edit (saved as a new approved version; the old one is kept)</h3>

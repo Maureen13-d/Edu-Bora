@@ -33,6 +33,8 @@ def validate_pack(pack: dict, sub_strand_id: str) -> tuple[list[str], list[str]]
         if bad:
             errors.append(f"section {i + 1} cites unknown outcomes {sorted(bad)}")
 
+    warnings += tidy_steps(sections)
+
     quiz = pack.get("quiz")
     if not isinstance(quiz, list) or not 3 <= len(quiz) <= 8:
         errors.append("'quiz' must have 3 to 8 questions")
@@ -71,6 +73,47 @@ def validate_pack(pack: dict, sub_strand_id: str) -> tuple[list[str], list[str]]
     if missing and not errors:
         warnings.append(f"Quiz does not test outcomes {sorted(missing)}")
     return errors, warnings
+
+
+def tidy_steps(sections: list) -> list[str]:
+    """Pictures and 'try it' checks are optional extras. A malformed one is removed (with a warning)
+    instead of rejecting the whole lesson, so a small slip by the AI never costs a lesson."""
+    warnings = []
+    for i, s in enumerate(sections):
+        if not isinstance(s, dict):
+            continue
+        pic = s.get("picture")
+        if pic is not None and not _picture_ok(pic):
+            s.pop("picture")
+            warnings.append(f"Section {i + 1}: picture removed (not in a format the app can draw)")
+        t = s.get("try_it")
+        if t is not None and not _try_ok(t):
+            s.pop("try_it")
+            warnings.append(f"Section {i + 1}: 'try it' question removed (needs 2-4 different options and a valid answer)")
+    return warnings
+
+
+def _labels(items, lo, hi) -> bool:
+    return isinstance(items, list) and lo <= len(items) <= hi and all(
+        isinstance(x, str) and x.strip() and len(x) <= 80 for x in items)
+
+
+def _picture_ok(p) -> bool:
+    if not isinstance(p, dict):
+        return False
+    kind = p.get("kind")
+    if kind in ("flow", "parts"):
+        return _labels(p.get("items"), 2, 6)
+    if kind == "compare":
+        return all(isinstance(p.get(side), dict) and _labels(p[side].get("items"), 1, 5) for side in ("left", "right"))
+    return False
+
+
+def _try_ok(t) -> bool:
+    opts = t.get("options") if isinstance(t, dict) else None
+    return (isinstance(opts, list) and 2 <= len(opts) <= 4 and len({str(o).strip().lower() for o in opts}) == len(opts)
+            and isinstance(t.get("answer_index"), int) and 0 <= t["answer_index"] < len(opts)
+            and bool(t.get("question")))
 
 
 def _all_text(obj) -> str:

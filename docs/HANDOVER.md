@@ -27,6 +27,9 @@ Partner deliverables (merged via PR #1, `feature/partner-review-and-pitch`):
 - Clustering *was* tested and confirmed (Moran's I 0.90, p < 0.001), so the hot-spot layer may be shown.
 - The sign-ready tool never says which Kenyan Sign Language signs exist (we have no KSL dictionary); every science word is flagged for a Deaf educator. It is expert guidance (card D06), not a proven effect.
 
+## Lessons (format v2)
+Lessons are steps with diagrams and quick checks. The 4 demo topics have hand-written lessons (`backend/app/ai/authored_lessons.json`) that a teacher should read and approve. **Reset the database after updating** (`Remove-Item edubora.db; python -m app.seed`), because old lessons are reused from the library.
+
 ## Run
 `pip install -r backend/requirements.txt`, then from `backend/`: `python -m app.seed` and `uvicorn app.main:app --reload`. Demo password: demo1234 (amina, brian, teacher).
 

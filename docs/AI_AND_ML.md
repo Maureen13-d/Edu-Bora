@@ -6,7 +6,7 @@ One interface, chosen by `LLM_PROVIDER`: `gemini`, `anthropic`, `openai_compatib
 - Any provider error or invalid output falls back to mock after one retry, so a demo never breaks.
 
 ## Generation (`ai/prompts.py`, `ai/generator.py`)
-- **Prompt:** system rules (stay in scope, cite outcome ids, Kenyan contexts, safety, JSON only) plus `grounding_context()` from the curriculum knowledge base plus the learner's interest, level and language. Prompt version: `lesson-pack-v1`.
+- **Prompt:** system rules (stay in scope, cite outcome ids, Kenyan contexts, safety, JSON only) plus `grounding_context()` from the curriculum knowledge base plus the learner's interest, level and language. Prompt version: `lesson-pack-v2` (each section is a step with a drawn picture and a quick check).
 - **One call produces a whole lesson pack:** hook, 3–4 sections, real-world example, key points, flashcards, 5 quiz questions, and an SDG 12 link.
 - **Reuse first:** the key is `interest|level|language` per sub-strand. Approved packs are served first, then drafts; a new one is generated only when nothing matches. Each serve is logged as `generated` or `reused`.
 - **Restricted topics** (G7 3.1, G8 2.3) use a neutral key and are shown to students only after teacher approval.

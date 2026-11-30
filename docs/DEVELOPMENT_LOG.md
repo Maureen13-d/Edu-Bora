@@ -123,3 +123,22 @@
 - Sign-ready versions cannot be edited (only approved or rejected): an edit would bypass the checks. Teachers edit the full lesson and make a new version.
 - Meanings in the no-AI version are taken only from sentences that explain something; otherwise left blank for the teacher, rather than filled with a list fragment.
 - Nothing claims a sign exists or that this improves learning (no KSL dictionary; D06 is expert guidance).
+
+## 2026-11-30 20:30 — Lessons taught in steps, with pictures and simulations
+**Why:** Maureen found the lessons bland: with no AI connected, every topic showed the sample template ("In this part we look at…"), and even AI lessons were plain blocks of text.
+
+**Changes**
+- Prompt `lesson-pack-v2`: each section is one step with a plain-language explanation, a `picture` (flow, parts or compare: short labels the app draws, so no image model is needed) and a `try_it` check with 3 options. Filler phrases are banned in the prompt.
+- Validator `tidy_steps`: a malformed picture or check is removed with a warning instead of rejecting the whole lesson.
+- Lesson screen: one step at a time with progress dots, a flow diagram revealed step by step, tap-to-reveal part cards, side-by-side comparisons and instant feedback on checks. Teacher review shows the pictures and the check answers.
+- `backend/app/ai/authored_lessons.json`: hand-written lessons for IS-G7-2.1, IS-G7-2.2, IS-G8-3.1 and IS-G9-1.1 (source "authored", shown as "Edu-Bora lesson"), used whenever the AI is missing or fails. Answer positions are shuffled with a fixed seed. They were drafted by the AI assistant from the curriculum scope and are drafts until a teacher approves them.
+- `curriculum/.../annotations/simulations.json`: PhET simulations for 6 sub-strands; the lesson response carries `simulation`.
+- `tests/test_lesson_steps.py` (9 tests).
+
+**Decisions and reasons**
+- Evidence: Mayer's multimedia principles (words + graphics, segmenting into learner-paced parts, generative activity such as self-tests) have consistent positive effects in lab studies; classroom effects are less studied.
+- Diagrams drawn from labels, not generated images or videos: no image model, nothing to verify for copyright, works on slow connections, and a teacher can check every label.
+- No videos: they could not be produced or verified in time and cost learners mobile data. PhET simulations load only when the learner taps the button.
+- Build an Atom was not mapped to IS-G9-1.1 because it shows the periodic table, which KICD lists as out of scope.
+- PhET licence: historical HTML simulations are CC BY 4.0 with attribution shown next to the simulation; terms for versions published after 29 March 2026 must be checked before a public launch.
+- Old lessons stay in the library (reuse-first), so reset the database (or reject old lessons) to see the new format.

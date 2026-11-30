@@ -1,0 +1,12 @@
+{
+  "_about": "Team annotation: free PhET Interactive Simulations (University of Colorado Boulder) that match a sub-strand's content scope. Only close matches are listed; topics whose simulation goes beyond the KICD scope are left out (e.g. Build an Atom shows the periodic table, which is out of scope for IS-G9-1.1). Historical PhET HTML simulations are CC BY 4.0; check the terms for versions published after 29 March 2026 before public launch.",
+  "attribution": "Simulation by PhET Interactive Simulations, University of Colorado Boulder, licensed under CC BY 4.0",
+  "simulations": {
+    "IS-G7-2.2": {"slug": "acid-base-solutions", "title": "Acid-Base Solutions", "prompt": "Test different solutions and watch how an indicator and a meter tell acids from bases."},
+    "IS-G7-4.1": {"slug": "circuit-construction-kit-dc", "title": "Circuit Construction Kit: DC", "prompt": "Build a circuit with a battery, wires and a bulb. What happens if you leave a gap?"},
+    "IS-G8-1.2": {"slug": "states-of-matter-basics", "title": "States of Matter: Basics", "prompt": "Heat and cool a substance and watch its particles as it melts, boils and freezes."},
+    "IS-G8-3.1": {"slug": "energy-forms-and-changes", "title": "Energy Forms and Changes", "prompt": "Connect a source, a generator and a light, and follow the energy as it changes form."},
+    "IS-G8-3.2": {"slug": "under-pressure", "title": "Under Pressure", "prompt": "Change the depth and the liquid and see how pressure changes."},
+    "IS-G9-3.2": {"slug": "waves-intro", "title": "Waves Intro", "prompt": "Make water, sound and light waves and change their frequency and amplitude."}
+  }
+}

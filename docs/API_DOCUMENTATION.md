@@ -25,7 +25,7 @@ All JSON. Authenticated calls send `Authorization: Bearer <token>` from `/api/au
 | GET | /api/student/diagnostic | One question per topic in the grade (no answers sent) |
 | POST | /api/student/diagnostic | `{answers: {question_id: option_index}}` → results + recommendation |
 | GET | /api/student/progress | Mastery per topic, recent attempts, recommendation, `study` (total minutes, minutes per strand, top topics, 16-week calendar, sessions this month, streak) |
-| GET | /api/student/lesson/{sub_strand_id}?level=&interest= | Reused or newly generated lesson pack (quiz answers removed); `interest` must be one of the learner's interests |
+| GET | /api/student/lesson/{sub_strand_id}?level=&interest= | Reused or newly generated lesson pack (quiz answers removed; each step's `try_it` keeps its answer, as it is practice marked in the browser); `interest` must be one of the learner's interests; `simulation` is a PhET simulation for the topic or null |
 | POST | /api/student/study/start | `{sub_strand_id, resource_id}` → `{session_id}`: starts timing a lesson |
 | POST | /api/student/study/{session_id} | `{seconds}` adds visible time (max 120 s per call, 3 h per session) |
 | GET | /api/student/sign-ready/{resource_id} | Plain-language + pictures version; approved only (404 otherwise). The lesson response carries `sign_ready_id` when one is approved |

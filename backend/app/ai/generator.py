@@ -68,8 +68,9 @@ def generate_pack(sub_strand_id: str, interest: str, level: str, language: str) 
 
     if isinstance(provider, MockProvider):
         pack = provider.build(context, interest, level)
+        source = "authored" if pack.pop("_authored", False) else "mock"
         errors, w = validate_pack(pack, sub_strand_id)
-        return pack, "mock", warnings + w + [f"Validation: {e}" for e in errors]
+        return pack, source, warnings + w + [f"Validation: {e}" for e in errors]
 
     system, user = build_messages(context, interest, level, language)
     last_errors: list[str] = []
@@ -87,9 +88,11 @@ def generate_pack(sub_strand_id: str, interest: str, level: str, language: str) 
         log.warning("Generated pack failed validation (attempt %s): %s", attempt + 1, errors)
 
     pack = MockProvider().build(context, interest, level)
+    source = "authored" if pack.pop("_authored", False) else "mock"
     _, w = validate_pack(pack, sub_strand_id)
-    warnings.append("AI output could not be used (" + "; ".join(last_errors[:3]) + "); sample content used")
-    return pack, "mock", warnings + w
+    warnings.append("AI output could not be used (" + "; ".join(last_errors[:3]) + "); "
+                    + ("hand-written lesson used" if source == "authored" else "sample content used"))
+    return pack, source, warnings + w
 
 
 def create_resource(sub_strand_id: str, key: str, pack: dict, source: str, warnings: list[str],

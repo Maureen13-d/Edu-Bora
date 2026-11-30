@@ -20,6 +20,17 @@ from .curriculum import get_kb
 from .db import get_conn, now, row_to_dict
 
 STATIC = Path(__file__).resolve().parents[1] / "static"
+SIMS = json.loads((config.REPO_ROOT / "curriculum/kenya-cbc/integrated-science/annotations/simulations.json")
+                  .read_text(encoding="utf-8"))
+
+
+def _simulation(sub_strand_id: str) -> dict | None:
+    sim = SIMS["simulations"].get(sub_strand_id)
+    if not sim:
+        return None
+    slug = sim["slug"]
+    return sim | {"embed_url": f"https://phet.colorado.edu/sims/html/{slug}/latest/{slug}_all.html?locale=en",
+                  "page_url": f"https://phet.colorado.edu/en/simulations/{slug}", "attribution": SIMS["attribution"]}
 app = FastAPI(title="Edu-Bora", version="0.1.0")
 
 
@@ -276,6 +287,7 @@ def lesson(sub_strand_id: str, level: str | None = None, interest: str | None = 
     out["topic"] = {"id": s.id, "title": s.title, "grade": s.grade, "strand": s.strand_title,
                     "outcomes": list(s.learning_outcomes)}
     out["level"] = lvl
+    out["simulation"] = _simulation(sub_strand_id)
     if out.get("resource"):
         r = out["resource"]
         out["resource"] = {"id": r["id"], "status": r["status"], "source": r["source"], "version": r["version"],

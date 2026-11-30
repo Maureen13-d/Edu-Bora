@@ -4,8 +4,11 @@ Switch provider with LLM_PROVIDER in .env. The rest of the app never knows which
 """
 from __future__ import annotations
 
+import copy
 import json
+import random
 import re
+from pathlib import Path
 
 import httpx
 
@@ -127,6 +130,10 @@ class MockProvider:
     model = "template"
 
     def build(self, context: dict, interest: str, level: str) -> dict:
+        sub_strand_id = context["learning_outcomes"][0]["id"].rsplit("-", 1)[0]
+        authored = authored_lesson(sub_strand_id)
+        if authored is not None:
+            return authored
         outcomes = context["learning_outcomes"]
         interest = interest if context["personalisation_allowed"] else "general"
         sub = context["sub_strand"].split(" ", 1)[1]
@@ -144,6 +151,9 @@ class MockProvider:
                          f"where do you see it in real life?"),
                 "outcome_ids": [target],
             })
+            parts = [p.strip() for p in re.split(r",|;| vs ", detail) if p.strip()]
+            if 2 <= len(parts) <= 6 and all(len(p) <= 80 for p in parts):
+                sections[-1]["picture"] = {"kind": "parts", "title": heading, "items": parts}
         quiz = [{k: q[k] for k in ("question", "options", "answer_index", "explanation", "outcome_id")}
                 for q in bank.for_sub_strand(context["learning_outcomes"][0]["id"].rsplit("-", 1)[0])]
         return {
@@ -157,6 +167,35 @@ class MockProvider:
             "sdg12_connection": (f"Responsible consumption link: {context['sdg12_hook']}."
                                  if context.get("sdg12_hook") else None),
         }
+
+
+_AUTHORED = None
+
+
+def authored_lesson(sub_strand_id: str) -> dict | None:
+    """A hand-written lesson for this topic, if one exists, with answer positions shuffled
+    (fixed seed per question) so the right answer is not always first. Marked with _authored."""
+    global _AUTHORED
+    if _AUTHORED is None:
+        path = Path(__file__).with_name("authored_lessons.json")
+        _AUTHORED = json.loads(path.read_text(encoding="utf-8"))["lessons"] if path.exists() else {}
+    src = _AUTHORED.get(sub_strand_id)
+    if src is None:
+        return None
+    pack = copy.deepcopy(src)
+
+    def shuffle(q: dict, key: str) -> None:
+        order = list(range(len(q["options"])))
+        random.Random(key).shuffle(order)
+        q["options"], q["answer_index"] = [q["options"][i] for i in order], order.index(q["answer_index"])
+
+    for i, q in enumerate(pack["quiz"]):
+        shuffle(q, f"{sub_strand_id}-quiz-{i}")
+    for i, s in enumerate(pack["sections"]):
+        if s.get("try_it"):
+            shuffle(s["try_it"], f"{sub_strand_id}-try-{i}")
+    pack["_authored"] = True
+    return pack
 
 
 def get_provider():
