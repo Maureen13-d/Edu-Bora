@@ -25,7 +25,7 @@ Partner deliverables (merged via PR #1, `feature/partner-review-and-pitch`):
 - "94 of 114" → "85 of 101 (70 too slow, 15 going backwards)".
 - The "Stay, and don't learn" problem: the data finds **0** such countries among 79. The honest line is "where learning is low, children also leave; the problems come together".
 - Clustering *was* tested and confirmed (Moran's I 0.90, p < 0.001), so the hot-spot layer may be shown.
-- The deaf-learner lesson tool (plain language and sign flags) is not built yet. Until it is, the demo shows the deaf-learners section of the brief, not a lesson transformation.
+- The sign-ready tool never says which Kenyan Sign Language signs exist (we have no KSL dictionary); every science word is flagged for a Deaf educator. It is expert guidance (card D06), not a proven effect.
 
 ## Run
 `pip install -r backend/requirements.txt`, then from `backend/`: `python -m app.seed` and `uvicorn app.main:app --reload`. Demo password: demo1234 (amina, brian, teacher).
@@ -62,7 +62,7 @@ CLAUDE.md                                  rules for any AI assistant working on
 - Do not commit KICD PDFs; cite them instead.
 
 ## Exact next tasks
-0. Funder AI layer is built (AI summaries + Ask the evidence). Remaining: the sign-ready lesson tool for deaf learners (teammate, docs/DEAF_TOOL_SPEC.md). Before the demo, open the briefs you will show and click "Write the summary" once with the key set, so they are cached.
+0. Funder AI layer is built (AI summaries + Ask the evidence). The sign-ready tool for deaf learners is built too (demo: Library → G8 Transformation of Energy → Make sign-ready version → Approve → as Amina, "Simple words + pictures"). Before the demo, open the briefs you will show and click "Write the summary" once with the key set, so they are cached.
 1. Merge the app and funder view into `main` (main is still the initial commit).
 2. LLM is OpenRouter: in `.env` set `LLM_PROVIDER=openai_compatible`, `OPENAI_COMPAT_API_KEY`, `OPENAI_COMPAT_MODEL=google/gemma-4-31b-it:free`. Open one lesson and check that it generates.
 3. Deploy on Render (Blueprint from `render.yaml`, per `docs/DEPLOY_RENDER.md`) and add the key there.

@@ -11,7 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import auth, config, evidence, learning, study
-from .ai import bank
+from .ai import bank, signready
 from .ai.generator import JSON_FIELDS, create_resource, generate_pack, get_lesson, personalisation_key
 from .ai.prompts import INTERESTS
 from .ai.providers import provider_status
@@ -112,12 +112,25 @@ def _public_pack(pack: dict) -> dict:
     return out
 
 
+SIGN_PREFIX = "sign_ready|"
+
+
+def _is_sign_ready(r: dict) -> bool:
+    return r["personalisation_key"].startswith(SIGN_PREFIX)
+
+
+def _approved_sign_ready(lesson_id: int) -> int | None:
+    row = get_conn().execute("SELECT id FROM resources WHERE parent_id=? AND personalisation_key LIKE ? "
+                             "AND status='approved' ORDER BY id DESC LIMIT 1", (lesson_id, SIGN_PREFIX + "%")).fetchone()
+    return row["id"] if row else None
+
+
 def _resource_summary(r: dict) -> dict:
     s = get_kb().get(r["sub_strand_id"])
     return {k: r[k] for k in ("id", "sub_strand_id", "personalisation_key", "status", "source", "version",
                               "warnings", "created_at", "reviewed_at", "review_note", "parent_id")} | {
         "title": r["content"].get("title", s.title), "sub_strand_title": s.title, "grade": s.grade,
-        "restricted": get_kb().is_restricted(s.id)}
+        "restricted": get_kb().is_restricted(s.id), "kind": r["content"].get("kind", "lesson")}
 
 
 # ---------- public ----------
@@ -267,7 +280,18 @@ def lesson(sub_strand_id: str, level: str | None = None, interest: str | None = 
         r = out["resource"]
         out["resource"] = {"id": r["id"], "status": r["status"], "source": r["source"], "version": r["version"],
                            "personalisation_key": r["personalisation_key"], "content": _public_pack(r["content"])}
+        out["sign_ready_id"] = _approved_sign_ready(r["id"])
     return out
+
+
+@app.get("/api/student/sign-ready/{resource_id}")
+def student_sign_ready(resource_id: int, user: dict = Depends(auth.require_student)):
+    """The plain-language + pictures version. Students only see it once a teacher has approved it."""
+    _require_profile(user)
+    r = _resource(resource_id)
+    if not _is_sign_ready(r) or r["status"] != "approved":
+        raise HTTPException(status_code=404, detail="Not available yet")
+    return {"id": r["id"], "lesson_id": r["parent_id"], "sub_strand_id": r["sub_strand_id"], "content": r["content"]}
 
 
 @app.post("/api/student/quiz/{resource_id}")
@@ -276,6 +300,8 @@ def submit_quiz(resource_id: int, body: AnswersIn, user: dict = Depends(auth.req
     r = _resource(resource_id)
     if r["status"] == "rejected":
         raise HTTPException(status_code=409, detail="This resource was withdrawn by a teacher")
+    if _is_sign_ready(r):
+        raise HTTPException(status_code=422, detail="Take the quiz on the full lesson")
     quiz = r["content"].get("quiz", [])
     results = learning.score(quiz, body.answers)
     before = learning.sub_strand_mastery(user["id"]).get(r["sub_strand_id"])
@@ -444,7 +470,10 @@ def teacher_resources(status: str | None = None, user: dict = Depends(auth.requi
 @app.get("/api/teacher/resources/{resource_id}")
 def teacher_resource(resource_id: int, user: dict = Depends(auth.require_teacher)):
     r = _resource(resource_id)
-    return _resource_summary(r) | {"content": r["content"], "outcome_ids": r["outcome_ids"]}
+    child = get_conn().execute("SELECT id, status FROM resources WHERE parent_id=? AND personalisation_key LIKE ? "
+                               "ORDER BY id DESC LIMIT 1", (resource_id, SIGN_PREFIX + "%")).fetchone()
+    return _resource_summary(r) | {"content": r["content"], "outcome_ids": r["outcome_ids"],
+                                   "sign_ready": dict(child) if child else None}
 
 
 @app.post("/api/teacher/resources/{resource_id}/review")
@@ -463,6 +492,9 @@ def review(resource_id: int, body: ReviewIn, user: dict = Depends(auth.require_t
 def edit_resource(resource_id: int, body: EditIn, user: dict = Depends(auth.require_teacher)):
     """A teacher's edit becomes a new approved version; the old version is kept as history."""
     old = _resource(resource_id)
+    if _is_sign_ready(old):
+        raise HTTPException(status_code=422, detail="Sign-ready versions are approved or rejected, not edited. "
+                                                    "Edit the full lesson, then make a new sign-ready version.")
     errors, warnings = validate_pack(body.content, old["sub_strand_id"])
     if errors:
         raise HTTPException(status_code=422, detail={"errors": errors})
@@ -476,6 +508,34 @@ def edit_resource(resource_id: int, body: EditIn, user: dict = Depends(auth.requ
                  (f"Superseded by version {new['version']} (#{new['id']})", resource_id))
     conn.commit()
     return _resource_summary(_resource(new["id"]))
+
+
+@app.post("/api/teacher/resources/{resource_id}/sign-ready")
+def make_sign_ready(resource_id: int, user: dict = Depends(auth.require_teacher)):
+    """Plain language + picture cues + flagged science words, made from an existing lesson.
+    Reuses an existing draft or approved version instead of calling the AI again."""
+    lesson_res = _resource(resource_id)
+    if _is_sign_ready(lesson_res):
+        raise HTTPException(status_code=422, detail="This is already a sign-ready version")
+    if lesson_res["status"] == "rejected":
+        raise HTTPException(status_code=409, detail="This lesson was rejected; use the current version")
+    conn = get_conn()
+    row = conn.execute("SELECT id FROM resources WHERE parent_id=? AND personalisation_key LIKE ? "
+                       "AND status IN ('approved','draft') ORDER BY id DESC LIMIT 1",
+                       (resource_id, SIGN_PREFIX + "%")).fetchone()
+    if row:
+        return _resource_summary(_resource(row["id"])) | {"reused": True}
+    content, source, warnings = signready.build(lesson_res["sub_strand_id"], lesson_res["content"])
+    outcome_ids = sorted({o for s in content["sections"] for o in s.get("outcome_ids", [])})
+    cur = conn.execute(
+        """INSERT INTO resources (sub_strand_id, personalisation_key, content, outcome_ids, status, source,
+           prompt_version, version, parent_id, warnings, created_by, created_at)
+           VALUES (?,?,?,?, 'draft', ?,?,1,?,?,?,?)""",
+        (lesson_res["sub_strand_id"], SIGN_PREFIX + lesson_res["personalisation_key"],
+         json.dumps(content, ensure_ascii=False), json.dumps(outcome_ids), source, signready.PROMPT_VERSION,
+         resource_id, json.dumps(warnings), user["id"], now()))
+    conn.commit()
+    return _resource_summary(_resource(cur.lastrowid)) | {"reused": False}
 
 
 @app.post("/api/teacher/resources/generate")

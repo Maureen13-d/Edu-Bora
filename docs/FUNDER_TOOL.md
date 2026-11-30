@@ -49,5 +49,5 @@ Every figure below is recomputed by `python data-science/src/pipeline.py && pyth
 - **Ask the evidence** `POST /api/funder/ask`: top 4 cards by BM25. If the best score is below 2.0, the reply is "not covered by our evidence library" and no AI is called. Otherwise the AI answers in at most 120 words, citing `[E..]` ids; answers citing anything else are dropped and the matching cards are shown instead. Questions are at most 300 characters, and there are 10 per minute per visitor.
 - **Tests:** `tests/test_evidence.py` uses a fake AI to check each failure mode offline.
 
-## Still to build
-- Sign-ready lesson tool for deaf learners: teammate, spec in `docs/DEAF_TOOL_SPEC.md`.
+## Deaf learners: sign-ready lessons (built)
+The brief's deaf-learners section links to a working tool in the teacher app: see `docs/DEAF_TOOL_SPEC.md` and `backend/app/ai/signready.py`.

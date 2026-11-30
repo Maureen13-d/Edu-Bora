@@ -1,4 +1,6 @@
-# Spec: sign-ready lesson tool (for the teammate building it)
+# Spec: sign-ready lesson tool
+
+**Status: built** (2026-11-30) in `backend/app/ai/signready.py`, endpoints in `backend/app/main.py`, screens in `backend/static/app.js`, tests in `tests/test_signready.py`.
 
 ## Goal
 Many deaf learners read English or Kiswahili as a second language; their first language is sign. The tool turns an existing lesson into a **sign-ready version** (plain language, picture cues, a list of science words that may need a sign) for Deaf educators to work with. It never invents signs and never claims a learning gain (evidence card D06 is expert guidance).
