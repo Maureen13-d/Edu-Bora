@@ -332,3 +332,50 @@ button.part.open { border-color: var(--jacaranda); background: #fbfaff; }
 .revisit { display: block; margin-top: 6px; }
 .pattern .pt-row { display: flex; align-items: center; gap: 12px; }
 .pattern .pt-big { font-family: var(--font-display); font-size: 34px; font-weight: 800; color: var(--jacaranda); line-height: 1; }
+
+/* ---------- learning companion ---------- */
+.cmp-fab { position: fixed; right: 20px; bottom: 20px; z-index: 40; font: inherit; font-weight: 800; font-size: 16px;
+  padding: 12px 18px; border-radius: 999px; border: 0; cursor: pointer; color: #fff; background: var(--jacaranda);
+  box-shadow: 0 8px 24px -8px rgba(59, 42, 122, .6); display: flex; gap: 8px; align-items: center; }
+.cmp-fab:hover { background: var(--jacaranda-deep); }
+.cmp-panel { position: fixed; right: 16px; bottom: 16px; top: 76px; width: min(400px, calc(100vw - 32px)); z-index: 41;
+  background: var(--card); border-radius: var(--r-lg); box-shadow: 0 18px 48px -12px rgba(36, 31, 61, .45);
+  display: flex; flex-direction: column; overflow: hidden; border: 2px solid var(--jacaranda-soft); }
+@media (max-width: 640px) { .cmp-panel { right: 0; left: 0; bottom: 0; top: 60px; width: auto; border-radius: var(--r-lg) var(--r-lg) 0 0; } }
+.cmp-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--jacaranda); color: #fff; }
+.cmp-head .small { opacity: .85; }
+.cmp-x { background: none; border: 0; color: #fff; font-size: 18px; cursor: pointer; padding: 4px 8px; }
+.cmp-log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: var(--sky); }
+.cmp-msg { max-width: 88%; }
+.cmp-msg.learner { align-self: flex-end; }
+.cmp-msg.learner .cmp-bubble { background: var(--jacaranda); color: #fff; border-radius: 16px 16px 4px 16px; }
+.cmp-msg.companion .cmp-bubble { background: #fff; border-radius: 16px 16px 16px 4px; border: 1px solid var(--line); }
+.cmp-bubble { padding: 10px 12px; line-height: 1.45; }
+.cmp-msg.thinking .cmp-bubble { color: var(--muted); font-style: italic; }
+.cmp-item { margin-top: 10px; display: grid; gap: 6px; }
+.cmp-item .tryit-opt { text-align: left; border-radius: 12px; }
+.cmp-item .tryit-opt.picked { border-color: var(--jacaranda); background: var(--jacaranda-soft); }
+.cmp-btn { margin-top: 8px; }
+.cmp-why { font-size: 12.5px; color: var(--muted); margin: 4px 4px 0; }
+.cmp-src { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 4px 0; }
+.cmp-src span { font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: #eefaf4; color: #1d6b49; }
+.cmp-fb { font-size: 12.5px; color: var(--muted); margin: 4px; }
+.cmp-fb button { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin-left: 4px; cursor: pointer; }
+.cmp-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 0; }
+.cmp-form { display: flex; gap: 8px; padding: 10px 12px; }
+.cmp-form input { flex: 1; font: inherit; padding: 10px 12px; border-radius: 999px; border: 2px solid var(--line); }
+.cmp-form input:focus { border-color: var(--jacaranda); outline: none; }
+.cmp-note { font-size: 11px; color: var(--muted); margin: 0; padding: 0 14px 10px; }
+
+/* what Edu-Bora thinks about me */
+.mm-key { display: flex; gap: 6px; flex-wrap: wrap; }
+.mm-row { display: grid; grid-template-columns: minmax(0, 1fr) 140px 150px; gap: 12px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+@media (max-width: 640px) { .mm-row { grid-template-columns: 1fr; gap: 4px; } }
+.mm-bar { height: 10px; border-radius: 999px; background: var(--jacaranda-soft); overflow: hidden; }
+.mm-bar span { display: block; height: 100%; background: var(--acacia); }
+.mm-mis { padding-left: 4px; list-style: none; }
+.mm-mis li { margin: 6px 0; }
+.mm-mis li.resolved { color: var(--muted); }
+.mm-guess { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.sg-alert { border: 2px solid var(--be); }
+.sg-tr { background: #fdeef0; border-radius: var(--r-sm); padding: 10px 12px; margin: 6px 0 10px; }

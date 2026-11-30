@@ -35,6 +35,7 @@ function setNav(items, active) {
 
 function clearCharts() { charts.forEach(c => c.destroy()); charts = []; }
 
+const TEACHER_NAV = [["home", "Class"], ["insights", "Insights"], ["library", "Resource library"], ["analytics", "Education data"]];
 let routeToken = 0;  // increases on every navigation; slow pages check it before drawing
 function go(route, arg) {
   routeToken++;
@@ -50,12 +51,14 @@ function go(route, arg) {
   if (!session) return viewLogin();
   if (session.role === "teacher") {
     if (route === "library") return viewLibrary(arg);
+    if (route === "insights") return viewInsights();
     if (route === "resource") return viewResource(arg);
     if (route === "student") return viewTeacherStudent(arg);
     return viewTeacherHome();
   }
   if (route === "lesson") return viewLesson(arg);
   if (route === "signready") return viewStudentSignReady(arg);
+  if (route === "mymodel") return viewMyModel();
   return viewStudentHome();
 }
 
@@ -254,13 +257,15 @@ function recCard(rec) {
     </div><button class="btn sun" id="rec-go">Let's go (${esc(rec.level)})</button></div></div>`;
 }
 function patternCard(pt) {
-  if (!pt || pt.style === "new") return `<div class="card pattern"><h3>🧠 How I learn</h3><p class="small" style="margin:0">Answer the quick checks in your lessons and Edu-Bora will learn how you learn best.</p></div>`;
+  if (!pt || pt.style === "new") return `<div class="card pattern"><h3>🧠 How I learn</h3><p class="small" style="margin:0">Answer the quick checks in your lessons and Edu-Bora will learn how you learn best.</p>
+    <button class="btn small secondary" style="margin-top:10px" onclick="go('mymodel')">What Edu-Bora thinks about me</button></div>`;
   const msg = { flying: ["🚀", "You get most quick checks right first time, so your lessons now stretch you a bit further."],
                 steady: ["🌱", "You often get there with a clue. Lessons stay at your level, with clues when you need them."],
                 needs_support: ["🤝", "Clues are helping you a lot right now, so lessons give you simpler steps and more examples first."] }[pt.style];
   return `<div class="card pattern"><h3>🧠 How I learn</h3>
     <div class="pt-row"><div class="pt-big">${Math.round(pt.first_try_rate * 100)}%</div><div class="small">of my last ${pt.checks} quick checks right first time</div></div>
-    <p class="small" style="margin:8px 0 0">${msg[0]} ${msg[1]}</p></div>`;
+    <p class="small" style="margin:8px 0 0">${msg[0]} ${msg[1]}</p>
+    <button class="btn small secondary" style="margin-top:10px" onclick="go('mymodel')">What Edu-Bora thinks about me</button></div>`;
 }
 const PLAN_ICON = { assigned: "📌", review_prerequisite: "🧱", restudy: "🔁", practise: "💪", start: "🚀" };
 function planHtml(plan, title = "My learning plan") {
@@ -405,6 +410,8 @@ async function viewLesson({ id, level, interest }) {
   if (srBtn) srBtn.onclick = () => go("signready", { id: L.sign_ready_id, lesson: { id, level: L.level, interest: L.interest } });
   $app.querySelectorAll("[data-int]").forEach(b => b.onclick = () => go("lesson", { id, level: L.level, interest: b.dataset.int }));
   const showStep = bindSteps($app, c.sections || [], r.id);
+  window.__showStep = showStep;
+  if (!L.restricted) { mountCompanion(r.id, L.topic.title, 0); setCompanionStep(0, c.sections?.[0]?.heading); }
   bindFigures($app);
   bindSim($app);
   $app.querySelectorAll(".flash").forEach(el => el.onclick = () => {
@@ -479,14 +486,15 @@ function bindSteps(root, sections, resourceId) {
     box.querySelectorAll(".step").forEach(el => el.classList.toggle("hidden", Number(el.dataset.step) !== i));
     box.querySelectorAll(".dot").forEach((d, j) => { d.classList.toggle("on", j === i); d.classList.toggle("seen", j < i); });
     box.querySelector("#steps-count").textContent = `Step ${i + 1} of ${sections.length}`;
+    if (typeof setCompanionStep === "function") setCompanionStep(i, sections[i]?.heading);
     box.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   box.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
   box.querySelectorAll(".tryit").forEach(t => {
     const step = Number(t.dataset.step), q = sections[step].try_it, stepEl = t.closest(".step");
-    let tries = 0, done = false;
+    let tries = 0, done = false; const wrongs = [];
     const fb = t.querySelector(".tryit-fb");
-    const report = () => { if (resourceId) api(`/api/student/practice/${resourceId}`, { method: "POST", body: { step, attempts: tries } }).catch(() => {}); };
+    const report = () => { if (resourceId) api(`/api/student/practice/${resourceId}`, { method: "POST", body: { step, attempts: tries, wrong_options: wrongs } }).catch(() => {}); };
     t.querySelectorAll(".tryit-opt").forEach(b => b.onclick = () => {
       if (done) return;
       const pick = Number(b.dataset.o), right = pick === q.answer_index, why = q.feedback?.[pick];
@@ -498,7 +506,7 @@ function bindSteps(root, sections, resourceId) {
         fb.innerHTML = `<b>${tries === 1 ? "Yes, first time!" : "Yes, you got there!"}</b> ${esc(q.explanation || "")}`;
         return report();
       }
-      b.classList.add("wrong"); b.disabled = true;
+      b.classList.add("wrong"); b.disabled = true; wrongs.push(pick);
       if (tries === 1) {   // first slip: a clue from where the learner is, not a restart
         const i = clueIndex(stepEl, q);
         if (i >= 0) stepEl.querySelectorAll(".sent")[i].classList.add("clue");
@@ -579,7 +587,7 @@ function ringHtml(value, color, label) {
 
 async function viewTeacherHome() {
   const token = routeToken;
-  setNav([["home", "Class"], ["library", "Resource library"], ["analytics", "Education data"]], "home");
+  setNav(TEACHER_NAV, "home");
   const o = await api("/api/teacher/overview");
   if (token !== routeToken) return;
   const e = o.resource_efficiency, k = o.class, sp = k.spotlight;
@@ -650,7 +658,7 @@ async function viewTeacherHome() {
 }
 
 async function viewTeacherStudent(id) {
-  setNav([["home", "Class"], ["library", "Resource library"], ["analytics", "Education data"]], "home");
+  setNav(TEACHER_NAV, "home");
   const d = await api(`/api/teacher/students/${id}`);
   const rec = d.recommendation;
   $app.innerHTML = `
@@ -677,7 +685,7 @@ async function viewTeacherStudent(id) {
 }
 
 async function viewLibrary(status) {
-  setNav([["home", "Class"], ["library", "Resource library"], ["analytics", "Education data"]], "library");
+  setNav(TEACHER_NAV, "library");
   const list = await api("/api/teacher/resources" + (status ? `?status=${status}` : ""));
   const g7 = await api("/api/curriculum/7"), g8 = await api("/api/curriculum/8"), g9 = await api("/api/curriculum/9");
   const all = [...g7, ...g8, ...g9];
@@ -705,7 +713,7 @@ async function viewLibrary(status) {
 }
 
 async function viewResource(id) {
-  setNav([["home", "Class"], ["library", "Resource library"], ["analytics", "Education data"]], "library");
+  setNav(TEACHER_NAV, "library");
   const r = await api(`/api/teacher/resources/${id}`);
   const c = r.content;
   if (c.kind === "sign_ready") return viewSignReadyReview(r);

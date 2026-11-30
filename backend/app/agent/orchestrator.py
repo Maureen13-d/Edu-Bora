@@ -144,7 +144,7 @@ def rules_plan(ctx: dict, situation: dict, rng: random.Random) -> dict:
         return plan("give_example", "You asked for an example.", approach="everyday_example", mis=mis)
     if kind == "wants_practice":
         return plan("practice", "You asked to practise.")
-    return plan("answer_question", "You asked a question, so I looked it up in your curriculum.")
+    return plan("answer_question", "You asked a question, so I looked for the answer in your curriculum and lessons.")
 
 
 # ---------- AI planner ----------
@@ -201,6 +201,19 @@ def ai_plan(ctx: dict, situation: dict, history: list[dict], retrieved: tools.Re
 
 
 # ---------- act ----------
+def _best_sentences(text: str, query: str, n: int = 2) -> str:
+    """Without AI, quote only the sentences of a source that best match the question, in their original order."""
+    from ..evidence import tokens
+    sents = [x for x in re.split(r"(?<=[.!?])\s+", text) if x.strip()]
+    if len(sents) <= n:
+        return text
+    q = {t[:5] for t in tokens(query)}
+    overlap = [len(q & {t[:5] for t in tokens(x)}) for x in sents]
+    best = max(range(len(sents)), key=lambda i: overlap[i]) if max(overlap) > 0 else 0
+    return " ".join(sents[best:best + n])   # the best sentence and the one after it, for context
+
+
+
 def _ask(ctx: dict, item: tools.Item | None, intervention_id: int | None) -> dict | None:
     if item is None:
         return None
@@ -238,7 +251,8 @@ def act(ctx: dict, plan: dict, situation: dict, retrieved: tools.Retrieved, rng:
             out.update(text=plan["message"], sources=plan.get("sources", []), generated_by=plan.get("planner"))
         else:
             c = retrieved.chunks[0]
-            out.update(text=f"{c.label}: {c.text}", sources=[c.id], generated_by="curriculum")
+            out.update(text=f"{c.label}: {_best_sentences(c.text, situation.get('text', ''))}", sources=[c.id],
+                       generated_by="curriculum")
     elif a == "revisit_prerequisite":
         pre = get_kb().prerequisites_of(sid, hard_only=True)
         if pre:
