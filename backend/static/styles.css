@@ -197,3 +197,28 @@ canvas { max-height: 320px; }
   .card { box-shadow: none; break-inside: avoid; }
   main { padding: 0; max-width: none; }
 }
+
+/* ---------- sign-ready lessons (deaf learners) ---------- */
+.sr-btn { margin: 2px 0 10px; background: var(--acacia, #2f9e6e); }
+.sr-offer { display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: #eefaf4; border: 2px solid #bfe8d3; }
+.sr-sec h3 { margin-bottom: 8px; }
+.sr-line { display: flex; gap: 14px; align-items: flex-start; padding: 10px 0; border-top: 1px solid #efeafc; }
+.sr-line:first-of-type { border-top: 0; }
+.sr-emo { font-size: 40px; line-height: 1; width: 52px; flex: none; text-align: center; }
+.sr-text { font-size: 21px; font-weight: 700; line-height: 1.35; }
+.sr-draw { font-size: 13px; color: #6b5fa0; margin-top: 4px; }
+.sr-terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.sr-term { display: flex; gap: 10px; padding: 12px; border-radius: 14px; background: var(--sky, #f4f2ff); }
+.sr-term b { font-size: 18px; }
+.sr-flag { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 800; color: #3b2a7a;
+  background: #ffe9a8; border-radius: 999px; padding: 2px 8px; }
+.glossary { background: #fff; border-radius: 16px; padding: 16px; margin-top: 16px; }
+.glossary table { width: 100%; border-collapse: collapse; }
+.glossary th, .glossary td { border: 1px solid #cfc5f3; padding: 8px; text-align: left; vertical-align: top; }
+.glossary td:nth-child(4), .glossary td:nth-child(5) { min-width: 120px; }
+@media print {
+  body.print-glossary * { visibility: hidden; }
+  body.print-glossary #glossary, body.print-glossary #glossary * { visibility: visible; }
+  body.print-glossary #glossary { position: absolute; left: 0; top: 0; width: 100%; }
+}

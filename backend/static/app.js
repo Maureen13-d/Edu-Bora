@@ -55,6 +55,7 @@ function go(route, arg) {
     return viewTeacherHome();
   }
   if (route === "lesson") return viewLesson(arg);
+  if (route === "signready") return viewStudentSignReady(arg);
   return viewStudentHome();
 }
 
@@ -352,6 +353,7 @@ async function viewLesson({ id, level, interest }) {
         <span class="pill gray">${esc(L.level)} level</span>
       </div>
       <h1 style="margin-top:10px">${emo} ${esc(c.title)}</h1>
+      ${L.sign_ready_id ? `<button class="btn sr-btn" id="sr-open">🖐️ Simple words + pictures</button>` : ""}
       ${L.interests && L.interests.length > 1 ? `<div class="row" style="margin:6px 0 10px"><span class="small" style="font-weight:800">Examples about:</span>
         <div class="chips">${L.interests.map(i => `<button class="chip ${i === L.interest ? "on" : ""}" data-int="${i}">${INTEREST_META[i]?.[0] || ""} ${esc(INTEREST_META[i]?.[1] || i)}</button>`).join("")}</div></div>` : ""}
       <p style="font-size:18px">${esc(c.hook)}</p>
@@ -367,6 +369,8 @@ async function viewLesson({ id, level, interest }) {
       <button class="btn sun" id="submit">Check my answers</button></div>
     <div id="result"></div>`;
   studyTimer.start(id, r.id, document.getElementById("timer"));
+  const srBtn = document.getElementById("sr-open");
+  if (srBtn) srBtn.onclick = () => go("signready", { id: L.sign_ready_id, lesson: { id, level: L.level, interest: L.interest } });
   $app.querySelectorAll("[data-int]").forEach(b => b.onclick = () => go("lesson", { id, level: L.level, interest: b.dataset.int }));
   $app.querySelectorAll(".flash").forEach(el => el.onclick = () => {
     const f = c.flashcards[el.dataset.i]; const back = el.classList.toggle("back"); el.textContent = back ? f.back : f.front;
@@ -530,6 +534,7 @@ async function viewResource(id) {
   setNav([["home", "Class"], ["library", "Resource library"], ["analytics", "Education data"]], "library");
   const r = await api(`/api/teacher/resources/${id}`);
   const c = r.content;
+  if (c.kind === "sign_ready") return viewSignReadyReview(r);
   $app.innerHTML = `
     <button class="btn secondary" onclick="go('library')">← Library</button>
     <div class="card" style="margin-top:12px">
@@ -540,7 +545,9 @@ async function viewResource(id) {
       <h1 style="margin-top:10px">${esc(c.title)}</h1><p class="muted">Grade ${r.grade} · ${esc(r.sub_strand_title)} · targets ${r.outcome_ids.map(esc).join(", ")}</p>
       ${r.review_note ? `<p class="muted small">Note: ${esc(r.review_note)}</p>` : ""}
       ${r.warnings.length ? `<div class="notice"><b>Automatic checks flagged:</b><ul>${r.warnings.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>` : `<p class="pill EE">All automatic checks passed</p>`}
-      <p style="margin-top:12px">${esc(c.hook)}</p></div>
+      <p style="margin-top:12px">${esc(c.hook)}</p>
+      ${r.status !== "rejected" ? `<div class="sr-offer"><div><b>🖐️ Deaf learners in your class?</b><br><span class="small">Make a version with short sentences, picture cues and a list of science words to check with a Deaf educator.</span></div>
+        ${r.sign_ready ? `<button class="btn secondary" onclick="go('resource', ${r.sign_ready.id})">Open sign-ready version (${esc(r.sign_ready.status)})</button>` : `<button class="btn" id="make-sr">Make sign-ready version</button>`}</div>` : ""}</div>
     ${(c.sections || []).map(s => `<div class="card"><h3>${esc(s.heading)} <span class="muted small">${(s.outcome_ids || []).map(esc).join(", ")}</span></h3><div class="section-body">${esc(s.body)}</div></div>`).join("")}
     <div class="card"><h3>Quiz (answers shown)</h3>${(c.quiz || []).map((q, i) => `<p><b>${i + 1}. ${esc(q.question)}</b> <span class="muted small">${esc(q.outcome_id)}</span><br>
       ${q.options.map((o, j) => j === q.answer_index ? `✔ <b>${esc(o)}</b>` : esc(o)).join(" · ")}<br><span class="muted small">${esc(q.explanation)}</span></p>`).join("")}</div>
@@ -548,6 +555,12 @@ async function viewResource(id) {
       <textarea class="code" id="json">${esc(JSON.stringify(c, null, 2))}</textarea>
       <div class="row" style="margin-top:10px"><button class="btn" id="save">Save new version</button></div></div>`;
   const review = async (action) => { try { await api(`/api/teacher/resources/${id}/review`, { method: "POST", body: { action } }); toast(action === "approve" ? "Approved: now reusable by all students" : "Rejected"); viewResource(id); } catch (e) { toast(e.message); } };
+  const mk = document.getElementById("make-sr");
+  if (mk) mk.onclick = async () => {
+    mk.disabled = true; mk.textContent = "Making it…";
+    try { const n = await api(`/api/teacher/resources/${id}/sign-ready`, { method: "POST" }); go("resource", n.id); }
+    catch (e) { toast(e.message); mk.disabled = false; mk.textContent = "Make sign-ready version"; }
+  };
   document.getElementById("approve").onclick = () => review("approve");
   document.getElementById("reject").onclick = () => review("reject");
   document.getElementById("edit").onclick = () => document.getElementById("editor").classList.toggle("hidden");
@@ -556,6 +569,66 @@ async function viewResource(id) {
     try { const n = await api(`/api/teacher/resources/${id}/edit`, { method: "POST", body: { content } }); toast("Saved as version " + n.version); go("resource", n.id); }
     catch (e) { toast(e.message); }
   };
+}
+
+// ---------------- sign-ready (deaf learners) ----------------
+function signReadyHtml(c, teacher) {
+  return `${(c.sections || []).map(s => `<div class="card sr-sec"><h3>${esc(s.heading)}${teacher ? ` <span class="muted small">${(s.outcome_ids || []).map(esc).join(", ")}</span>` : ""}</h3>
+      ${(s.sentences || []).map(t => `<div class="sr-line"><span class="sr-emo" aria-hidden="true">${esc(t.emoji)}</span><div><div class="sr-text">${esc(t.text)}</div>
+        ${teacher && t.draw ? `<div class="sr-draw">✏️ Draw: ${esc(t.draw)}</div>` : ""}</div></div>`).join("")}</div>`).join("")}
+    <div class="card"><h3>📘 Science words</h3>${teacher ? `<p class="small muted">${esc(c.sign_status)}</p>` : `<p class="small">Ask your teacher to show you the sign for each word.</p>`}
+      <div class="sr-terms">${(c.terms || []).map(t => `<div class="sr-term"><span class="sr-emo">${esc(t.emoji)}</span><div><b>${esc(t.term)}</b>
+        <div class="small">${t.meaning ? esc(t.meaning) : (teacher ? `<span class="muted">Add a meaning in class</span>` : "")}</div>
+        <span class="sr-flag">🖐️ Sign: check with a Deaf educator</span></div></div>`).join("")}</div></div>`;
+}
+
+function glossaryHtml(c) {
+  return `<div id="glossary" class="glossary"><h2>${esc(c.title)}: science words</h2>
+    <p class="small">${esc(c.sign_status)} Fill in the agreed sign with a Deaf educator; leave it blank if no sign is agreed yet.</p>
+    <table><tr><th>Word</th><th>Meaning</th><th>Picture</th><th>Agreed sign (video link)</th><th>Agreed by</th></tr>
+    ${(c.terms || []).map(t => `<tr><td><b>${esc(t.term)}</b></td><td>${esc(t.meaning || "")}</td><td style="font-size:22px">${esc(t.emoji)}</td><td></td><td></td></tr>`).join("")}</table>
+    <p class="small">${esc(c.limits)}</p></div>`;
+}
+
+function viewSignReadyReview(r) {
+  const c = r.content, id = r.id;
+  $app.innerHTML = `
+    <button class="btn secondary" onclick="go('resource', ${r.parent_id})">← Full lesson</button>
+    <div class="card" style="margin-top:12px">
+      <div class="row spread"><div><span class="pill ${r.status === "approved" ? "EE" : r.status === "draft" ? "warn" : "gray"}">${r.status}</span>
+        <span class="pill">🖐️ Sign-ready</span> <span class="pill gray">${esc(r.source === "automatic" ? "Made without AI" : sourceLabel(r.source))}</span></div>
+        <div class="row"><button class="btn" id="approve">Approve for students</button><button class="btn danger" id="reject">Reject</button><button class="btn secondary" id="print">Print word list</button></div></div>
+      <h1 style="margin-top:10px">${esc(c.title)}</h1>
+      <p class="muted">Grade ${r.grade} · ${esc(r.sub_strand_title)} · targets ${r.outcome_ids.map(esc).join(", ")}</p>
+      ${r.warnings.length ? `<div class="notice"><b>Note:</b><ul>${r.warnings.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
+      <div class="notice">${esc(c.limits)}</div>
+      <p class="small muted">Check every sentence still says what the full lesson says. Sign-ready versions are approved or rejected, not edited: to change one, edit the full lesson and make a new version.</p>
+    </div>
+    ${signReadyHtml(c, true)}
+    ${glossaryHtml(c)}`;
+  const review = async (action) => { try { await api(`/api/teacher/resources/${id}/review`, { method: "POST", body: { action } }); toast(action === "approve" ? "Approved: learners now see a “Simple words + pictures” button" : "Rejected"); go("resource", id); } catch (e) { toast(e.message); } };
+  document.getElementById("approve").onclick = () => review("approve");
+  document.getElementById("reject").onclick = () => review("reject");
+  document.getElementById("print").onclick = () => { document.body.classList.add("print-glossary"); window.print(); document.body.classList.remove("print-glossary"); };
+}
+
+async function viewStudentSignReady({ id, lesson }) {
+  const token = routeToken;
+  setNav([["home", "My learning"], ["analytics", "Education data"]], "home");
+  let R;
+  try { R = await api(`/api/student/sign-ready/${id}`); } catch (e) { $app.innerHTML = `<div class="card">${esc(e.message)}</div>`; return; }
+  if (token !== routeToken) return;
+  const c = R.content;
+  $app.innerHTML = `
+    <div class="row spread"><button class="btn secondary" id="back">← Full lesson and quiz</button><span class="timer" id="timer">⏱ 0:00 on this lesson</span></div>
+    <div class="card" style="margin-top:12px"><span class="pill EE">Teacher-approved</span>
+      <h1 style="margin-top:8px">🖐️ ${esc(c.title)}</h1><p class="small">Short sentences with pictures. When you are ready, go back for the quiz.</p></div>
+    ${signReadyHtml(c, false)}
+    <button class="btn sun" id="back2">I'm ready for the quiz 🎯</button>`;
+  studyTimer.start(R.sub_strand_id, R.lesson_id, document.getElementById("timer"));
+  const back = () => go("lesson", lesson || { id: R.sub_strand_id });
+  document.getElementById("back").onclick = back;
+  document.getElementById("back2").onclick = back;
 }
 
 // ---------------- analytics ----------------

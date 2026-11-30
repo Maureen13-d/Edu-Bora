@@ -41,6 +41,7 @@ def find_reusable(sub_strand_id: str, key: str, include_drafts: bool) -> dict | 
 def find_any_approved(sub_strand_id: str, language: str) -> dict | None:
     row = get_conn().execute(
         """SELECT * FROM resources WHERE sub_strand_id = ? AND status = 'approved'
+           AND personalisation_key NOT LIKE 'sign_ready|%'
            ORDER BY CASE WHEN personalisation_key LIKE ? THEN 0 ELSE 1 END, id DESC LIMIT 1""",
         (sub_strand_id, f"%|{language}"),
     ).fetchone()

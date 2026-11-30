@@ -28,6 +28,7 @@ All JSON. Authenticated calls send `Authorization: Bearer <token>` from `/api/au
 | GET | /api/student/lesson/{sub_strand_id}?level=&interest= | Reused or newly generated lesson pack (quiz answers removed); `interest` must be one of the learner's interests |
 | POST | /api/student/study/start | `{sub_strand_id, resource_id}` → `{session_id}`: starts timing a lesson |
 | POST | /api/student/study/{session_id} | `{seconds}` adds visible time (max 120 s per call, 3 h per session) |
+| GET | /api/student/sign-ready/{resource_id} | Plain-language + pictures version; approved only (404 otherwise). The lesson response carries `sign_ready_id` when one is approved |
 | POST | /api/student/quiz/{resource_id} | `{answers: [option_index]}` → per-question feedback, mastery before/after, recommendation |
 
 ## Teacher
@@ -39,5 +40,6 @@ All JSON. Authenticated calls send `Authorization: Bearer <token>` from `/api/au
 | GET | /api/teacher/resources/{id} | Full pack incl. answers and warnings |
 | POST | /api/teacher/resources/{id}/review | `{action: approve|reject, note}` |
 | POST | /api/teacher/resources/{id}/edit | `{content}` → new approved version; old one kept as superseded |
+| POST | /api/teacher/resources/{id}/sign-ready | Make (or reuse) a draft sign-ready version of a lesson: short sentences, picture cues, flagged science words. Cannot be edited, only approved or rejected |
 | POST | /api/teacher/resources/generate | `{sub_strand_id, language}` → neutral draft (used for teacher-led topics) |
 | POST | /api/teacher/assignments | `{student_id, sub_strand_id, note}` |

@@ -109,3 +109,17 @@
 - Caution cards are always retrieved, so "books alone rarely work" can never be dropped by ranking.
 - The number check blocks any statistic not in the country's own data: the most likely way an AI summary could mislead a funder.
 - Summaries are cached per country, so each country costs at most one AI call (the same reuse logic as lessons).
+
+## 2026-11-30 21:00 — Sign-ready lessons for deaf learners
+**Changes**
+- `backend/app/ai/signready.py`: key science words picked by code (curriculum scope and outcomes ∩ lesson text, verbs and everyday words skipped), AI rewrite with a validator, and a no-AI fallback (sentence splitting + keyword picture cues).
+- Endpoints: `POST /api/teacher/resources/{id}/sign-ready`, `GET /api/student/sign-ready/{id}`; lesson responses carry `sign_ready_id`.
+- Teacher review screen with draw hints and a printable glossary; student "Simple words + pictures" view (study time still counted).
+- `tests/test_signready.py` (7 tests).
+
+**Decisions and reasons**
+- Stored as a resource row (`personalisation_key = sign_ready|<lesson key>`, `parent_id` = lesson): reuses review, versioning and the library, no schema change. Restricted-topic lookups exclude these rows so one can never be served as the main lesson.
+- Key words are chosen by code, not the AI, so the AI cannot invent terms; the AI only writes meanings and picks pictures from a fixed list of 30 emoji.
+- Sign-ready versions cannot be edited (only approved or rejected): an edit would bypass the checks. Teachers edit the full lesson and make a new version.
+- Meanings in the no-AI version are taken only from sentences that explain something; otherwise left blank for the teacher, rather than filled with a list fragment.
+- Nothing claims a sign exists or that this improves learning (no KSL dictionary; D06 is expert guidance).

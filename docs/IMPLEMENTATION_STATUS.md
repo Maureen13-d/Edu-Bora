@@ -14,6 +14,7 @@ _Last updated: 2026-11-30 (hackathon day; deadline 01:00 EAT, 1 Dec)_
 - Funder view (public): map with four layers, three findings, priority ranking with robustness, printable country briefs with evidence-card packages and a deaf-learners section. Models: problem types plus k-means check, pace to 2030, Moran's I and LISA, priority score robustness. 9 data tests (38 total).
 
 - Kid-friendly redesign (Nairobi palette, Baloo 2 / Nunito): onboarding wizard with 12 original avatars, up to 3 interests (switchable inside a lesson), study-time tracking, "What I study most" donut with total-time clock, 16-week learning-days calendar, streaks. Teacher dashboard: class KPIs, students by grade, spotlight, quiz results by strand, mastery rings by strand. 42 tests.
+- Sign-ready lessons for deaf learners (`backend/app/ai/signready.py`): teacher turns any lesson into short sentences (≤ 15 words) with picture cues and draw hints, plus a list of science words chosen by code from the curriculum, each flagged "check with a Deaf educator", and a printable sign glossary with blank "agreed sign / agreed by" columns. AI version checked (sentence length, allowed pictures, outcome ids, terms); falls back to a no-AI version. Students see it only after teacher approval, via a "Simple words + pictures" button. 7 tests (61 total).
 - Fixed: the hard-topics list could show the previous grade's topics if the page loaded slowly.
 
 ## Partner deliverables (drafted, merged in PR #1)
@@ -28,7 +29,6 @@ _Last updated: 2026-11-30 (hackathon day; deadline 01:00 EAT, 1 Dec)_
 - Funder AI layer: BM25 evidence retrieval, AI country summary with citation and number checks (cached per country), "Ask the evidence" with a relevance threshold. 12 tests with a fake AI (54 total).
 
 ## Pending
-- Sign-ready lesson tool for deaf learners: teammate; spec in docs/DEAF_TOOL_SPEC.md.
 - Verify evidence cards D04 and D06.
 
 ## Pending / out of scope today
