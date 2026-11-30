@@ -1,0 +1,353 @@
+{
+  "grade": 7,
+  "subject_code": "IS",
+  "total_suggested_lessons": 150,
+  "strands": [
+    {
+      "id": "IS-G7-1.0",
+      "number": "1.0",
+      "title": "Scientific Investigation",
+      "sub_strands": [
+        {
+          "id": "IS-G7-1.1",
+          "number": "1.1",
+          "title": "Introduction to Integrated Science",
+          "suggested_lessons": 12,
+          "content_scope": [
+            "Components of Integrated Science as a field of study",
+            "Importance of science in daily life: health, agriculture, industry, transport, food and textiles, careers"
+          ],
+          "exclusions": [],
+          "learning_outcomes": [
+            {"id": "IS-G7-1.1-a", "text": "Outline the components of Integrated Science as a field of study", "domain": "knowledge"},
+            {"id": "IS-G7-1.1-b", "text": "Explain the importance of science in daily life", "domain": "knowledge"},
+            {"id": "IS-G7-1.1-c", "text": "Show interest in learning Integrated Science at Junior School", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": ["How is the knowledge acquired in Integrated Science useful in daily life?"],
+          "suggested_experiences": [
+            "Brainstorm components of Integrated Science",
+            "Search digital or print media for information on components and share with peers",
+            "Discuss importance of science in daily life",
+            "Research Senior School pathways related to Integrated Science",
+            "Project: build a career chart from locally available materials"
+          ],
+          "core_competencies": ["communication_and_collaboration", "digital_literacy"],
+          "values": ["respect", "unity"],
+          "pcis": [],
+          "links_to_learning_areas": ["Pre-Technical Studies"],
+          "assessment_indicators": []
+        },
+        {
+          "id": "IS-G7-1.2",
+          "number": "1.2",
+          "title": "Laboratory Safety",
+          "suggested_lessons": 14,
+          "content_scope": [
+            "Common laboratory hazards and their symbols: flammable, corrosive, toxic, carcinogenic, radioactive",
+            "Common laboratory accidents, causes and first aid: burns and scalds, cuts, ingestion of harmful substances",
+            "Safety measures in the laboratory"
+          ],
+          "exclusions": [],
+          "learning_outcomes": [
+            {"id": "IS-G7-1.2-a", "text": "Identify common laboratory hazards and their symbols", "domain": "knowledge"},
+            {"id": "IS-G7-1.2-b", "text": "Explain causes of common laboratory accidents", "domain": "knowledge"},
+            {"id": "IS-G7-1.2-c", "text": "Describe first aid measures for common laboratory accidents", "domain": "knowledge"},
+            {"id": "IS-G7-1.2-d", "text": "Appreciate the importance of laboratory safety and a healthy working environment", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": [
+            "What causes accidents in the laboratory?",
+            "What safety measures should be considered while working in the laboratory?"
+          ],
+          "suggested_experiences": [
+            "Brainstorm common hazards and their symbols",
+            "Discuss causes of accidents and related first aid",
+            "Role-play first aid procedures",
+            "Practise safety measures in the lab and school environment",
+            "Research laboratory safety procedures"
+          ],
+          "core_competencies": ["learning_to_learn", "critical_thinking_and_problem_solving"],
+          "values": ["unity"],
+          "pcis": ["safety"],
+          "links_to_learning_areas": ["Pre-Technical Studies"],
+          "assessment_indicators": [
+            "Ability to identify common hazards and their symbols in the laboratory",
+            "Ability to describe first aid measures for common laboratory accidents"
+          ]
+        },
+        {
+          "id": "IS-G7-1.3",
+          "number": "1.3",
+          "title": "Laboratory Apparatus and Instruments",
+          "suggested_lessons": 16,
+          "content_scope": [
+            "Basic science skills: manipulative, observation, measurement, classification, prediction, communication, conclusion",
+            "Laboratory apparatus and instruments for heating and measuring mass, temperature, length, volume, weight, magnification and time",
+            "Parts, functions and care of a light microscope; parts of a Bunsen burner",
+            "SI units for basic quantities (length, mass, time, electric current, temperature, amount of substance, light intensity) and derived quantities (area, volume, speed, density)",
+            "Quantity information on product packaging labels"
+          ],
+          "exclusions": [],
+          "learning_outcomes": [
+            {"id": "IS-G7-1.3-a", "text": "Describe the basic skills in science", "domain": "knowledge"},
+            {"id": "IS-G7-1.3-b", "text": "Use and care for laboratory apparatus and instruments", "domain": "skill"},
+            {"id": "IS-G7-1.3-c", "text": "Use SI units for basic and derived quantities", "domain": "skill"},
+            {"id": "IS-G7-1.3-d", "text": "Appreciate consumer protection when handling apparatus, instruments and other materials", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": [
+            "Why are basic skills in science important?",
+            "How are quantities in science expressed?"
+          ],
+          "suggested_experiences": [
+            "Practise using and caring for apparatus and instruments",
+            "Measure basic quantities and express them in SI units",
+            "Determine derived units from basic units",
+            "Collect labelled packaging and discuss the quantity information"
+          ],
+          "core_competencies": ["learning_to_learn", "communication_and_collaboration"],
+          "values": ["respect", "responsibility"],
+          "pcis": ["socio_economic_issues"],
+          "links_to_learning_areas": ["Agriculture", "Mathematics"],
+          "assessment_indicators": [
+            "Ability to use and care for apparatus and instruments in the laboratory",
+            "Ability to use SI units for basic and derived quantities"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS-G7-2.0",
+      "number": "2.0",
+      "title": "Mixtures, Elements and Compounds",
+      "sub_strands": [
+        {
+          "id": "IS-G7-2.1",
+          "number": "2.1",
+          "title": "Mixtures",
+          "suggested_lessons": 18,
+          "content_scope": [
+            "Homogeneous mixtures: solid-solid, solid-liquid, liquid-liquid, gas-gas",
+            "Separating homogeneous mixtures: evaporation, crystallisation, simple distillation, fractional distillation, sublimation, solvent extraction, chromatography",
+            "Real-life applications of separation methods",
+            "Terms: solvent, solute, solution; homogeneous vs heterogeneous"
+          ],
+          "exclusions": [],
+          "learning_outcomes": [
+            {"id": "IS-G7-2.1-a", "text": "Separate homogeneous mixtures using appropriate methods", "domain": "skill"},
+            {"id": "IS-G7-2.1-b", "text": "Outline applications of separating homogeneous mixtures in daily life", "domain": "knowledge"},
+            {"id": "IS-G7-2.1-c", "text": "Appreciate the use of different separation methods in daily life", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": ["How is separation of mixtures important in day-to-day life?"],
+          "suggested_experiences": [
+            "Categorise mixtures as homogeneous or heterogeneous",
+            "Discuss solvent, solute and solution",
+            "Carry out activities to separate homogeneous mixtures",
+            "Research fractional distillation"
+          ],
+          "core_competencies": ["communication_and_collaboration", "learning_to_learn"],
+          "values": ["unity"],
+          "pcis": ["peer_education_and_mentorship"],
+          "links_to_learning_areas": ["Agriculture"],
+          "assessment_indicators": ["Ability to separate homogeneous mixtures using an appropriate method"]
+        },
+        {
+          "id": "IS-G7-2.2",
+          "number": "2.2",
+          "title": "Acids, Bases and Indicators",
+          "suggested_lessons": 22,
+          "content_scope": [
+            "Introduction to acids and bases",
+            "Identifying acids and bases with litmus paper",
+            "Preparing acid-base indicators from plant extracts",
+            "Classifying common household substances using plant-extract indicators",
+            "Physical properties of acids and bases",
+            "Uses of acids, bases and indicators"
+          ],
+          "exclusions": [],
+          "learning_outcomes": [
+            {"id": "IS-G7-2.2-a", "text": "Identify acids and bases using litmus paper", "domain": "skill"},
+            {"id": "IS-G7-2.2-b", "text": "Prepare an acid-base indicator from plant extracts", "domain": "skill"},
+            {"id": "IS-G7-2.2-c", "text": "Describe the physical properties of acids and bases", "domain": "knowledge"},
+            {"id": "IS-G7-2.2-d", "text": "Outline applications of acids, bases and indicators in real life", "domain": "knowledge"},
+            {"id": "IS-G7-2.2-e", "text": "Appreciate the uses of acids and bases in real life", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": ["Why are acids and bases important?"],
+          "suggested_experiences": [
+            "Classify household solutions with litmus paper",
+            "Prepare plant-extract indicators and dispose of lab waste responsibly",
+            "Classify household solutions with plant-extract indicators",
+            "Investigate physical properties of acids and bases",
+            "Research applications of acids and bases"
+          ],
+          "core_competencies": ["communication_and_collaboration", "critical_thinking_and_problem_solving", "creativity_and_imagination"],
+          "values": ["responsibility", "respect"],
+          "pcis": ["environmental_education"],
+          "links_to_learning_areas": ["Agriculture"],
+          "assessment_indicators": [
+            "Ability to identify acids and bases using litmus paper",
+            "Ability to outline applications of acids and bases in real life"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS-G7-3.0",
+      "number": "3.0",
+      "title": "Living Things and their Environment",
+      "sub_strands": [
+        {
+          "id": "IS-G7-3.1",
+          "number": "3.1",
+          "title": "Human Reproductive System",
+          "suggested_lessons": 16,
+          "content_scope": [
+            "Parts and functions of the male (penis, testis, urethra) and female (vagina, cervix, uterus, oviduct, ovaries) reproductive systems",
+            "Changes in boys and girls during adolescence and their implications",
+            "Managing physical, social and emotional developmental challenges during adolescence"
+          ],
+          "exclusions": ["Detailed internal structure of testis and ovaries"],
+          "learning_outcomes": [
+            {"id": "IS-G7-3.1-a", "text": "Identify parts of the male and female reproductive systems", "domain": "knowledge"},
+            {"id": "IS-G7-3.1-b", "text": "Describe functions of parts of the male and female reproductive systems", "domain": "knowledge"},
+            {"id": "IS-G7-3.1-c", "text": "Describe physical changes in boys and girls during adolescence", "domain": "knowledge"},
+            {"id": "IS-G7-3.1-d", "text": "Develop a plan to manage developmental challenges during adolescence", "domain": "skill"},
+            {"id": "IS-G7-3.1-e", "text": "Appreciate that adolescent physical changes have social and reproductive implications", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": [
+            "What are the physical, social and emotional changes that take place during adolescence?",
+            "How are developmental changes managed during adolescence?"
+          ],
+          "suggested_experiences": [
+            "Use charts to identify reproductive system parts",
+            "Discuss functions of parts",
+            "Research physical changes and developmental challenges in adolescence",
+            "Discuss coping mechanisms and develop a management plan with peers"
+          ],
+          "core_competencies": ["self_efficacy", "communication_and_collaboration"],
+          "values": ["integrity", "respect"],
+          "pcis": ["human_sexuality"],
+          "links_to_learning_areas": ["Agriculture"],
+          "assessment_indicators": [
+            "Ability to describe functions of parts of the male and female reproductive system",
+            "Ability to develop a plan to manage developmental challenges during adolescence"
+          ]
+        },
+        {
+          "id": "IS-G7-3.2",
+          "number": "3.2",
+          "title": "Human Excretory System",
+          "suggested_lessons": 18,
+          "content_scope": [
+            "Components of the excretory system; waste excreted by skin (salts, water), lungs (carbon(IV) oxide) and kidneys (salts, water)",
+            "Parts and functions of the human skin: epidermis, dermis, sweat gland, sweat duct, sweat pore, hair position",
+            "Parts and functions of the urinary system: external kidney and its vessels, ureter, bladder, urethra",
+            "Common kidney disorders and their causes; healthy lifestyles for skin and kidney health"
+          ],
+          "exclusions": ["Details of the nephron and osmoregulation", "Homeostatic functions of the skin"],
+          "learning_outcomes": [
+            {"id": "IS-G7-3.2-a", "text": "Identify parts of the human skin and their functions", "domain": "knowledge"},
+            {"id": "IS-G7-3.2-b", "text": "Identify parts of the urinary system and their functions", "domain": "knowledge"},
+            {"id": "IS-G7-3.2-c", "text": "Describe causes of kidney disorders", "domain": "knowledge"},
+            {"id": "IS-G7-3.2-d", "text": "Develop and maintain a daily log of activities that promote skin and kidney health", "domain": "skill"},
+            {"id": "IS-G7-3.2-e", "text": "Appreciate the need for a healthy lifestyle for kidney and skin health", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": [
+            "What is the role of the excretory system?",
+            "How can a healthy excretory system be maintained?"
+          ],
+          "suggested_experiences": [
+            "Observe external skin parts with a hand lens",
+            "Discuss skin parts using charts or models",
+            "Model the urinary system from local materials",
+            "Research causes and prevention of kidney disorders",
+            "Keep a daily skin and kidney health log"
+          ],
+          "core_competencies": ["communication_and_collaboration", "self_efficacy"],
+          "values": ["love", "unity"],
+          "pcis": ["health_promotion"],
+          "links_to_learning_areas": ["Agriculture"],
+          "assessment_indicators": [
+            "Ability to identify parts of the excretory system and their functions",
+            "Ability to develop and maintain a daily log on activities that promote skin and kidney health"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS-G7-4.0",
+      "number": "4.0",
+      "title": "Force and Energy",
+      "sub_strands": [
+        {
+          "id": "IS-G7-4.1",
+          "number": "4.1",
+          "title": "Electrical Energy",
+          "suggested_lessons": 18,
+          "content_scope": [
+            "Sources of electricity: hydro-electric, geothermal, solar, wind, nuclear, tidal, fossil fuels, biomass, natural gas, electrical cells",
+            "Flow of electric current in simple series and parallel circuits",
+            "Common electrical appliances",
+            "Safety measures when using electrical appliances",
+            "Uses of electricity"
+          ],
+          "exclusions": [],
+          "learning_outcomes": [
+            {"id": "IS-G7-4.1-a", "text": "Identify sources of electricity in the environment", "domain": "knowledge"},
+            {"id": "IS-G7-4.1-b", "text": "Connect simple electrical circuits to demonstrate flow of current", "domain": "skill"},
+            {"id": "IS-G7-4.1-c", "text": "Identify common electrical appliances used in daily life", "domain": "knowledge"},
+            {"id": "IS-G7-4.1-d", "text": "Identify safety measures when handling electrical appliances", "domain": "knowledge"},
+            {"id": "IS-G7-4.1-e", "text": "Appreciate the use of electricity in daily life", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": [
+            "What are the sources of electricity in the environment?",
+            "How is electricity used in day-to-day life?"
+          ],
+          "suggested_experiences": [
+            "Discuss and research sources of electricity",
+            "Set up series and parallel circuits with cells, wires, switch and bulbs",
+            "Discuss common appliances and their safe use"
+          ],
+          "core_competencies": ["learning_to_learn", "communication_and_collaboration"],
+          "values": ["unity", "responsibility"],
+          "pcis": ["environmental_awareness"],
+          "links_to_learning_areas": ["Pre-Technical Studies"],
+          "assessment_indicators": [
+            "Ability to identify sources of electricity in the environment",
+            "Ability to identify common electrical appliances used in day-to-day life",
+            "Ability to identify safety measures observed when handling electrical appliances"
+          ]
+        },
+        {
+          "id": "IS-G7-4.2",
+          "number": "4.2",
+          "title": "Magnetism",
+          "suggested_lessons": 16,
+          "content_scope": [
+            "Properties of a magnet: attraction and repulsion, direction, poles, magnetic strength",
+            "Basic law of magnetism (like and unlike poles)",
+            "Classifying materials as magnetic or non-magnetic",
+            "Uses of magnets: separating mixtures, radios, speakers, fridge doors, compasses, toys"
+          ],
+          "exclusions": [],
+          "learning_outcomes": [
+            {"id": "IS-G7-4.2-a", "text": "Demonstrate the properties of a magnet", "domain": "skill"},
+            {"id": "IS-G7-4.2-b", "text": "Classify materials as magnetic or non-magnetic", "domain": "skill"},
+            {"id": "IS-G7-4.2-c", "text": "Identify uses of magnets in daily life", "domain": "knowledge"},
+            {"id": "IS-G7-4.2-d", "text": "Appreciate applications of magnets in daily life", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": ["How are magnets used in day-to-day life?"],
+          "suggested_experiences": [
+            "Demonstrate magnet properties",
+            "Investigate forces between poles",
+            "Test and sort materials with a permanent magnet",
+            "Discuss and research applications of magnets"
+          ],
+          "core_competencies": ["communication_and_collaboration"],
+          "values": ["responsibility", "unity"],
+          "pcis": ["socio_economic_issues"],
+          "links_to_learning_areas": ["Pre-Technical Studies"],
+          "assessment_indicators": ["Ability to identify the uses of magnets in day-to-day life"]
+        }
+      ]
+    }
+  ]
+}

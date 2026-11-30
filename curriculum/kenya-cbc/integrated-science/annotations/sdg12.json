@@ -1,0 +1,25 @@
+{
+  "_about": "TEAM ANNOTATION, not KICD content. Maps sub-strands to SDG 12 (Responsible Consumption and Production) so the generator can choose sustainability contexts. Each link cites the curriculum hook it rests on. strength: 'direct' = SDG 12 theme is in the KICD content itself; 'contextual' = topic is neutral but can be taught through an SDG 12 context without changing the learning outcome.",
+  "sdg_targets_used": {
+    "12.2": "Sustainable management and efficient use of natural resources",
+    "12.4": "Environmentally sound management of chemicals and wastes",
+    "12.5": "Reduce waste generation through prevention, reduction, recycling and reuse",
+    "12.8": "People have information and awareness for sustainable lifestyles"
+  },
+  "links": [
+    {"sub_strand": "IS-G7-1.3", "strength": "direct", "targets": ["12.8"], "hook": "Consumer protection and quantity information on packaging labels"},
+    {"sub_strand": "IS-G7-2.1", "strength": "contextual", "targets": ["12.5"], "hook": "Separation methods applied to waste sorting and recovery"},
+    {"sub_strand": "IS-G7-2.2", "strength": "direct", "targets": ["12.4", "12.2"], "hook": "Responsible disposal of laboratory waste; using flowers sparingly for indicators"},
+    {"sub_strand": "IS-G7-4.1", "strength": "direct", "targets": ["12.2"], "hook": "Sources of electricity in the environment, renewable and non-renewable"},
+    {"sub_strand": "IS-G7-4.2", "strength": "contextual", "targets": ["12.5"], "hook": "Magnetic separation of metals in recycling"},
+    {"sub_strand": "IS-G8-1.1", "strength": "direct", "targets": ["12.8"], "hook": "Reading elements and compounds on product labels"},
+    {"sub_strand": "IS-G8-1.2", "strength": "contextual", "targets": ["12.5"], "hook": "Physical vs chemical change in composting, food preservation and material reuse"},
+    {"sub_strand": "IS-G8-2.1", "strength": "direct", "targets": ["12.4"], "hook": "PCI: safe disposal of waste"},
+    {"sub_strand": "IS-G8-2.2", "strength": "direct", "targets": ["12.4"], "hook": "PCI: safe disposal of waste"},
+    {"sub_strand": "IS-G8-3.1", "strength": "direct", "targets": ["12.2"], "hook": "Renewable and non-renewable energy sources"},
+    {"sub_strand": "IS-G9-1.2", "strength": "direct", "targets": ["12.2", "12.5"], "hook": "Rusting prevention extends product life; alloys and metal reuse"},
+    {"sub_strand": "IS-G9-1.3", "strength": "direct", "targets": ["12.2"], "hook": "PCI financial literacy: saving soap with soft water"},
+    {"sub_strand": "IS-G9-2.3", "strength": "direct", "targets": ["12.4"], "hook": "Effects of agrochemicals on pollinators"},
+    {"sub_strand": "IS-G9-2.4", "strength": "direct", "targets": ["12.2", "12.5"], "hook": "Human impact on habitats; decomposers recycle nutrients"}
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "grade": 8,
+  "subject_code": "IS",
+  "total_suggested_lessons": 150,
+  "strands": [
+    {
+      "id": "IS-G8-1.0",
+      "number": "1.0",
+      "title": "Mixtures, Elements and Compounds",
+      "sub_strands": [
+        {
+          "id": "IS-G8-1.1",
+          "number": "1.1",
+          "title": "Elements and Compounds",
+          "suggested_lessons": 18,
+          "content_scope": [
+            "Atoms, elements, molecules and compounds",
+            "Symbols of common elements",
+            "Word equations for forming compounds such as sodium chloride, water, carbon dioxide, copper oxide and aluminium oxide",
+            "Everyday uses of elements: jewellery, construction, electricity, nutrients, medals",
+            "Reading elements and compounds on packaging labels"
+          ],
+          "exclusions": [],
+          "learning_outcomes": [
+            {"id": "IS-G8-1.1-a", "text": "Explain how atoms, elements, molecules and compounds relate", "domain": "knowledge"},
+            {"id": "IS-G8-1.1-b", "text": "Assign symbols to common elements", "domain": "skill"},
+            {"id": "IS-G8-1.1-c", "text": "Write word equations for the formation of compounds", "domain": "skill"},
+            {"id": "IS-G8-1.1-d", "text": "Outline uses of common elements", "domain": "knowledge"},
+            {"id": "IS-G8-1.1-e", "text": "Appreciate information on product labels", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": ["Why is it important to use symbols for representing elements in day-to-day life?"],
+          "suggested_experiences": [
+            "Discuss definitions of atom, element, molecule and compound",
+            "Identify elements and compounds on labelled containers",
+            "Use symbols and write word equations",
+            "Research uses of elements and compounds using media or simulations"
+          ],
+          "core_competencies": ["learning_to_learn", "communication_and_collaboration"],
+          "values": ["unity"],
+          "pcis": ["financial_literacy"],
+          "links_to_learning_areas": ["Agriculture"],
+          "assessment_indicators": [
+            "Ability to assign symbols to elements",
+            "Ability to write word equations"
+          ]
+        },
+        {
+          "id": "IS-G8-1.2",
+          "number": "1.2",
+          "title": "Physical and Chemical Changes",
+          "suggested_lessons": 22,
+          "content_scope": [
+            "Kinetic theory of matter; particles in the three states",
+            "Diffusion in liquids and gases",
+            "Heating curves",
+            "Effect of impurities on boiling and melting points",
+            "Physical (temporary) and chemical (permanent) changes",
+            "Applications of changes of state"
+          ],
+          "exclusions": [],
+          "learning_outcomes": [
+            {"id": "IS-G8-1.2-a", "text": "Describe characteristics of particles in the three states of matter", "domain": "knowledge"},
+            {"id": "IS-G8-1.2-b", "text": "Explain the effect of impurities on boiling and melting points", "domain": "knowledge"},
+            {"id": "IS-G8-1.2-c", "text": "Distinguish between physical and chemical changes", "domain": "skill"},
+            {"id": "IS-G8-1.2-d", "text": "Outline applications of changes of state", "domain": "knowledge"},
+            {"id": "IS-G8-1.2-e", "text": "Appreciate applications of changes of state", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": ["How does the movement of particles in matter affect its properties?"],
+          "suggested_experiences": [
+            "Demonstrate particle properties and diffusion",
+            "Determine boiling and melting points of pure and impure substances",
+            "Draw and discuss heating curves",
+            "Carry out physical and chemical change experiments"
+          ],
+          "core_competencies": ["critical_thinking_and_problem_solving", "digital_literacy"],
+          "values": ["unity"],
+          "pcis": ["safety_and_security"],
+          "links_to_learning_areas": ["Agriculture"],
+          "assessment_indicators": [
+            "Ability to describe particles in the three states of matter",
+            "Ability to distinguish physical and chemical changes",
+            "Ability to outline applications of physical and chemical changes"
+          ]
+        },
+        {
+          "id": "IS-G8-1.3",
+          "number": "1.3",
+          "title": "Classes of Fire",
+          "suggested_lessons": 20,
+          "content_scope": [
+            "Causes of fire",
+            "The fire triangle",
+            "Classes of fire and how to control them, including breaking the fire triangle and using extinguishers",
+            "Dangers of fire"
+          ],
+          "exclusions": [],
+          "learning_outcomes": [
+            {"id": "IS-G8-1.3-a", "text": "Identify natural causes of fire", "domain": "knowledge"},
+            {"id": "IS-G8-1.3-b", "text": "Explain the role of the fire triangle in the spread of fire", "domain": "knowledge"},
+            {"id": "IS-G8-1.3-c", "text": "Describe ways of controlling different classes of fire", "domain": "knowledge"},
+            {"id": "IS-G8-1.3-d", "text": "Acknowledge the dangers of fire", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": ["What are the dangers of fire in nature?"],
+          "suggested_experiences": [
+            "Discuss causes, dangers and the fire triangle",
+            "Brainstorm classes of fire",
+            "Practise fire control measures",
+            "Project: make and display posters on fire classes and control"
+          ],
+          "core_competencies": ["citizenship", "communication_and_collaboration"],
+          "values": ["respect", "responsibility"],
+          "pcis": ["safety_and_security"],
+          "links_to_learning_areas": ["Social Studies"],
+          "assessment_indicators": [
+            "Ability to identify classes of fire",
+            "Ability to describe fire control measures"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS-G8-2.0",
+      "number": "2.0",
+      "title": "Living Things and their Environment",
+      "sub_strands": [
+        {
+          "id": "IS-G8-2.1",
+          "number": "2.1",
+          "title": "The Cell",
+          "suggested_lessons": 20,
+          "content_scope": [
+            "Meaning of a cell",
+            "Plant and animal cell structure as seen under a light microscope",
+            "Functions of cell components",
+            "Preparing temporary slides of plant cells",
+            "Calculating magnification"
+          ],
+          "exclusions": [],
+          "learning_outcomes": [
+            {"id": "IS-G8-2.1-a", "text": "Describe the structure of plant and animal cells", "domain": "knowledge"},
+            {"id": "IS-G8-2.1-b", "text": "Describe functions of cell components", "domain": "knowledge"},
+            {"id": "IS-G8-2.1-c", "text": "Compare plant and animal cells", "domain": "skill"},
+            {"id": "IS-G8-2.1-d", "text": "Calculate magnification", "domain": "skill"},
+            {"id": "IS-G8-2.1-e", "text": "Appreciate the role of cells in living things", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": ["What makes up plant and animal cells?"],
+          "suggested_experiences": [
+            "Prepare, mount, observe and draw plant cells",
+            "Observe and label animal cells on permanent slides",
+            "Research organelle functions",
+            "Calculate magnification at different objective lenses"
+          ],
+          "core_competencies": ["learning_to_learn", "self_efficacy"],
+          "values": ["unity", "responsibility"],
+          "pcis": ["environmental_conservation"],
+          "links_to_learning_areas": ["Mathematics"],
+          "assessment_indicators": ["Ability to compare plant and animal cells"]
+        },
+        {
+          "id": "IS-G8-2.2",
+          "number": "2.2",
+          "title": "Movement of Materials In and Out of the Cell",
+          "suggested_lessons": 16,
+          "content_scope": [
+            "Diffusion and osmosis",
+            "Demonstrating diffusion and osmosis, including with visking tubing and plant materials",
+            "Roles in living things: water absorption, nutrient absorption in the intestines, gas exchange in the lungs"
+          ],
+          "exclusions": [],
+          "learning_outcomes": [
+            {"id": "IS-G8-2.2-a", "text": "Outline diffusion and osmosis in cells", "domain": "knowledge"},
+            {"id": "IS-G8-2.2-b", "text": "Demonstrate diffusion and osmosis", "domain": "skill"},
+            {"id": "IS-G8-2.2-c", "text": "Explain the roles of diffusion and osmosis in living things", "domain": "knowledge"},
+            {"id": "IS-G8-2.2-d", "text": "Appreciate the importance of diffusion and osmosis", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": ["How do materials move in and out of a cell?"],
+          "suggested_experiences": [
+            "Research diffusion and osmosis",
+            "Demonstrate diffusion in plant materials",
+            "Demonstrate osmosis with visking tubing and plant tissue",
+            "Discuss roles in living things"
+          ],
+          "core_competencies": ["communication_and_collaboration", "self_efficacy"],
+          "values": ["respect", "responsibility"],
+          "pcis": ["environmental_conservation"],
+          "links_to_learning_areas": ["Agriculture"],
+          "assessment_indicators": [
+            "Ability to explain diffusion and osmosis",
+            "Ability to demonstrate diffusion and osmosis"
+          ]
+        },
+        {
+          "id": "IS-G8-2.3",
+          "number": "2.3",
+          "title": "Reproduction in Human Beings",
+          "suggested_lessons": 18,
+          "content_scope": [
+            "The menstrual cycle and related challenges (irregular periods, irregular bleeding, pain)",
+            "Fertilisation and implantation",
+            "Symptoms and prevention of common STIs: HIV/AIDS, gonorrhoea, syphilis, herpes"
+          ],
+          "exclusions": [
+            "Hormonal control of the menstrual cycle",
+            "Details of blastocyst formation",
+            "Causative agents of STIs"
+          ],
+          "learning_outcomes": [
+            {"id": "IS-G8-2.3-a", "text": "Outline the menstrual cycle and its challenges", "domain": "knowledge"},
+            {"id": "IS-G8-2.3-b", "text": "Develop a plan to manage menstrual cycle challenges", "domain": "skill"},
+            {"id": "IS-G8-2.3-c", "text": "Describe fertilisation and implantation", "domain": "knowledge"},
+            {"id": "IS-G8-2.3-d", "text": "Outline symptoms of common STIs", "domain": "knowledge"},
+            {"id": "IS-G8-2.3-e", "text": "Explain ways of preventing STIs", "domain": "knowledge"},
+            {"id": "IS-G8-2.3-f", "text": "Appreciate the importance of a healthy reproductive system", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": ["How best can challenges related to the menstrual cycle be managed?"],
+          "suggested_experiences": [
+            "Research the menstrual cycle and its challenges",
+            "Discuss management strategies",
+            "Study charts of fertilisation and implantation",
+            "Research STI symptoms and prevention"
+          ],
+          "core_competencies": ["learning_to_learn", "self_efficacy"],
+          "values": ["love", "respect"],
+          "pcis": ["health_promotion"],
+          "links_to_learning_areas": ["Agriculture"],
+          "assessment_indicators": ["Ability to outline the menstrual cycle and its challenges"]
+        }
+      ]
+    },
+    {
+      "id": "IS-G8-3.0",
+      "number": "3.0",
+      "title": "Force and Energy",
+      "sub_strands": [
+        {
+          "id": "IS-G8-3.1",
+          "number": "3.1",
+          "title": "Transformation of Energy",
+          "suggested_lessons": 20,
+          "content_scope": [
+            "Forms of energy: light, heat, potential, kinetic, gravitational, electrical, sound, chemical, nuclear",
+            "Renewable and non-renewable energy sources",
+            "Energy transformations: electrical to heat, chemical to electrical, mechanical to electrical, electrical to light and sound, potential to kinetic",
+            "Applications: falling objects, burning wood, LEDs, dynamos, dams, solar panels, electric motors",
+            "Safety: road, fire, electricity, bright light and loud sound hazards"
+          ],
+          "exclusions": [],
+          "learning_outcomes": [
+            {"id": "IS-G8-3.1-a", "text": "Identify forms of energy", "domain": "knowledge"},
+            {"id": "IS-G8-3.1-b", "text": "Classify energy sources as renewable or non-renewable", "domain": "skill"},
+            {"id": "IS-G8-3.1-c", "text": "Demonstrate simple energy transformations", "domain": "skill"},
+            {"id": "IS-G8-3.1-d", "text": "Describe safety measures related to energy transformation", "domain": "knowledge"},
+            {"id": "IS-G8-3.1-e", "text": "Appreciate applications of energy transformation", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": [
+            "What are the sources of energy in the environment?",
+            "How is energy transformation applied in day-to-day life?"
+          ],
+          "suggested_experiences": [
+            "Identify forms of energy",
+            "Classify energy sources",
+            "Demonstrate energy transformations",
+            "Discuss applications and safety"
+          ],
+          "core_competencies": ["critical_thinking_and_problem_solving", "creativity_and_imagination"],
+          "values": ["social_justice", "love"],
+          "pcis": ["safety"],
+          "links_to_learning_areas": ["Agriculture"],
+          "assessment_indicators": [
+            "Ability to classify energy sources",
+            "Ability to demonstrate energy transformations",
+            "Ability to describe safety measures in energy transformation"
+          ]
+        },
+        {
+          "id": "IS-G8-3.2",
+          "number": "3.2",
+          "title": "Pressure",
+          "suggested_lessons": 16,
+          "content_scope": [
+            "Pressure in solids: relation to contact area and weight",
+            "Pressure in liquids: relation to depth (qualitative only)",
+            "Applications: syringes, high-heeled shoes, cutting tools, car brakes, siphons, bicycle pumps, drinking straws"
+          ],
+          "exclusions": ["Quantitative treatment of liquid pressure"],
+          "learning_outcomes": [
+            {"id": "IS-G8-3.2-a", "text": "Demonstrate pressure in solids and liquids", "domain": "skill"},
+            {"id": "IS-G8-3.2-b", "text": "Identify applications of pressure in solids and liquids", "domain": "knowledge"},
+            {"id": "IS-G8-3.2-c", "text": "Appreciate applications of pressure", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": ["What are the applications of pressure in solids and liquids?"],
+          "suggested_experiences": [
+            "Brainstorm the scientific meaning of pressure",
+            "Demonstrate pressure from solids and liquids",
+            "Discuss area, weight and depth relationships",
+            "Research applications"
+          ],
+          "core_competencies": ["communication_and_collaboration", "learning_to_learn"],
+          "values": ["unity"],
+          "pcis": ["socio_economic_issues"],
+          "links_to_learning_areas": ["Pre-Technical Studies"],
+          "assessment_indicators": [
+            "Ability to demonstrate pressure in solids and liquids",
+            "Ability to identify applications of pressure"
+          ]
+        }
+      ]
+    }
+  ]
+}
