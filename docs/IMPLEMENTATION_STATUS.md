@@ -13,6 +13,9 @@ _Last updated: 2026-11-30 (hackathon day; deadline 01:00 EAT, 1 Dec)_
 - Render deployment blueprint.
 - Funder view (public): map with four layers, three findings, priority ranking with robustness, printable country briefs with evidence-card packages and a deaf-learners section. Models: problem types plus k-means check, pace to 2030, Moran's I and LISA, priority score robustness. 9 data tests (38 total).
 
+- Kid-friendly redesign (Nairobi palette, Baloo 2 / Nunito): onboarding wizard with 12 original avatars, up to 3 interests (switchable inside a lesson), study-time tracking, "What I study most" donut with total-time clock, 16-week learning-days calendar, streaks. Teacher dashboard: class KPIs, students by grade, spotlight, quiz results by strand, mastery rings by strand. 42 tests.
+- Fixed: the hard-topics list could show the previous grade's topics if the page loaded slowly.
+
 ## Partner deliverables (drafted, merged in PR #1)
 - Review: `docs/PARTNER_REVIEW.md` (written before the app was pushed; answered in HANDOVER).
 - Pitch deck `pitch/index.html` and demo script `pitch/DEMO_SCRIPT.md`: **figures need updating** (see HANDOVER).
@@ -22,8 +25,10 @@ _Last updated: 2026-11-30 (hackathon day; deadline 01:00 EAT, 1 Dec)_
 - Real AI providers have not been called from the build environment (no key, network blocked). The code paths are covered only up to the HTTP call. **Test with a real key before the demo.**
 - Deployment on Render not yet run.
 
-## Pending: backend for the funder view (Maureen; spec in docs/FUNDER_TOOL.md)
-- RAG brief endpoint, "Ask the evidence", deaf-learner sign-ready lesson tool.
+- Funder AI layer: BM25 evidence retrieval, AI country summary with citation and number checks (cached per country), "Ask the evidence" with a relevance threshold. 12 tests with a fake AI (54 total).
+
+## Pending
+- Sign-ready lesson tool for deaf learners: teammate; spec in docs/DEAF_TOOL_SPEC.md.
 - Verify evidence cards D04 and D06.
 
 ## Pending / out of scope today
@@ -33,6 +38,8 @@ _Last updated: 2026-11-30 (hackathon day; deadline 01:00 EAT, 1 Dec)_
 - Teacher review of the 78-item question bank.
 
 ## Known issues
+- Study time from the 12 simulated students is simulated; the teacher dashboard says how many students are simulated.
+- Google Fonts need internet; without it the page falls back to system fonts.
 - `main` is still the initial commit until the app is merged.
 - Render free disk is temporary: the database resets (and re-seeds) on each restart.
 - Mock content is template text, not real teaching prose.

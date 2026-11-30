@@ -110,6 +110,7 @@ async function viewFunders(layer = "type") {
       <div class="row" style="flex-wrap:wrap;margin-top:8px">${legendHtml(layer)}</div>
     </div>
 
+    ${askHtml()}
     <div class="card"><h2 style="margin-top:0">Finding 1: the problems come together</h2>
       <p>In the data, <b>${t.low_learning.count} countries</b> have low learning without children also leaving before secondary. Where learning is low, children leave too, so packages need to address both access and learning together.</p>
       <details><summary class="muted small">How robust is this? Thresholds and cross-check</summary>
@@ -137,6 +138,7 @@ async function viewFunders(layer = "type") {
     <div class="card"><h3>What this data cannot tell you</h3><ul class="limits">${s.caveats.map(c => `<li>${esc(c)}</li>`).join("")}<li>${esc(FD.evidence.cards.find(x => x.id === "D01").finding)}</li></ul></div>`;
 
   drawMap(document.getElementById("map"), layer);
+  bindAsk();
   $app.querySelectorAll("#layers .chip").forEach(b => b.onclick = () => viewFunders(b.dataset.l));
   $app.querySelectorAll("[data-c]").forEach(el => el.onclick = (ev) => { ev.preventDefault(); go("brief", el.dataset.c); });
   document.getElementById("csearch").onchange = (ev) => {
@@ -153,7 +155,7 @@ async function viewFunders(layer = "type") {
 
 function cardHtml(card) {
   const src = card.source ? FD.evidence.sources[card.source] : null;
-  return `<div class="evcard ${card.role}">
+  return `<div class="evcard ${card.role}" id="ev-${card.id}">
     <div class="row spread"><b>${esc(card.title)}</b><span class="pill gray">${esc(STRENGTH[card.strength] || card.strength)}</span></div>
     <div class="small" style="margin-top:4px">${esc(card.finding)}</div>
     <div class="muted small" style="margin-top:4px">[${card.id}] ${src ? (src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.title)}</a>` : esc(src.title)) : "Edu-Bora team note"}
@@ -221,6 +223,10 @@ async function viewBrief(code) {
       ${c.priority_score != null ? `<p>Priority score <b>${c.priority_score}</b>, rank <b>${c.priority_rank}</b> of ${s.counts.complete} (range ${c.rank_range[0]}–${c.rank_range[1]} under different weightings) ${robust ? `<span class="pill EE">Robust top ${s.priority.top_n}</span>` : ""}
         ${c.hotspot === "high-high" ? ` <span class="pill BE">Regional hot spot</span>` : ""}</p>` : ""}
     </div>
+    <div class="card" id="aibrief"><div class="row spread"><h2 style="margin:0">Funder summary</h2>
+      <button class="btn" id="ai-go">Write the summary</button></div>
+      <p class="muted small" style="margin:6px 0 0">Written from the evidence cards on this page. Every recommendation cites the card it rests on, and the checks reject any number not in ${esc(c.name)}'s data. Made once per country, then reused.</p>
+      <div id="ai-out"></div></div>
     <div class="card"><h2 style="margin-top:0">Pace to 2030</h2><p>${esc(paceText)}</p>${pace && pace.series.length > 1 ? `<canvas id="bpace" height="110"></canvas>` : ""}
       <p class="muted small">Measures secondary net enrolment, not completion: the datasets do not include completion rates.</p></div>
     <div class="card"><h2 style="margin-top:0">Recommended package</h2>
@@ -234,6 +240,7 @@ async function viewBrief(code) {
       <p class="small">The datasets do not show deaf children at all, so this section applies the best available evidence to every country.</p>
       ${pk.deaf.map(cardHtml).join("")}</div>
     <div class="card"><h3>Context and caveats</h3>${pk.context.map(cardHtml).join("")}<ul class="limits">${s.caveats.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  document.getElementById("ai-go").onclick = (ev) => loadAiBrief(c, ev.target);
   if (pace && pace.series.length > 1) {
     const last = pace.series[pace.series.length - 1];
     const sets = [{ label: "Secondary net enrolment (%)", data: pace.series.map(([x, y]) => ({ x, y })), borderColor: "#0f6e4e" }];
@@ -254,4 +261,67 @@ function navFor(active) {
   const items = session ? (session.role === "teacher" ? [["home", "Class"], ["library", "Resource library"]] : [["home", "My learning"]]) : [];
   setNav([...items, ["funders", "Funder view"], ["analytics", "Education data"]], active);
   if (!session) $nav.insertAdjacentHTML("beforeend", `<button onclick="viewLogin()">Sign in</button>`);
+}
+
+
+// ---- AI summary and "Ask the evidence" (backend: app/evidence.py) ----
+function citeChips(ids) {
+  return (ids || []).map(id => `<a href="#ev-${id}" class="pill" data-cite="${id}">${id}</a>`).join(" ");
+}
+function bindCites(root) {
+  root.querySelectorAll("[data-cite]").forEach(a => a.onclick = ev => {
+    ev.preventDefault();
+    const el = document.getElementById("ev-" + a.dataset.cite);
+    if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.style.outline = "3px solid var(--sun)"; setTimeout(() => el.style.outline = "", 1600); }
+    else toast("Card " + a.dataset.cite + ": see the evidence library");
+  });
+}
+async function loadAiBrief(c, btn) {
+  const out = document.getElementById("ai-out");
+  btn.disabled = true; btn.textContent = "Writing…";
+  try {
+    const r = await (await fetch(`/api/funder/brief/${c.code}`, { method: "POST" })).json();
+    if (r.detail) throw new Error(r.detail);
+    const b = r.brief, ai = r.source !== "template";
+    const recs = (p) => b.recommendations.filter(x => (x.priority || "next") === p);
+    out.innerHTML = `
+      <p style="margin-top:12px"><span class="pill ${ai ? "" : "gray"}">${ai ? "AI-written · " + esc(r.source.split(":")[0]) : "Assembled from the evidence cards (no AI connected)"}</span>
+        ${r.cached ? `<span class="pill gray">♻ Reused</span>` : ""}</p>
+      ${b.ai_note ? `<p class="notice small">${esc(b.ai_note)}</p>` : ""}
+      <p style="font-size:17px">${esc(b.summary)}</p>
+      ${recs("first").length ? `<h3>Fund first</h3>${recs("first").map(x => `<p><b>${esc(x.title)}</b>: ${esc(x.why)} ${citeChips(x.card_ids)}</p>`).join("")}` : ""}
+      ${recs("next").length ? `<h3>Then</h3>${recs("next").map(x => `<p><b>${esc(x.title)}</b>: ${esc(x.why)} ${citeChips(x.card_ids)}</p>`).join("")}` : ""}
+      ${(b.cautions || []).length ? `<h3>Avoid or use with care</h3>${b.cautions.map(x => `<p>${esc(x.text)} ${citeChips(x.card_ids)}</p>`).join("")}` : ""}
+      ${(b.data_gaps || []).length ? `<p class="muted small">Data gaps: ${b.data_gaps.map(esc).join(" ")}</p>` : ""}`;
+    bindCites(out);
+    btn.textContent = "Done"; 
+  } catch (e) { toast(e.message); btn.disabled = false; btn.textContent = "Write the summary"; }
+}
+
+function askHtml() {
+  const examples = ["What works for girls in secondary school?", "Do textbooks raise learning?", "How can we help deaf learners?", "Are cash transfers worth it?"];
+  return `<div class="card"><h2 style="margin-top:0">Ask the evidence</h2>
+    <p class="muted small" style="margin-top:0">Answers come only from Edu-Bora's evidence library and cite each card. If the library has nothing on your question, it says so.</p>
+    <form class="row" id="askform"><input id="askq" maxlength="300" placeholder="e.g. What works for girls in secondary school?" style="flex:1;min-width:220px"><button class="btn" type="submit">Ask</button></form>
+    <div class="chips" style="margin-top:10px">${examples.map(q => `<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
+    <div id="askout"></div></div>`;
+}
+function bindAsk() {
+  const form = document.getElementById("askform"), out = document.getElementById("askout");
+  const run = async (q) => {
+    if (!q || q.trim().length < 3) return;
+    out.innerHTML = `<p class="muted">Searching the evidence…</p>`;
+    try {
+      const res = await fetch("/api/funder/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q }) });
+      const r = await res.json();
+      if (!res.ok) throw new Error(typeof r.detail === "string" ? r.detail : "Please write a longer question");
+      const cardsHtml = r.cards.map(x => cardHtml(FD.evidence.cards.find(c => c.id === x.id) || x)).join("");
+      out.innerHTML = r.answer
+        ? `<p style="margin-top:12px"><span class="pill">AI answer · ${esc(r.source.split(":")[0])}</span></p><p style="font-size:17px">${esc(r.answer).replace(/\[([ED]\d{2})\]/g, (m, id) => citeChips([id]))}</p>${cardsHtml}`
+        : `<p class="${r.cards.length ? "" : "notice"}" style="margin-top:12px">${esc(r.message)}</p>${cardsHtml}`;
+      bindCites(out);
+    } catch (e) { out.innerHTML = `<p class="notice">${esc(e.message)}</p>`; }
+  };
+  form.onsubmit = (ev) => { ev.preventDefault(); run(document.getElementById("askq").value); };
+  document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { document.getElementById("askq").value = b.dataset.q; run(b.dataset.q); });
 }

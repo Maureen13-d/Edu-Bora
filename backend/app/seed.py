@@ -9,10 +9,13 @@ Run from backend/:  python -m app.seed  (add --reset to wipe the database first)
 """
 from __future__ import annotations
 
+import json
 import random
 import sys
 
-from . import config, learning
+from datetime import date, timedelta
+
+from . import config, learning, study
 from .ai import bank
 from .auth import hash_password
 from .curriculum import get_kb
@@ -24,11 +27,13 @@ LIVE_ACCOUNTS = [
     ("amina", "student", "Amina"),
     ("brian", "student", "Brian"),
 ]
-SIMULATED = [
-    ("Kevin", 7, "sports", 0.85), ("Faith", 7, "music_arts", 0.7), ("Collins", 7, "technology", 0.45),
-    ("Mercy", 7, "farming_nature", 0.3), ("Dennis", 7, "business", 0.6), ("Joy", 7, "health", 0.75),
-    ("Ian", 7, "sports", 0.35), ("Grace", 7, "technology", 0.9), ("Halima", 8, "health", 0.55),
-    ("Tony", 8, "sports", 0.4), ("Purity", 9, "farming_nature", 0.65), ("Samuel", 9, "technology", 0.5),
+SIMULATED = [  # name, grade, interests, ability, avatar
+    ("Kevin", 7, ["sports", "technology"], 0.85, "cheetah"), ("Faith", 7, ["music_arts", "health"], 0.7, "flamingo"),
+    ("Collins", 7, ["technology"], 0.45, "robot"), ("Mercy", 7, ["farming_nature", "business"], 0.3, "giraffe"),
+    ("Dennis", 7, ["business", "sports"], 0.6, "lion"), ("Joy", 7, ["health"], 0.75, "owl"),
+    ("Ian", 7, ["sports"], 0.35, "zebra"), ("Grace", 7, ["technology", "music_arts"], 0.9, "astronaut"),
+    ("Halima", 8, ["health", "farming_nature"], 0.55, "elephant"), ("Tony", 8, ["sports"], 0.4, "rhino"),
+    ("Purity", 9, ["farming_nature"], 0.65, "monkey"), ("Samuel", 9, ["technology", "sports"], 0.5, "hippo"),
 ]
 
 
@@ -52,13 +57,14 @@ def seed(reset: bool = False) -> None:
     kb = get_kb()
     rng = random.Random(2026)
     restricted = {r["sub_strand"] for r in kb.policy["restricted_sub_strands"]}
-    for name, grade, interest, ability in SIMULATED:
+    for name, grade, interests, ability, avatar in SIMULATED:
         username = f"sim_{name.lower()}"
         if conn.execute("SELECT 1 FROM users WHERE username=?", (username,)).fetchone():
             continue
         uid = _user(conn, username, "student", name, simulated=True)
-        conn.execute("INSERT INTO student_profiles (user_id, grade, interest, language, difficult_topics, diagnostic_done, updated_at)"
-                     " VALUES (?,?,?,?,?,1,?)", (uid, grade, interest, "en", "[]", now()))
+        conn.execute("INSERT INTO student_profiles (user_id, grade, interest, interests, avatar, language, difficult_topics,"
+                     " diagnostic_done, updated_at) VALUES (?,?,?,?,?,?,?,1,?)",
+                     (uid, grade, interests[0], json.dumps(interests), avatar, "en", "[]", now()))
         topics = [s.id for s in sorted(kb.by_grade(grade), key=lambda s: s.id) if s.id not in restricted]
         for ss in topics[: rng.randint(3, len(topics))]:
             # topic difficulty varies so the dashboard shows real-looking spread
@@ -69,6 +75,12 @@ def seed(reset: bool = False) -> None:
                                               for q in qs])
                 learning.update_mastery(uid, results)
                 learning.save_attempt(uid, "quiz", results, ss, simulated=True)
+        # simulated study history over the last 10 weeks (more for keener students)
+        today = date.today()
+        for back in range(70):
+            if rng.random() < 0.15 + 0.5 * ability:
+                for _ in range(rng.randint(1, 3)):
+                    study.add_simulated(uid, rng.choice(topics), today - timedelta(days=back), rng.randint(6, 35) * 60)
     conn.commit()
     print(f"Seeded. Demo password for all accounts: {DEMO_PASSWORD}")
     print("Live accounts: " + ", ".join(u for u, _, _ in LIVE_ACCOUNTS))

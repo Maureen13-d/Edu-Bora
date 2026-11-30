@@ -43,8 +43,11 @@ Every figure below is recomputed by `python data-science/src/pipeline.py && pyth
 - Deaf learners are absent from all four datasets.
 - Two evidence cards (D04 deaf teachers, D06 visual lessons) are marked "source to verify".
 
-## Backend to do (Maureen)
-1. **RAG endpoint** `POST /api/funder/brief/{code}`: retrieve cards using BM25 over `title + finding` plus `applies_to` filtering; ask the LLM to write the package, citing card ids only; validate that every cited id exists and every paragraph cites one. If the LLM is unavailable, fall back to the current static package.
-2. **Ask the evidence** `POST /api/funder/ask {question}`: retrieve the top 4 cards. If the best BM25 score is below a threshold, reply "Not in our evidence library". Otherwise answer with citations.
-3. **Deaf-learner lesson tool** `POST /api/funder/sign-ready {sub_strand_id}`: produce a plain-language, picture-cued version of a curriculum lesson. Flag science terms from the sub-strand's `content_scope` as "may need a sign; check with Deaf educators". We have no KSL dictionary, so say so in the output.
-4. Reuse `app/ai/providers.py` (`get_provider()`) and the validator pattern in `app/ai/validator.py`.
+## AI layer (built: `backend/app/evidence.py`)
+- **Retrieval:** BM25 over card title and finding (no embedding model needed for ~20 cards), filtered by the country's problem type. The top 8 recommendations are sent, plus **all** caution cards (what not to fund always appears), and deaf cards stay in their own section.
+- **AI country summary** `POST /api/funder/brief/{code}`: the AI may use only the retrieved cards. The validator rejects an item with no citation, a citation of a card that wasn't retrieved, or any number not found in that country's data. One retry, then the summary is assembled from the cards. It is generated **once per country** and cached in `funder_briefs` (reuse = fewer AI calls).
+- **Ask the evidence** `POST /api/funder/ask`: top 4 cards by BM25. If the best score is below 2.0, the reply is "not covered by our evidence library" and no AI is called. Otherwise the AI answers in at most 120 words, citing `[E..]` ids; answers citing anything else are dropped and the matching cards are shown instead. Questions are at most 300 characters, and there are 10 per minute per visitor.
+- **Tests:** `tests/test_evidence.py` uses a fake AI to check each failure mode offline.
+
+## Still to build
+- Sign-ready lesson tool for deaf learners: teammate, spec in `docs/DEAF_TOOL_SPEC.md`.

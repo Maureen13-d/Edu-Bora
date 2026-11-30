@@ -161,3 +161,43 @@ def test_question_bank_covers_every_sub_strand():
 def test_analytics_available(client):
     a = client.get("/api/analytics").json()
     assert [x["id"] for x in a["analyses"]] == ["out_of_school", "learning_adjusted_years", "gender_parity"]
+
+
+def test_multiple_interests_and_switching(client):
+    h = login(client, "amina")
+    r = client.post("/api/student/profile", json={"grade": 7, "interests": ["sports", "technology"], "avatar": "lion"}, headers=h)
+    assert r.status_code == 200 and r.json()["interests"] == ["sports", "technology"] and r.json()["avatar"] == "lion"
+    default = client.get("/api/student/lesson/IS-G7-2.1", headers=h).json()
+    switched = client.get("/api/student/lesson/IS-G7-2.1?interest=technology", headers=h).json()
+    assert default["interest"] == "sports" and switched["interest"] == "technology"
+    assert default["resource"]["id"] != switched["resource"]["id"]
+    # an interest the learner did not choose falls back to their first one
+    assert client.get("/api/student/lesson/IS-G7-2.1?interest=business", headers=h).json()["interest"] == "sports"
+
+
+def test_profile_rejects_bad_choices(client):
+    h = login(client, "amina")
+    assert client.post("/api/student/profile", json={"grade": 7, "interests": []}, headers=h).status_code == 422
+    assert client.post("/api/student/profile", json={"grade": 7, "interests": ["a", "b", "c", "d"]}, headers=h).status_code == 422
+    assert client.post("/api/student/profile", json={"grade": 7, "interests": ["sports"], "avatar": "mickey"}, headers=h).status_code == 422
+
+
+def test_study_time_is_capped_and_summarised(client):
+    h = login(client, "amina")
+    onboard(client, h)
+    sid = client.post("/api/student/study/start", json={"sub_strand_id": "IS-G7-2.1"}, headers=h).json()["session_id"]
+    assert client.post(f"/api/student/study/{sid}", json={"seconds": 9999}, headers=h).json()["seconds"] == 120
+    client.post(f"/api/student/study/{sid}", json={"seconds": 60}, headers=h)
+    st = client.get("/api/student/progress", headers=h).json()["study"]
+    assert st["total_minutes"] == 3 and st["by_strand"][0]["strand"] == "Mixtures, Elements and Compounds"
+    assert st["streak_days"] == 1 and st["calendar"]["today"] in st["calendar"]["days"]
+    # another student cannot add time to this session
+    assert client.post(f"/api/student/study/{sid}", json={"seconds": 60}, headers=login(client, "brian")).status_code == 404
+
+
+def test_teacher_class_stats(client):
+    k = client.get("/api/teacher/overview", headers=login(client, "teacher")).json()["class"]
+    assert sum(k["grades"].values()) == 14
+    assert k["spotlight"]["top_mastery"]["is_simulated"] == 1
+    assert set(k["strand_mastery"]) <= {"Scientific Investigation", "Mixtures, Elements and Compounds",
+                                        "Living Things and their Environment", "Force and Energy"}

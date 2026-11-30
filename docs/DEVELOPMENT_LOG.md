@@ -82,3 +82,30 @@
 **Decisions and reasons**
 - Did not edit the partner's deck or script; listed the needed changes instead, since the partner owns them.
 - "94 of 114" is retired: it counted pre-2015 data. The reproducible figure is 85 of 101.
+
+## 2026-11-30 17:30 — Kid-friendly redesign, study time, teacher dashboard
+**Changes**
+- `backend/app/study.py`, `study_sessions` table, column migration in `db.py`: lesson time is recorded while the page is visible; summaries for the donut, calendar and streak.
+- Profiles hold up to 3 interests and an avatar. Lessons can be re-themed with `?interest=`; each interest is its own reusable library entry.
+- `backend/static/avatars.js`: 12 original SVG avatars (Kenyan wildlife with Swahili names, plus a robot and an astronaut).
+- Student UI rebuilt: onboarding wizard, savanna-dusk welcome banner, recommendation card, topic cards by strand, study donut with clock, learning-days calendar, lesson timer and interest switcher.
+- Teacher dashboard rebuilt after the team's reference (screenshot 5): KPIs, students by grade, spotlight, quiz results by strand, mastery rings.
+- Seed: simulated students get avatars, interests and simulated study history. A "student with history" demo login (Faith, simulated) shows a filled dashboard.
+
+**Decisions and reasons**
+- Copyrighted characters (Disney, SpongeBob) were requested for avatars but are not used. Original animal avatars are used instead and are culturally closer to Kenyan learners.
+- Hard-topics race fixed with a request token: a slow answer for an earlier grade is ignored.
+- Study time is counted only while the tab is visible, sent at most 120 s per report, and capped at 3 h per session, so a lesson left open cannot inflate the figures.
+- Palette from Nairobi (jacaranda, acacia, savanna sun, Nakuru flamingo) to avoid a generic edtech look. The bold element is only the welcome banner.
+
+## 2026-11-30 18:40 — Funder AI layer (RAG)
+**Changes**
+- `backend/app/evidence.py`: BM25 retrieval over evidence cards, AI country summary with validator and per-country cache (`funder_briefs` table), "Ask the evidence" with relevance threshold and rate limit.
+- Funder view: "Funder summary" panel on each brief (citations jump to the cards) and an "Ask the evidence" box with example questions.
+- `tests/test_evidence.py` (12 tests, fake AI). `docs/DEAF_TOOL_SPEC.md` for the teammate building the sign-ready tool.
+
+**Decisions and reasons**
+- BM25, not embeddings: about 20 cards, explainable scores, nothing to download, runs on Render's free tier.
+- Caution cards are always retrieved, so "books alone rarely work" can never be dropped by ranking.
+- The number check blocks any statistic not in the country's own data: the most likely way an AI summary could mislead a funder.
+- Summaries are cached per country, so each country costs at most one AI call (the same reuse logic as lessons).
