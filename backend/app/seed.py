@@ -15,7 +15,7 @@ import sys
 
 from datetime import date, timedelta
 
-from . import config, learning, study
+from . import config, learner_model, learning, study
 from .ai import bank
 from .auth import hash_password
 from .curriculum import get_kb
@@ -53,6 +53,13 @@ def seed(reset: bool = False) -> None:
     conn = get_conn()
     for username, role, name in LIVE_ACCOUNTS:
         _user(conn, username, role, name)
+    learner_model.load_catalogue()
+    # demo set-up: the teacher is the school's safeguarding lead, and the two live demo students have a
+    # (simulated) guardian consent on file so the learning companion can be shown. Real schools record it.
+    conn.execute("UPDATE users SET safeguarding_lead=1 WHERE username='teacher'")
+    for u in ("amina", "brian"):
+        conn.execute("INSERT OR IGNORE INTO guardian_consent (user_id, recorded_by, note, created_at) "
+                     "SELECT id, NULL, 'demo account', ? FROM users WHERE username=?", (now(), u))
 
     kb = get_kb()
     rng = random.Random(2026)

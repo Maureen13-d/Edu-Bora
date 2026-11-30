@@ -1,0 +1,209 @@
+{
+  "_about": "Team annotation: common misconceptions for the demo topics, used by the learning companion. Each entry names the wrong answers that suggest it (signals: a question fragment + the wrong option), a probe question that tells it apart, and a short fix for each teaching approach. Drafted by the AI assistant from the curriculum scope and the hand-written lessons; a science teacher should review it. New misconceptions proposed by the AI are stored as 'proposed' and need teacher approval before use.",
+  "approaches": {
+    "everyday_example": "Explain with a familiar Kenyan example",
+    "vocabulary_first": "Explain the key words first, then the idea",
+    "worked_example": "Walk through one example step by step",
+    "guided_discovery": "Ask a question that leads the learner to the idea"
+  },
+  "misconceptions": [
+    {
+      "id": "mix-filter-dissolved",
+      "sub_strand_id": "IS-G7-2.1", "outcome_id": "IS-G7-2.1-a",
+      "description": "Thinking filtering can remove something that has dissolved",
+      "signals": [{"q": "pure water from salty water", "o": "Filtration"}],
+      "probe": {"question": "You filter salty water through filter paper. What comes through?", "options": ["Salty water", "Pure water", "Only salt"], "answer_index": 0, "option_misconceptions": [null, "mix-filter-dissolved", null]},
+      "fixes": {
+        "everyday_example": "When you strain chai, the tea leaves stay in the strainer, but the sugar goes straight through, because it has dissolved. Dissolved salt is the same: it passes through filter paper. To get it out, you need heat: evaporation or distillation.",
+        "vocabulary_first": "Dissolved means broken up into pieces too small to see, spread all through the water. Filter paper only catches pieces big enough to see. So dissolved salt passes through, and filtering cannot separate it.",
+        "worked_example": "Step 1: pour salty water through filter paper. Step 2: taste is not allowed in the lab, so evaporate a few drops of the filtrate. Step 3: salt is left behind, so the salt went through the filter. Only heating separates it.",
+        "guided_discovery": "If salt were caught by the filter paper, what would you see on the paper after filtering salty water? Would the liquid that came through still contain salt?"
+      }
+    },
+    {
+      "id": "mix-evap-vs-distil",
+      "sub_strand_id": "IS-G7-2.1", "outcome_id": "IS-G7-2.1-a",
+      "description": "Mixing up evaporation (keeps the solid, loses the liquid) and distillation (keeps the liquid too)",
+      "signals": [{"q": "What happens to the water", "o": "It stays in the dish"}, {"q": "What happens to the water", "o": "It turns into salt"}, {"q": "Ethanol boils", "o": "Evaporation"}, {"q": "salt from sea water", "o": "Distillation in a condenser"}],
+      "probe": {"question": "You want to drink the water from salty water, not keep the salt. Which method?", "options": ["Simple distillation", "Evaporation", "Crystallisation"], "answer_index": 0, "option_misconceptions": [null, "mix-evap-vs-distil", "mix-evap-vs-distil"]},
+      "fixes": {
+        "everyday_example": "Salt pans near Malindi use evaporation: the sun takes the water away into the air and they keep the salt. If you wanted the water too, you would need to catch the vapour and cool it back into liquid: that is distillation.",
+        "vocabulary_first": "Evaporation: the liquid turns to vapour and escapes, so you keep only the solid. Distillation: the vapour is caught in a cold condenser and turns back to liquid, so you keep the liquid as well.",
+        "worked_example": "Goal: salt? Evaporate: heat, water escapes, salt stays. Goal: water? Distil: boil, vapour goes into the condenser, cools, pure water drips out. Two liquids with different boiling points? Fractional distillation.",
+        "guided_discovery": "When a puddle dries in the sun, where does the water go? Could you drink it afterwards? What would you need to add to catch it?"
+      }
+    },
+    {
+      "id": "mix-homo-hetero",
+      "sub_strand_id": "IS-G7-2.1", "outcome_id": "IS-G7-2.1-a",
+      "description": "Mixing up homogeneous mixtures (look the same all through) and heterogeneous ones (parts can be seen)",
+      "signals": [{"q": "homogeneous mixture", "o": "Sand in water"}, {"q": "homogeneous mixture", "o": "Oil floating on water"}, {"q": "homogeneous mixture", "o": "Beans mixed with maize"}],
+      "probe": {"question": "Which mixture looks the same all the way through?", "options": ["Salt dissolved in water", "Stones in sand", "Oil on water"], "answer_index": 0, "option_misconceptions": [null, "mix-homo-hetero", "mix-homo-hetero"]},
+      "fixes": {
+        "everyday_example": "Githeri is a mixture where you can see the beans and the maize: heterogeneous. Sweet tea is a mixture where you cannot see the sugar: homogeneous.",
+        "vocabulary_first": "Homo- means same: a homogeneous mixture is the same all through. Hetero- means different: in a heterogeneous mixture you can see different parts.",
+        "worked_example": "Look at the mixture. Can you see two separate parts? Yes: heterogeneous (sand in water). No, it looks like one substance: homogeneous (salt in water).",
+        "guided_discovery": "If you took a spoonful from the top and one from the bottom of sweet tea, would they be different? What about a jar of sand and water?"
+      }
+    },
+    {
+      "id": "mix-solute-solvent",
+      "sub_strand_id": "IS-G7-2.1", "outcome_id": "IS-G7-2.1-a",
+      "description": "Swapping the words solute and solvent",
+      "signals": [{"q": "which part is the solute", "o": "The water"}],
+      "probe": {"question": "In sugar dissolved in tea, the tea is the:", "options": ["Solvent", "Solute", "Mixture of solids"], "answer_index": 0, "option_misconceptions": [null, "mix-solute-solvent", null]},
+      "fixes": {
+        "everyday_example": "In chai, the sugar disappears into the tea. The sugar is the solute (the thing that dissolves). The tea is the solvent (the liquid that does the dissolving).",
+        "vocabulary_first": "Solvent sounds like 'solve': it does the work of dissolving, so it is the liquid. The solute is what gets dissolved. Solute + solvent = solution.",
+        "worked_example": "Salty water. Which one disappears? The salt, so salt = solute. Which one is the liquid it disappears into? Water, so water = solvent.",
+        "guided_discovery": "In salty water, which part 'disappears' when you stir? The word for the thing that disappears is solute. So what is the water?"
+      }
+    },
+
+    {
+      "id": "acid-litmus-colours",
+      "sub_strand_id": "IS-G7-2.2", "outcome_id": "IS-G7-2.2-a",
+      "description": "Mixing up which litmus colour change means acid and which means base",
+      "signals": [{"q": "Red litmus paper turns blue", "o": "An acid"}, {"q": "Blue litmus paper is dipped in vinegar", "o": "It stays blue"}],
+      "probe": {"question": "Blue litmus turns red. The liquid is:", "options": ["An acid", "A base", "Neutral"], "answer_index": 0, "option_misconceptions": [null, "acid-litmus-colours", null]},
+      "fixes": {
+        "everyday_example": "Think of a ripe red tomato being sour: Red = Acid. So an acid turns blue litmus red, and a base does the opposite, turning red litmus blue.",
+        "vocabulary_first": "An indicator changes colour. Litmus has two papers. Acid: blue paper goes red. Base: red paper goes blue. Neutral: no change on either.",
+        "worked_example": "Dip both papers in vinegar. Blue paper turns red, red stays red, so vinegar is an acid. Dip both in soapy water. Red turns blue, so soap is a base.",
+        "guided_discovery": "Lemon juice is an acid. If you dipped blue litmus in it, which colour would you expect? So which colour change shows a base?"
+      }
+    },
+    {
+      "id": "acid-household-examples",
+      "sub_strand_id": "IS-G7-2.2", "outcome_id": "IS-G7-2.2-a",
+      "description": "Not sure which household substances are acids, bases or neutral",
+      "signals": [{"q": "Pure water is", "o": "An acid"}, {"q": "Pure water is", "o": "A base"}, {"q": "Which of these is a base", "o": "Lemon juice"}, {"q": "Which of these is a base", "o": "Vinegar"}, {"q": "Which of these is a base", "o": "Sour milk"}],
+      "probe": {"question": "Which is a base?", "options": ["Toothpaste", "Lemon juice", "Pure water"], "answer_index": 0, "option_misconceptions": [null, "acid-household-examples", "acid-household-examples"]},
+      "fixes": {
+        "everyday_example": "Sour things in the kitchen (lemon, vinegar, maziwa lala) are acids. Soapy, slippery things in the bathroom (soap, toothpaste) are bases. Pure water is neither: neutral.",
+        "vocabulary_first": "Acid: turns blue litmus red. Base: turns red litmus blue. Neutral: changes neither. Water is the standard neutral substance.",
+        "worked_example": "Toothpaste: it cancels acid in the mouth, so it must be a base. Vinegar: preserves food and is sour, so it is an acid. Salt solution: no litmus change, so neutral.",
+        "guided_discovery": "What does toothpaste do to the acid made by germs in your mouth? What kind of substance cancels an acid?"
+      }
+    },
+    {
+      "id": "acid-neutralise",
+      "sub_strand_id": "IS-G7-2.2", "outcome_id": "IS-G7-2.2-d",
+      "description": "Not linking uses like lime on soil, antacids and toothpaste to cancelling (neutralising) acid",
+      "signals": [{"q": "farmer adds lime", "o": "The soil is too wet"}, {"q": "farmer adds lime", "o": "Lime is a fertiliser for leaves"}, {"q": "farmers add lime", "o": "To make the soil wetter"}, {"q": "farmers add lime", "o": "To change the soil colour"}],
+      "probe": {"question": "Why does an antacid tablet help with indigestion?", "options": ["It is a base that cancels stomach acid", "It adds more acid", "It makes food move faster"], "answer_index": 0, "option_misconceptions": [null, "acid-neutralise", null]},
+      "fixes": {
+        "everyday_example": "In Kericho, tea farms can get acidic soil. Farmers spread lime, a base, which cancels the acid so crops grow well. An antacid does the same for an upset stomach.",
+        "vocabulary_first": "Neutralise means cancel out. A base neutralises an acid. Lime, antacids and toothpaste are all bases used to neutralise unwanted acid.",
+        "worked_example": "Soil test with an indicator shows acid. Problem: too acidic. Fix: add a base (lime). Result: the acid is neutralised and the soil suits the crop.",
+        "guided_discovery": "If the soil is too acidic, would you add more acid or a base? What do we call it when a base cancels an acid?"
+      }
+    },
+
+    {
+      "id": "energy-stored-forms",
+      "sub_strand_id": "IS-G8-3.1", "outcome_id": "IS-G8-3.1-a",
+      "description": "Not recognising stored forms of energy (chemical in fuels, potential in things held high up)",
+      "signals": [{"q": "Charcoal stores", "o": "Kinetic"}, {"q": "Charcoal stores", "o": "Sound"}, {"q": "behind a dam has mainly", "o": "Light energy"}, {"q": "behind a dam has mainly", "o": "Sound energy"}, {"q": "behind a dam has mainly", "o": "Nuclear energy"}],
+      "probe": {"question": "A ripe mango hanging high on a tree has mainly:", "options": ["Potential energy", "Sound energy", "Electrical energy"], "answer_index": 0, "option_misconceptions": [null, "energy-stored-forms", "energy-stored-forms"]},
+      "fixes": {
+        "everyday_example": "A jiko full of charcoal is not hot yet, but the energy is waiting inside: chemical energy. Water held behind a dam is not moving yet, but it will fall: potential energy. Both are stored energy.",
+        "vocabulary_first": "Stored energy has not been used yet. Chemical energy is stored in food, fuel and batteries. Potential energy is stored in things that are high up and could fall.",
+        "worked_example": "Ask: is it moving? If yes, kinetic. If no, is it high up? Potential. Is it a fuel, food or battery? Chemical.",
+        "guided_discovery": "What happens to charcoal when you light it? Where did that heat come from before it was lit?"
+      }
+    },
+    {
+      "id": "energy-renewable",
+      "sub_strand_id": "IS-G8-3.1", "outcome_id": "IS-G8-3.1-b",
+      "description": "Mixing up renewable and non-renewable energy sources",
+      "signals": [{"q": "Geothermal energy at Olkaria", "o": "Non-renewable"}, {"q": "non-renewable", "o": "Wind"}, {"q": "non-renewable", "o": "Sunlight"}, {"q": "non-renewable", "o": "Geothermal steam"}],
+      "probe": {"question": "Which source will run out if we keep using it?", "options": ["Petrol", "Wind", "Sunlight"], "answer_index": 0, "option_misconceptions": [null, "energy-renewable", "energy-renewable"]},
+      "fixes": {
+        "everyday_example": "Tomorrow the sun will rise again over Lake Turkana and the wind will blow again: renewable. The petrol in a matatu's tank took millions of years to form and is used in hours: non-renewable.",
+        "vocabulary_first": "Renewable means nature keeps replacing it: sun, wind, flowing water, heat from the Earth. Non-renewable means it took millions of years to form and runs out: petrol, diesel, coal, gas.",
+        "worked_example": "Geothermal steam at Olkaria: does the Earth keep making heat? Yes, so renewable. Diesel: does crude oil form again quickly? No, so non-renewable.",
+        "guided_discovery": "If every country used wind for 100 years, would there be less wind left? What about petrol?"
+      }
+    },
+    {
+      "id": "energy-direction",
+      "sub_strand_id": "IS-G8-3.1", "outcome_id": "IS-G8-3.1-c",
+      "description": "Reversing the input and output in an energy change",
+      "signals": [{"q": "A solar panel changes", "o": "Electrical energy into light"}, {"q": "dynamo changes", "o": "Electrical energy into kinetic energy"}, {"q": "happens in a torch", "o": "Light to chemical to sound"}],
+      "probe": {"question": "A bulb in a lamp changes:", "options": ["Electrical energy into light", "Light into electrical energy", "Sound into electrical energy"], "answer_index": 0, "option_misconceptions": [null, "energy-direction", null]},
+      "fixes": {
+        "everyday_example": "A solar panel on a roof in Kitui takes in sunlight and gives out electricity for the phone: light goes in, electrical comes out. A bulb does the opposite: electrical in, light out.",
+        "vocabulary_first": "In an energy change, write what goes IN, then an arrow, then what comes OUT: input → output. A solar panel: light → electrical.",
+        "worked_example": "Dynamo: what do you give it? Pedalling, so kinetic. What does it give back? Electricity. So kinetic → electrical.",
+        "guided_discovery": "Does a solar panel work at night? So what does it need to take in? And what does it produce for your phone?"
+      }
+    },
+    {
+      "id": "energy-electrical-safety",
+      "sub_strand_id": "IS-G8-3.1", "outcome_id": "IS-G8-3.1-d",
+      "description": "Unsure why some behaviour around electricity is dangerous",
+      "signals": [{"q": "wet hands", "o": "The switch will rust immediately"}, {"q": "wet hands", "o": "Wet hands make the bulb dimmer"}, {"q": "safe way to behave around electricity", "o": "Use many adapters on one socket"}, {"q": "safe way to behave around electricity", "o": "Pull plugs out by the cable"}, {"q": "safe way to behave around electricity", "o": "Touch fallen power lines to check them"}],
+      "probe": {"question": "Why is plugging many adapters into one socket dangerous?", "options": ["Too much current can overheat it and start a fire", "It makes the bulbs brighter", "It wastes the socket's paint"], "answer_index": 0, "option_misconceptions": [null, "energy-electrical-safety", null]},
+      "fixes": {
+        "everyday_example": "A socket loaded with a kettle, an iron and three chargers through adapters gets hot, like a jiko with too much charcoal. That heat can melt plastic and start a fire.",
+        "vocabulary_first": "A conductor lets electricity through. Water conducts, so wet hands let current into your body: a shock. Overloading means drawing more current than a socket is built for, which causes heat and fires.",
+        "worked_example": "Wet hands on a switch: water conducts, so current can pass into you, causing a shock. Rule: dry your hands first. Fallen power line: it may still be live, so keep away and tell an adult.",
+        "guided_discovery": "Why do you think bathrooms rarely have normal sockets near the shower? What does water do with electricity?"
+      }
+    },
+
+    {
+      "id": "atom-particles",
+      "sub_strand_id": "IS-G9-1.1", "outcome_id": "IS-G9-1.1-a",
+      "description": "Mixing up the charges or the places of protons, neutrons and electrons",
+      "signals": [{"q": "has no charge", "o": "Proton"}, {"q": "has no charge", "o": "Electron"}, {"q": "Where are protons and neutrons found", "o": "In the outer shell"}, {"q": "Where are protons and neutrons found", "o": "Spread evenly through the atom"}],
+      "probe": {"question": "Which particles move around the nucleus?", "options": ["Electrons", "Protons", "Neutrons"], "answer_index": 0, "option_misconceptions": [null, "atom-particles", "atom-particles"]},
+      "fixes": {
+        "everyday_example": "Picture a stadium. The tiny centre spot holds the protons (+) and neutrons (no charge): that is the nucleus. The electrons (−) are like runners going round the track, in shells.",
+        "vocabulary_first": "Proton: positive, in the nucleus. Neutron: neutral (no charge), in the nucleus. Electron: negative, moving in shells around the nucleus. Neutron and neutral both start with 'neutr'.",
+        "worked_example": "Sodium: 11 protons in the nucleus (+11), 12 neutrons in the nucleus (0), 11 electrons in shells (−11). Total charge: +11 − 11 = 0, so the atom is neutral.",
+        "guided_discovery": "If the nucleus has a positive charge and the atom has no overall charge, what must the particles outside the nucleus carry?"
+      }
+    },
+    {
+      "id": "atom-mass-number",
+      "sub_strand_id": "IS-G9-1.1", "outcome_id": "IS-G9-1.1-b",
+      "description": "Thinking the mass number is only the protons, or only the neutrons",
+      "signals": [{"q": "Aluminium has 13 protons", "o": "13"}, {"q": "Aluminium has 13 protons", "o": "14"}, {"q": "Carbon has 6 protons", "o": "6"}, {"q": "How many neutrons", "o": "11"}, {"q": "How many neutrons", "o": "23"}, {"q": "How many neutrons", "o": "34"}],
+      "probe": {"question": "Oxygen has 8 protons and 8 neutrons. Its mass number is:", "options": ["16", "8", "0"], "answer_index": 0, "option_misconceptions": [null, "atom-mass-number", null]},
+      "fixes": {
+        "everyday_example": "A mass number is like weighing a bag of fruit: you count everything heavy inside. Protons and neutrons are the heavy ones; electrons are so light we leave them out.",
+        "vocabulary_first": "Atomic number = protons only. Mass number = protons + neutrons. Neutrons = mass number − atomic number.",
+        "worked_example": "Sodium: atomic number 11, mass number 23. Neutrons = 23 − 11 = 12. Check: 11 protons + 12 neutrons = 23.",
+        "guided_discovery": "Which particles make almost all of an atom's mass? So which numbers do you need to add to get the mass number?"
+      }
+    },
+    {
+      "id": "atom-shell-filling",
+      "sub_strand_id": "IS-G9-1.1", "outcome_id": "IS-G9-1.1-c",
+      "description": "Filling electron shells in the wrong order or the wrong amounts",
+      "signals": [{"q": "Chlorine has 17 electrons", "o": "2,7,8"}, {"q": "Chlorine has 17 electrons", "o": "8,8,1"}, {"q": "13 electrons", "o": "2,3,8"}, {"q": "13 electrons", "o": "8,5"}, {"q": "13 electrons", "o": "2,11"}],
+      "probe": {"question": "Nitrogen has 7 electrons. Its arrangement is:", "options": ["2,5", "5,2", "7"], "answer_index": 0, "option_misconceptions": [null, "atom-shell-filling", "atom-shell-filling"]},
+      "fixes": {
+        "everyday_example": "Think of filling matatu seats from the front: the first row takes 2, the next row 8, the next row 8. You never start a new row until the one in front is full.",
+        "vocabulary_first": "Shells fill from the inside out. First shell: up to 2. Second: up to 8. Third: up to 8 (for the first 20 elements). The arrangement lists them inside first: 2,8,…",
+        "worked_example": "Aluminium, 13 electrons. First shell 2 (11 left). Second shell 8 (3 left). Third shell 3. Arrangement 2,8,3.",
+        "guided_discovery": "If the first shell holds only 2, how many electrons are left to place for chlorine's 17? How many fit in the second shell?"
+      }
+    },
+    {
+      "id": "atom-metal-outer",
+      "sub_strand_id": "IS-G9-1.1", "outcome_id": "IS-G9-1.1-d",
+      "description": "Not using outer-shell electrons to tell metals from non-metals",
+      "signals": [{"q": "Magnesium is 2,8,2", "o": "A non-metal"}, {"q": "Magnesium is 2,8,2", "o": "A noble gas"}, {"q": "arrangement 2,6", "o": "A metal"}],
+      "probe": {"question": "Sodium is 2,8,1. It is most likely:", "options": ["A metal", "A non-metal", "A noble gas"], "answer_index": 0, "option_misconceptions": [null, "atom-metal-outer", "atom-metal-outer"]},
+      "fixes": {
+        "everyday_example": "Copper wires and aluminium sufurias are metals: their atoms have just 1 to 3 electrons in the outer shell, which they give away easily. That is also why metals carry electricity.",
+        "vocabulary_first": "Outer shell = the last number in the arrangement. 1, 2 or 3 there: usually a metal. 4 to 7: usually a non-metal. A full shell (2 or 8): a noble gas, a very unreactive non-metal.",
+        "worked_example": "Magnesium 2,8,2: last number 2, so a metal. Oxygen 2,6: last number 6, so a non-metal. Neon 2,8: full, so a noble gas.",
+        "guided_discovery": "Look at the last number in sodium's arrangement, 2,8,1. Is that a small or a large number of outer electrons? What do metals tend to do with them?"
+      }
+    }
+  ]
+}

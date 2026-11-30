@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import auth, config, evidence, learning, study
+from . import auth, config, evidence, learner_model, learning, study
 from .ai import bank, signready
 from .ai.generator import JSON_FIELDS, create_resource, generate_pack, get_lesson, personalisation_key
 from .ai.prompts import INTERESTS
@@ -61,6 +61,7 @@ class StudyStartIn(BaseModel):
 class PracticeIn(BaseModel):
     step: int = Field(ge=0, le=20)
     attempts: int = Field(ge=1, le=6)
+    wrong_options: list[int] = []   # options tried before the right one, in order
 
 
 class StudyTickIn(BaseModel):
@@ -248,6 +249,9 @@ def submit_diagnostic(body: DiagnosticIn, user: dict = Depends(auth.require_stud
         raise HTTPException(status_code=422, detail="Unknown question id")
     results = learning.score(qs, list(body.answers.values()))
     learning.update_mastery(user["id"], results, diagnostic=True)
+    for q, res in zip(qs, results):
+        learner_model.observe_answer(user["id"], q["sub_strand_id"], q["outcome_id"], q["question"], q["options"],
+                                     res["given"], q["answer_index"], "diagnostic")
     learning.save_attempt(user["id"], "diagnostic", results)
     conn = get_conn()
     conn.execute("UPDATE student_profiles SET diagnostic_done=1 WHERE user_id=?", (user["id"],))
@@ -323,9 +327,20 @@ def practice(resource_id: int, body: PracticeIn, user: dict = Depends(auth.requi
     sections = r["content"].get("sections", [])
     if body.step >= len(sections) or not sections[body.step].get("try_it"):
         raise HTTPException(status_code=422, detail="No quick check in that step")
-    learning.record_practice(user["id"], resource_id, r["sub_strand_id"], body.step,
-                             sections[body.step].get("outcome_ids") or [], body.attempts)
-    return {"pattern": learning.learning_pattern(user["id"])}
+    outcomes = sections[body.step].get("outcome_ids") or []
+    learning.record_practice(user["id"], resource_id, r["sub_strand_id"], body.step, outcomes, body.attempts)
+    t = sections[body.step]["try_it"]
+    found = None
+    for oid in outcomes[:1]:
+        for wrong in body.wrong_options[:3]:   # each wrong try is evidence about a possible misconception
+            obs = learner_model.observe_answer(user["id"], r["sub_strand_id"], oid, t["question"], t["options"],
+                                               wrong, t["answer_index"], "practice", score=0.0)
+            found = found or obs["misconception"]
+        # right after at most one clue counts as a right answer; after the answer was shown it does not
+        learner_model.observe_answer(user["id"], r["sub_strand_id"], oid, t["question"], t["options"],
+                                     t["answer_index"] if body.attempts <= 2 else None, t["answer_index"], "practice",
+                                     score=learning.PRACTICE_SCORE.get(body.attempts, 0.25))
+    return {"pattern": learning.learning_pattern(user["id"]), "misconception": found}
 
 
 @app.post("/api/student/quiz/{resource_id}")
@@ -339,6 +354,10 @@ def submit_quiz(resource_id: int, body: AnswersIn, user: dict = Depends(auth.req
     quiz = r["content"].get("quiz", [])
     results = learning.score(quiz, body.answers)
     for res, q in zip(results, quiz):
+        obs = learner_model.observe_answer(user["id"], r["sub_strand_id"], q["outcome_id"], q["question"], q["options"],
+                                           res["given"], q["answer_index"], "quiz")
+        if obs["misconception"]:
+            res["misconception"] = obs["misconception"]
         fb = q.get("option_feedback")
         if not res["correct"] and isinstance(fb, list) and isinstance(res["given"], int) and res["given"] < len(fb):
             res["why_not"] = fb[res["given"]]
