@@ -62,7 +62,7 @@ CLAUDE.md                                  rules for any AI assistant working on
 - Do not commit KICD PDFs; cite them instead.
 
 ## Exact next tasks
-0. Funder view backend: see "Backend to do" in docs/FUNDER_TOOL.md.
+0. Funder AI layer is built (AI summaries + Ask the evidence). Remaining: the sign-ready lesson tool for deaf learners (teammate, docs/DEAF_TOOL_SPEC.md). Before the demo, open the briefs you will show and click "Write the summary" once with the key set, so they are cached.
 1. Merge the app and funder view into `main` (main is still the initial commit).
 2. LLM is OpenRouter: in `.env` set `LLM_PROVIDER=openai_compatible`, `OPENAI_COMPAT_API_KEY`, `OPENAI_COMPAT_MODEL=google/gemma-4-31b-it:free`. Open one lesson and check that it generates.
 3. Deploy on Render (Blueprint from `render.yaml`, per `docs/DEPLOY_RENDER.md`) and add the key there.

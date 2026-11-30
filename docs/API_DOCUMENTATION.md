@@ -12,6 +12,12 @@ All JSON. Authenticated calls send `Authorization: Bearer <token>` from `/api/au
 | GET | /api/curriculum/{grade} | Sub-strands with outcomes, restricted flag, SDG 12 hook |
 | GET | /api/analytics | Dataset findings (`data-science/outputs/analytics.json`) |
 
+## Funder (public, no sign-in)
+| Method | Path | Purpose |
+|---|---|---|
+| POST | /api/funder/brief/{code} | AI summary for a country from retrieved evidence cards (cached per country; falls back to cards) |
+| POST | /api/funder/ask | `{question}` (3–300 chars) → answer citing cards, or "not covered"; 10/min per visitor |
+
 ## Student
 | Method | Path | Purpose |
 |---|---|---|

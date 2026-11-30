@@ -25,8 +25,10 @@ _Last updated: 2026-11-30 (hackathon day; deadline 01:00 EAT, 1 Dec)_
 - Real AI providers have not been called from the build environment (no key, network blocked). The code paths are covered only up to the HTTP call. **Test with a real key before the demo.**
 - Deployment on Render not yet run.
 
-## Pending: backend for the funder view (Maureen; spec in docs/FUNDER_TOOL.md)
-- RAG brief endpoint, "Ask the evidence", deaf-learner sign-ready lesson tool.
+- Funder AI layer: BM25 evidence retrieval, AI country summary with citation and number checks (cached per country), "Ask the evidence" with a relevance threshold. 12 tests with a fake AI (54 total).
+
+## Pending
+- Sign-ready lesson tool for deaf learners: teammate; spec in docs/DEAF_TOOL_SPEC.md.
 - Verify evidence cards D04 and D06.
 
 ## Pending / out of scope today

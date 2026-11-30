@@ -97,3 +97,15 @@
 - Hard-topics race fixed with a request token: a slow answer for an earlier grade is ignored.
 - Study time is counted only while the tab is visible, sent at most 120 s per report, and capped at 3 h per session, so a lesson left open cannot inflate the figures.
 - Palette from Nairobi (jacaranda, acacia, savanna sun, Nakuru flamingo) to avoid a generic edtech look. The bold element is only the welcome banner.
+
+## 2026-11-30 18:40 — Funder AI layer (RAG)
+**Changes**
+- `backend/app/evidence.py`: BM25 retrieval over evidence cards, AI country summary with validator and per-country cache (`funder_briefs` table), "Ask the evidence" with relevance threshold and rate limit.
+- Funder view: "Funder summary" panel on each brief (citations jump to the cards) and an "Ask the evidence" box with example questions.
+- `tests/test_evidence.py` (12 tests, fake AI). `docs/DEAF_TOOL_SPEC.md` for the teammate building the sign-ready tool.
+
+**Decisions and reasons**
+- BM25, not embeddings: about 20 cards, explainable scores, nothing to download, runs on Render's free tier.
+- Caution cards are always retrieved, so "books alone rarely work" can never be dropped by ranking.
+- The number check blocks any statistic not in the country's own data: the most likely way an AI summary could mislead a funder.
+- Summaries are cached per country, so each country costs at most one AI call (the same reuse logic as lessons).

@@ -94,6 +94,14 @@ CREATE TABLE IF NOT EXISTS study_sessions (
     is_simulated INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_study_user ON study_sessions(user_id, started_at);
+CREATE TABLE IF NOT EXISTS funder_briefs (
+    code TEXT NOT NULL,
+    prompt_version TEXT NOT NULL,
+    content TEXT NOT NULL,
+    source TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (code, prompt_version)
+);
 CREATE TABLE IF NOT EXISTS assignments (
     id INTEGER PRIMARY KEY,
     teacher_id INTEGER NOT NULL REFERENCES users(id),

@@ -5,12 +5,12 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import auth, config, learning, study
+from . import auth, config, evidence, learning, study
 from .ai import bank
 from .ai.generator import JSON_FIELDS, create_resource, generate_pack, get_lesson, personalisation_key
 from .ai.prompts import INTERESTS
@@ -49,6 +49,10 @@ class StudyStartIn(BaseModel):
 
 class StudyTickIn(BaseModel):
     seconds: int
+
+
+class AskIn(BaseModel):
+    question: str = Field(min_length=3, max_length=300)
 
 
 class AnswersIn(BaseModel):
@@ -157,6 +161,23 @@ def analytics():
     if not config.ANALYTICS_PATH.exists():
         raise HTTPException(status_code=503, detail="Run data-science/src/pipeline.py first")
     return json.loads(config.ANALYTICS_PATH.read_text(encoding="utf-8"))
+
+
+# ---------- funder (public) ----------
+@app.post("/api/funder/brief/{code}")
+def funder_brief(code: str, request: Request):
+    if code.upper() not in evidence.countries():
+        raise HTTPException(status_code=404, detail="Unknown country")
+    if evidence.rate_limited("brief:" + (request.client.host if request.client else "?"), limit=20):
+        raise HTTPException(status_code=429, detail="Too many requests, try again in a minute")
+    return evidence.brief(code.upper())
+
+
+@app.post("/api/funder/ask")
+def funder_ask(body: AskIn, request: Request):
+    if evidence.rate_limited("ask:" + (request.client.host if request.client else "?")):
+        raise HTTPException(status_code=429, detail="Too many questions, try again in a minute")
+    return evidence.ask(body.question)
 
 
 # ---------- student ----------
