@@ -127,7 +127,8 @@ def run_learner(L: dict, turns: int, rng: random.Random, generic: bool = False) 
 
 def evaluate(n_per_topic: int = 20, turns: int = 30, seed_: int = 2026) -> dict:
     rng = random.Random(seed_)
-    with tempfile.TemporaryDirectory() as d:
+    # ignore_cleanup_errors: on Windows a just-closed SQLite file can still be locked for a moment
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         setup(Path(d) / "eval.db")
         adaptive, generic = [], []
         i = 0
@@ -152,6 +153,8 @@ def evaluate(n_per_topic: int = 20, turns: int = 30, seed_: int = 2026) -> dict:
         finally:
             lm.choose_approach = real_choose
             orchestrator.lm.choose_approach = real_choose
+            db.get_conn().close()   # close before the folder is deleted (Windows will not delete an open file)
+            db._conn = None
     return summarise(adaptive, generic, n_per_topic, turns, seed_)
 
 
