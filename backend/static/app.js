@@ -373,14 +373,19 @@ async function viewLesson({ id, level, interest }) {
       ${L.interests && L.interests.length > 1 ? `<div class="row" style="margin:6px 0 10px"><span class="small" style="font-weight:800">Examples about:</span>
         <div class="chips">${L.interests.map(i => `<button class="chip ${i === L.interest ? "on" : ""}" data-int="${i}">${INTEREST_META[i]?.[0] || ""} ${esc(INTEREST_META[i]?.[1] || i)}</button>`).join("")}</div></div>` : ""}
       <p style="font-size:18px">${esc(c.hook)}</p>
+      ${(c.sections || []).length ? `<div class="learn-map"><div class="small" style="font-weight:800">In this lesson you will learn:</div>
+        <ol>${c.sections.map(s => `<li>${esc(s.heading)}</li>`).join("")}</ol></div>` : ""}
     </div>
     ${stepsHtml(c.sections || [])}
-    ${c.real_world_example ? `<div class="card" style="border:2px dashed #cfc5f3"><h3>🌍 Real-world example</h3><div class="section-body">${esc(c.real_world_example)}</div></div>` : ""}
-    <div class="card"><h3>📝 Key points</h3><ul>${(c.key_points || []).map(k => `<li>${esc(k)}</li>`).join("")}</ul>
-      ${c.sdg12_connection ? `<p class="notice">♻️ ${esc(c.sdg12_connection)}</p>` : ""}</div>
-    ${(c.flashcards || []).length ? `<h2>Flashcards <span class="muted small">tap to flip</span></h2><div class="flashcards">${c.flashcards.map((f, i) => `<button class="flash" data-i="${i}">${esc(f.front)}</button>`).join("")}</div>` : ""}
+    ${(TOPIC_FIGURES[id] || []).length ? `<h2 class="sec-h">🔎 Look closer <span class="muted small">tap the drawings</span></h2>
+      ${TOPIC_FIGURES[id].map((k, i) => `<div class="card">${figureHtml(k, i)}</div>`).join("")}` : ""}
+    ${c.real_world_example ? `<div class="card realworld"><div class="rw-ico">🌍</div><div><h3>In real life</h3><div class="section-body">${esc(c.real_world_example)}</div></div></div>` : ""}
     ${simHtml(L.simulation)}
-    <h2>Quiz time 🎯</h2>
+    <div class="card takeaways"><h2>✅ Lesson takeaways</h2>
+      <ul class="tk-list">${(c.key_points || []).map(k => `<li>${esc(k)}</li>`).join("")}</ul>
+      ${c.sdg12_connection ? `<p class="tk-sdg">♻️ ${esc(c.sdg12_connection)}</p>` : ""}</div>
+    ${(c.flashcards || []).length ? `<h2 class="sec-h">🃏 Test yourself <span class="muted small">tap a card to flip it</span></h2><div class="flashcards">${c.flashcards.map((f, i) => `<button class="flash" data-i="${i}">${esc(f.front)}</button>`).join("")}</div>` : ""}
+    <h2 class="sec-h">Quiz time 🎯</h2>
     <div class="card" id="quiz">${c.quiz.map((q, i) => `<div style="margin-bottom:14px"><b>${i + 1}. ${esc(q.question)}</b>
       ${q.options.map((o, j) => `<label class="choice" data-q="${i}" data-o="${j}"><input type="radio" name="q${i}" value="${j}"> ${esc(o)}</label>`).join("")}<div class="muted small expl" id="ex${i}"></div></div>`).join("")}
       <button class="btn sun" id="submit">Check my answers</button></div>
@@ -390,6 +395,7 @@ async function viewLesson({ id, level, interest }) {
   if (srBtn) srBtn.onclick = () => go("signready", { id: L.sign_ready_id, lesson: { id, level: L.level, interest: L.interest } });
   $app.querySelectorAll("[data-int]").forEach(b => b.onclick = () => go("lesson", { id, level: L.level, interest: b.dataset.int }));
   bindSteps($app, c.sections || []);
+  bindFigures($app);
   bindSim($app);
   $app.querySelectorAll(".flash").forEach(el => el.onclick = () => {
     const f = c.flashcards[el.dataset.i]; const back = el.classList.toggle("back"); el.textContent = back ? f.back : f.front;

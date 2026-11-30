@@ -139,16 +139,13 @@ class MockProvider:
         sub = context["sub_strand"].split(" ", 1)[1]
         scope = context["content_scope"]
         sections = []
-        for i, item in enumerate(scope[:4]):
+        for i, item in enumerate(scope[:7]):
             heading = item.split(":")[0].strip()
             detail = item.split(":", 1)[1].strip() if ":" in item else item
             target = outcomes[min(i, len(outcomes) - 1)]["id"]
             sections.append({
                 "heading": heading,
-                "body": (f"In this part we look at {heading.lower()}. Key ideas: {detail}. "
-                         f"Your teacher will guide you through activities on this. "
-                         f"Connect it to your interest in {INTERESTS[interest].split(' such as')[0]}: "
-                         f"where do you see it in real life?"),
+                "body": f"Key ideas: {detail}." if detail != item or ":" in item else f"This step covers: {item}.",
                 "outcome_ids": [target],
             })
             parts = [p.strip() for p in re.split(r",|;| vs ", detail) if p.strip()]

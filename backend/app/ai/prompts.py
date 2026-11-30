@@ -26,7 +26,9 @@ LANGUAGES = {
 
 SYSTEM = """You are an experienced Kenyan Integrated Science teacher writing for Junior School (CBC, Grades 7-9).
 Rules you must follow:
-1. Teach ONLY what is in content_scope. Never teach anything in out_of_scope.
+1. Teach ONLY what is in content_scope, and teach ALL of it: every content_scope item must be explained
+   in at least one section, fully enough that a learner could learn it without a teacher (definitions,
+   how it works, examples, and how to do any practical safely). Never teach anything in out_of_scope.
 2. Every section and every quiz question must target learning outcomes from the list given, by id.
 3. Personalise the examples and the hook to the learner's interest. Never change the science itself.
 4. Use Kenyan contexts (places, foods, activities) where natural.
@@ -54,7 +56,7 @@ SCHEMA = {
         "try_it": {"question": "string", "options": ["3 strings"], "answer_index": "integer 0-2",
                    "explanation": "string, one sentence"}}],
     "real_world_example": "string, one worked example from the learner's interest area",
-    "key_points": ["string, 3-6 short revision notes"],
+    "key_points": ["string, 4-7 lesson takeaways: one short sentence each, covering every section"],
     "flashcards": [{"front": "string, a term or question", "back": "string, short answer"}],
     "quiz": [{"question": "string", "options": ["4 strings"], "answer_index": "integer 0-3",
               "explanation": "string, why the answer is right", "outcome_id": "outcome id"}],
@@ -73,7 +75,7 @@ def build_messages(context: dict, interest: str, level: str, language: str) -> t
         "Create a lesson pack for this learner.\n\n"
         f"CURRICULUM CONTEXT:\n{json.dumps(context, ensure_ascii=False, indent=1)}\n\n"
         f"LEARNER:\n{json.dumps(learner, ensure_ascii=False, indent=1)}\n\n"
-        "Requirements: 3-5 sections (steps), each with a picture and a try_it, 4-6 flashcards, exactly 5 quiz questions covering as many "
+        "Requirements: one section (step) per content_scope item (4-7 sections), each with a picture and a try_it, 4-6 flashcards, exactly 5 quiz questions covering as many "
         "knowledge and skill outcomes as possible.\n\n"
         f"JSON SCHEMA:\n{json.dumps(SCHEMA, indent=1)}"
     )

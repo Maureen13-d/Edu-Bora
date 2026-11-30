@@ -150,3 +150,12 @@
 - `learning.plan()`: every topic that needs work, in order: teacher assignments, weak topics (weakest first, each preceded by a weak foundation topic it builds on), topics to practise, topics the learner said are hard, then new topics. `recommend()` is now the first item of the plan, so the two always agree.
 - `plan` is returned by the diagnostic, progress and quiz endpoints; shown as "Your learning plan" after the check-in and "My learning plan" on the home page.
 - Picture cards: cards with nothing to reveal are plain labels; sample content only draws a diagram when the scope is a real short list.
+
+## 2026-11-30 21:15 — Interactive diagrams, full-scope lessons, takeaways
+**Changes**
+- `backend/static/figures.js`: original, tap-to-explore diagrams (no copyrighted images) for topics without a simulation: animal and plant cell (IS-G8-2.1, light-microscope parts only, matching the KICD scope), fire triangle (IS-G8-1.3), flower (IS-G9-2.3), urinary system (IS-G7-3.2), photosynthesis (IS-G9-2.1), and an atom builder for the first 20 elements (IS-G9-1.1) that draws shells, protons and neutrons.
+- Lesson page: "In this lesson you will learn" overview, "Look closer" diagrams, "In real life" card, "Lesson takeaways" card, "Test yourself" flashcards.
+- Prompt: every content_scope item must be taught fully (one step per item, 4-7 steps); key points are now takeaways covering every step. Sample content shows every scope item and no filler.
+
+**Decisions and reasons**
+- Drawn diagrams rather than photos: original work (no licence checks), light on data, and each part can be tapped and explained. Real micrographs could be added later from openly licensed sources with attribution.
