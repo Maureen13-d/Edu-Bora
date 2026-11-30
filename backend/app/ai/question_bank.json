@@ -1,0 +1,108 @@
+{
+  "_about": "Hand-written multiple-choice items, 3 per sub-strand, each tagged with a KICD learning-outcome id. Used for the diagnostic and as the quiz when no AI provider is configured. Format per item: [outcome_id, question, [4 options], answer_index, explanation]. Teacher-reviewable; no item asks learners to taste or touch chemicals.",
+  "items": [
+    ["IS-G7-1.1-a", "Integrated Science at Junior School combines ideas mainly from which fields?", ["Biology, Chemistry and Physics", "History, Geography and Civics", "Music, Art and Drama", "Accounting, Commerce and Economics"], 0, "Integrated Science brings together the life, chemical and physical sciences."],
+    ["IS-G7-1.1-b", "A farmer tests the soil before choosing a fertiliser. Which area of daily life is science helping here?", ["Agriculture", "Transport", "Textiles", "Entertainment"], 0, "Soil testing is a scientific method used in agriculture."],
+    ["IS-G7-1.1-b", "Which of these is a way science improves people's health?", ["Developing vaccines", "Writing novels", "Composing songs", "Designing team logos"], 0, "Vaccines come from scientific research in medicine."],
+
+    ["IS-G7-1.2-a", "A hazard symbol showing a flame warns that a substance is:", ["Flammable", "Corrosive", "Radioactive", "Harmless"], 0, "The flame symbol means the substance catches fire easily."],
+    ["IS-G7-1.2-b", "Which of these is a common cause of laboratory accidents?", ["Running in the laboratory", "Reading instructions before an experiment", "Wearing safety goggles", "Tying back long hair"], 0, "Running can cause falls, spills and broken glassware."],
+    ["IS-G7-1.2-c", "What is the right first aid for a minor burn from hot apparatus?", ["Cool it under clean running water for several minutes", "Rub butter on it", "Burst any blisters", "Cover it with loose cotton wool"], 0, "Cool running water reduces heat damage; butter and bursting blisters make it worse."],
+
+    ["IS-G7-1.3-c", "What is the SI unit of mass?", ["Kilogram", "Gram", "Newton", "Litre"], 0, "The kilogram (kg) is the SI base unit of mass. The newton measures force."],
+    ["IS-G7-1.3-b", "Which apparatus measures the volume of a liquid accurately?", ["Measuring cylinder", "Thermometer", "Beam balance", "Stopwatch"], 0, "A measuring cylinder is marked in millilitres for measuring liquid volume."],
+    ["IS-G7-1.3-c", "Density is a derived quantity. What is its SI unit?", ["kg/m³", "kg", "m³", "N/m"], 0, "Density = mass ÷ volume, so its unit is kilograms per cubic metre."],
+
+    ["IS-G7-2.1-a", "Which method gives you solid salt crystals from a salt solution?", ["Evaporation", "Filtration", "Using a magnet", "Sieving"], 0, "Heating drives off the water and leaves the salt behind. Dissolved salt passes through a filter."],
+    ["IS-G7-2.1-a", "Which method separates the different coloured dyes in black ink?", ["Chromatography", "Simple distillation", "Decanting", "Sieving"], 0, "In chromatography each dye travels a different distance up the paper."],
+    ["IS-G7-2.1-b", "Fractional distillation is used in industry to:", ["Separate crude oil into fuels such as petrol and diesel", "Separate iron filings from sand", "Dry wet clothes", "Remove mud from water"], 0, "Crude oil parts have different boiling points, so they separate in a fractionating column."],
+
+    ["IS-G7-2.2-a", "What colour does an acid turn blue litmus paper?", ["Red", "It stays blue", "Green", "Yellow"], 0, "Acids turn blue litmus red; bases turn red litmus blue."],
+    ["IS-G7-2.2-b", "To make an acid-base indicator from plants, which part is usually crushed and soaked?", ["Brightly coloured flower petals", "Dry soil around the roots", "Tree bark", "Seeds"], 0, "The coloured pigments in petals change colour in acids and bases."],
+    ["IS-G7-2.2-d", "Why does an antacid tablet relieve indigestion?", ["It is a base that neutralises excess stomach acid", "It adds more acid to the stomach", "It is a magnet", "It makes food dissolve faster"], 0, "Bases neutralise acids. That is a common real-life use of bases."],
+
+    ["IS-G7-3.1-a", "In the female reproductive system, eggs are produced in the:", ["Ovaries", "Uterus", "Cervix", "Vagina"], 0, "The ovaries produce eggs (ova)."],
+    ["IS-G7-3.1-b", "What is the function of the testes?", ["To produce sperm", "To store urine", "To produce eggs", "To digest food"], 0, "The testes produce sperm cells."],
+    ["IS-G7-3.1-c", "Which is a physical change in boys during adolescence?", ["The voice deepens", "All body hair falls out", "Height decreases", "Teeth fall out"], 0, "A deepening voice is a normal change during adolescence."],
+
+    ["IS-G7-3.2-a", "Sweat is produced by the:", ["Sweat glands", "Kidneys", "Lungs", "Hair"], 0, "Sweat glands in the skin make sweat, which removes excess water and salts."],
+    ["IS-G7-3.2-b", "Urine is carried from the kidneys to the bladder by the:", ["Ureters", "Urethra", "Oviducts", "Veins of the arm"], 0, "Each kidney has a ureter leading to the bladder. The urethra carries urine out of the body."],
+    ["IS-G7-3.2-c", "Which habit can increase the risk of kidney problems?", ["Regularly drinking too little water", "Drinking enough clean water", "Eating fresh fruit", "Regular exercise"], 0, "Too little water over time strains the kidneys."],
+
+    ["IS-G7-4.1-a", "Which of these is a renewable source of electricity?", ["Solar", "Coal", "Diesel", "Natural gas"], 0, "Sunlight is not used up. Coal, diesel and natural gas run out."],
+    ["IS-G7-4.1-b", "Two bulbs are connected in series. One bulb blows. What happens to the other bulb?", ["It goes off", "It gets brighter", "It stays the same", "It starts flashing"], 0, "A series circuit has one path, so a break stops current everywhere."],
+    ["IS-G7-4.1-d", "Which is a safe practice with electrical appliances?", ["Never touch switches with wet hands", "Plug many appliances into one socket", "Use appliances with cracked cables", "Pull a plug out by its cable"], 0, "Water conducts electricity and can cause a shock."],
+
+    ["IS-G7-4.2-a", "What happens when the north poles of two magnets are brought together?", ["They repel", "They attract", "Nothing happens", "They lose their magnetism"], 0, "Like poles repel; unlike poles attract."],
+    ["IS-G7-4.2-b", "Which object is attracted by a magnet?", ["An iron nail", "A copper wire", "A plastic ruler", "Aluminium foil"], 0, "Iron is magnetic. Copper, plastic and aluminium are not."],
+    ["IS-G7-4.2-c", "How do magnets help at a recycling centre?", ["They separate iron and steel from other waste", "They melt plastic", "They clean glass", "They weigh paper"], 0, "Large magnets lift out iron and steel so they can be reused."],
+
+    ["IS-G8-1.1-b", "What is the chemical symbol for sodium?", ["Na", "S", "So", "N"], 0, "Sodium's symbol comes from its Latin name, natrium."],
+    ["IS-G8-1.1-a", "A compound is:", ["Two or more elements chemically combined", "A substance with only one type of atom", "A mixture that can be separated by sieving", "Always a gas"], 0, "In a compound the elements are chemically joined, like hydrogen and oxygen in water."],
+    ["IS-G8-1.1-c", "Which word equation shows copper oxide forming?", ["copper + oxygen → copper oxide", "copper + water → copper oxide", "copper oxide → copper + hydrogen", "copper + nitrogen → copper oxide"], 0, "Copper oxide forms when copper reacts with oxygen."],
+
+    ["IS-G8-1.2-a", "In which state of matter are particles closest together, only vibrating in place?", ["Solid", "Liquid", "Gas", "All the same"], 0, "Solid particles are tightly packed and vibrate about fixed positions."],
+    ["IS-G8-1.2-b", "What happens to the boiling point of water when salt is dissolved in it?", ["It rises above 100 °C", "It drops below 100 °C", "It stays exactly the same", "It becomes 0 °C"], 0, "Impurities raise the boiling point of a liquid."],
+    ["IS-G8-1.2-c", "Which of these is a chemical change?", ["Burning paper", "Melting ice", "Dissolving sugar", "Boiling water"], 0, "Burning makes new substances and cannot be reversed."],
+
+    ["IS-G8-1.3-b", "What are the three parts of the fire triangle?", ["Heat, fuel and oxygen", "Water, wood and sand", "Smoke, ash and flame", "Heat, water and carbon dioxide"], 0, "Fire needs all three. Remove one and it goes out."],
+    ["IS-G8-1.3-c", "Covering a small pan fire with a lid puts it out mainly by:", ["Cutting off oxygen", "Adding fuel", "Adding heat", "Letting in more air"], 0, "Without oxygen the fire triangle is broken."],
+    ["IS-G8-1.3-c", "Why should water NOT be used on an electrical fire?", ["Water conducts electricity and can cause a shock", "Water makes fire hotter", "Water is a fuel", "Water produces oxygen"], 0, "Switch off the power and use a suitable extinguisher instead."],
+
+    ["IS-G8-2.1-c", "Which structure is found in plant cells but not in animal cells?", ["Cell wall", "Cell membrane", "Nucleus", "Cytoplasm"], 0, "Plant cells have a cell wall (and chloroplasts) that animal cells lack."],
+    ["IS-G8-2.1-b", "What is the function of the nucleus?", ["It controls the activities of the cell", "It makes the cell green", "It stores water only", "It gives the cell a fixed shape"], 0, "The nucleus holds genetic material and controls the cell."],
+    ["IS-G8-2.1-d", "A microscope has a ×10 eyepiece and a ×40 objective lens. What is the total magnification?", ["×400", "×50", "×30", "×4"], 0, "Total magnification = eyepiece × objective = 10 × 40."],
+
+    ["IS-G8-2.2-a", "Diffusion is the movement of particles from:", ["A region of high concentration to low concentration", "Low concentration to high concentration", "Hot areas to cold areas only", "One cell to a magnet"], 0, "Particles spread out down a concentration gradient."],
+    ["IS-G8-2.2-a", "Osmosis is the movement of:", ["Water molecules through a partially permeable membrane from a dilute to a concentrated solution", "Salt particles in all directions", "Gases out of a balloon", "Light through a leaf"], 0, "Osmosis is a special case of diffusion that involves water and a membrane."],
+    ["IS-G8-2.2-c", "How do root hairs take in water from the soil?", ["By osmosis", "By magnetism", "By evaporation", "By chromatography"], 0, "Cell sap is more concentrated than soil water, so water enters by osmosis."],
+
+    ["IS-G8-2.3-c", "Fertilisation is:", ["The joining of a sperm and an egg", "The release of an egg from the ovary", "The monthly shedding of the uterus lining", "Cell division in the skin"], 0, "Fertilisation is the fusion of male and female gametes."],
+    ["IS-G8-2.3-d", "Which of these is a sexually transmitted infection?", ["Syphilis", "Malaria", "Cholera", "Tuberculosis"], 0, "Syphilis spreads through sexual contact. The others spread in other ways."],
+    ["IS-G8-2.3-a", "On average, how long is one menstrual cycle?", ["About 28 days", "About 7 days", "About 3 months", "About 1 year"], 0, "Cycles vary between people, but 28 days is the usual average."],
+
+    ["IS-G8-3.1-b", "Which is a non-renewable energy source?", ["Coal", "Wind", "Solar", "Geothermal"], 0, "Coal took millions of years to form and runs out. Kenya's geothermal energy is renewable."],
+    ["IS-G8-3.1-c", "A solar panel changes:", ["Light energy into electrical energy", "Electrical energy into light energy", "Sound energy into heat", "Chemical energy into sound"], 0, "Solar cells turn sunlight directly into electricity."],
+    ["IS-G8-3.1-c", "As a ball falls, which energy change happens?", ["Potential energy changes into kinetic energy", "Kinetic energy changes into chemical energy", "Sound energy changes into light", "Heat changes into nuclear energy"], 0, "Height energy turns into movement energy as the ball speeds up."],
+
+    ["IS-G8-3.2-a", "Why does a sharp knife cut better than a blunt one?", ["The force acts on a smaller area, giving greater pressure", "It is heavier", "It has a larger area", "It produces heat"], 0, "Pressure = force ÷ area. A smaller area means more pressure."],
+    ["IS-G8-3.2-a", "Pressure in a liquid increases with:", ["Depth", "Colour", "Width of the container", "Temperature of the air above"], 0, "Deeper liquid has more weight above it, so pressure is greater."],
+    ["IS-G8-3.2-b", "Which of these works using pressure in a liquid?", ["Car hydraulic brakes", "A fridge magnet", "A solar panel", "A wooden ruler"], 0, "Brake fluid passes pressure from the pedal to the wheels."],
+
+    ["IS-G9-1.1-a", "Which particles are found in the nucleus of an atom?", ["Protons and neutrons", "Electrons only", "Protons and electrons", "Neutrons and electrons"], 0, "Electrons move in energy levels around the nucleus."],
+    ["IS-G9-1.1-b", "An atom has 11 protons and 12 neutrons. What is its mass number?", ["23", "11", "12", "1"], 0, "Mass number = protons + neutrons = 11 + 12."],
+    ["IS-G9-1.1-c", "What is the electron arrangement of sodium (atomic number 11)?", ["2.8.1", "2.9", "8.2.1", "2.8"], 0, "The first level holds 2, the second 8, leaving 1 in the third."],
+
+    ["IS-G9-1.2-a", "Metals can be drawn into wires. This property is called:", ["Ductility", "Malleability", "Brittleness", "Sublimation"], 0, "Ductile means it can be stretched into wire; malleable means it can be hammered into sheets."],
+    ["IS-G9-1.2-b", "Brass is an alloy of:", ["Copper and zinc", "Copper and tin", "Iron and carbon", "Lead and tin"], 0, "Copper and tin make bronze; iron and carbon make steel."],
+    ["IS-G9-1.2-d", "Iron rusts when it is exposed to:", ["Water and oxygen", "Oxygen only", "Water only", "Sunlight only"], 0, "Both water and oxygen are needed for rusting."],
+
+    ["IS-G9-1.3-b", "Hard water:", ["Does not easily form a lather with soap", "Forms lather very easily", "Always tastes salty", "Has no dissolved substances"], 0, "Dissolved calcium and magnesium salts stop soap from lathering."],
+    ["IS-G9-1.3-c", "Temporary hardness in water can be removed by:", ["Boiling", "Adding sand", "Freezing", "Stirring"], 0, "Boiling removes the salts that cause temporary hardness."],
+    ["IS-G9-1.3-d", "Which is an advantage of hard water?", ["It contains calcium, which is good for bones and teeth", "It saves soap when washing", "It never forms scale in kettles", "It lathers quickly"], 0, "The calcium in hard water supports healthy bones and teeth."],
+
+    ["IS-G9-2.1-c", "What are the raw materials for photosynthesis?", ["Carbon dioxide and water", "Oxygen and glucose", "Nitrogen and soil", "Starch and oxygen"], 0, "Using light and chlorophyll, plants turn carbon dioxide and water into glucose and oxygen."],
+    ["IS-G9-2.1-b", "What do stomata on a leaf allow?", ["Gases to move in and out of the leaf", "The leaf to absorb soil", "Roots to grow", "Flowers to open"], 0, "Carbon dioxide enters and oxygen leaves through the stomata."],
+    ["IS-G9-2.1-d", "In a starch test, iodine solution turns blue-black. This shows:", ["Starch is present, so photosynthesis took place", "No starch is present", "The leaf is dead", "The leaf contains protein"], 0, "Iodine turns blue-black with starch, a product of photosynthesis."],
+
+    ["IS-G9-2.2-b", "Canine teeth are mainly used for:", ["Tearing flesh", "Grinding grass", "Cutting paper", "Crushing bones only"], 0, "Long, pointed canines grip and tear, especially in carnivores."],
+    ["IS-G9-2.2-a", "Humans take in food and digest it inside the body. This mode of nutrition is:", ["Holozoic", "Parasitic", "Saprophytic", "Photosynthetic"], 0, "Holozoic nutrition means ingesting, digesting and absorbing solid food."],
+    ["IS-G9-2.2-d", "Where is most digested food absorbed?", ["The small intestine", "The mouth", "The large intestine", "The oesophagus"], 0, "The small intestine's villi give a large surface for absorption."],
+
+    ["IS-G9-2.3-a", "Which part of a flower produces pollen?", ["Anther", "Stigma", "Ovary", "Sepal"], 0, "The anther, on the filament, makes pollen grains."],
+    ["IS-G9-2.3-c", "Wind-pollinated flowers usually have:", ["Small, dull petals and lots of light pollen", "Large, bright, scented petals", "Sticky, heavy pollen", "Nectar to attract bees"], 0, "They don't need to attract insects, so they invest in lots of light pollen."],
+    ["IS-G9-2.3-e", "Seeds with hooks, like blackjack, are dispersed mainly by:", ["Animals", "Water", "Explosion", "Gravity only"], 0, "Hooks catch on animal fur and clothing."],
+
+    ["IS-G9-2.4-b", "In the food chain grass → grasshopper → bird → hawk, the producer is:", ["Grass", "Grasshopper", "Bird", "Hawk"], 0, "Producers make their own food by photosynthesis."],
+    ["IS-G9-2.4-a", "Which of these is an abiotic factor?", ["Temperature", "Predators", "Parasites", "Competitors"], 0, "Abiotic factors are non-living parts of the environment."],
+    ["IS-G9-2.4-c", "Which human activity most directly destroys wildlife habitats?", ["Cutting down forests", "Planting trees", "Creating national parks", "Recycling paper"], 0, "Deforestation removes the homes and food of many species."],
+
+    ["IS-G9-3.1-a", "Which mirror is used as a car's side mirror to give a wide field of view?", ["Convex mirror", "Concave mirror", "Plane mirror", "Parabolic mirror"], 0, "Convex mirrors spread out reflected rays and show a wider area."],
+    ["IS-G9-3.1-d", "Which mirror is used behind a car headlamp or torch bulb?", ["Concave (parabolic) mirror", "Convex mirror", "Plane mirror", "No mirror is used"], 0, "A bulb at the focus gives a strong parallel beam."],
+    ["IS-G9-3.1-c", "The image formed by a convex mirror is always:", ["Virtual, upright and smaller", "Real and inverted", "Real and magnified", "Upside down and larger"], 0, "That is why convex mirrors are used for surveillance."],
+
+    ["IS-G9-3.2-b", "Sound waves travelling through air are:", ["Longitudinal", "Transverse", "Electromagnetic", "Stationary"], 0, "Air particles vibrate back and forth along the direction of travel."],
+    ["IS-G9-3.2-c", "What is the wave equation?", ["Speed = frequency × wavelength", "Speed = wavelength ÷ amplitude", "Frequency = speed × wavelength", "Speed = amplitude × period"], 0, "v = f λ"],
+    ["IS-G9-3.2-c", "A wave has a frequency of 5 Hz and a wavelength of 2 m. What is its speed?", ["10 m/s", "2.5 m/s", "7 m/s", "3 m/s"], 0, "v = f λ = 5 × 2 = 10 m/s"]
+  ]
+}

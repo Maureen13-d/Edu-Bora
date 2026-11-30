@@ -1,0 +1,257 @@
+// Funder dashboards: map, priority ranking, 2030 pace, country briefs.
+// Static data only (backend/static/data/*.json), produced by data-science/src/funder_models.py.
+const FD = { loaded: false };
+
+const TYPE_COLORS = {
+  leave_and_low_learning: "#b83b3b", leave: "#e0a526", low_learning: "#7a5cc2", smaller_gaps: "#4f9c7a",
+};
+const PACE_LABELS = {
+  on_pace: ["On pace for 2030", "#127a4b"], too_slow: ["Too slow for 2030", "#c27a0e"],
+  going_backwards: ["Going backwards", "#b83b3b"], near_universal: ["Near universal (95%+)", "#2f6fb5"],
+  too_little_data: ["Too little data for a trend", "#c9cfca"], data_too_old: ["Data too old (before 2015)", "#a7b0aa"],
+};
+const HOT_COLORS = { "high-high": "#b83b3b", "low-low": "#2f6fb5", "high-low": "#e0a526", "low-high": "#9fb8ab", "not significant": "#e7ebe6" };
+const STRENGTH = {
+  review: "Review of many studies", rct: "Randomised trial", observational: "Observational research",
+  official: "Official data / law", expert_guidance: "Expert guidance", team_note: "Our data note",
+};
+
+async function loadFunderData() {
+  if (FD.loaded) return;
+  const [countries, summary, evidence, world] = await Promise.all([
+    fetch("/static/data/countries.json").then(r => r.json()),
+    fetch("/static/data/funder_summary.json").then(r => r.json()),
+    fetch("/static/data/evidence_cards.json").then(r => r.json()),
+    fetch("/static/world-110m.json").then(r => r.json()),
+  ]);
+  Object.assign(FD, { countries, summary, evidence, world, loaded: true,
+    byCode: Object.fromEntries(countries.map(c => [c.code, c])) });
+}
+
+function num(x, d = 1) { return x == null ? "–" : Number(x).toLocaleString(undefined, { maximumFractionDigits: d }); }
+
+function countryColor(c, layer) {
+  if (!c) return "#eef0ee";
+  if (layer === "type") return c.type ? TYPE_COLORS[c.type] : "#dfe3de";
+  if (layer === "priority") {
+    if (c.priority_score == null) return "#dfe3de";
+    return d3.interpolateYlOrRd(0.15 + 0.85 * c.priority_score / 100);
+  }
+  if (layer === "pace") return c.pace ? PACE_LABELS[c.pace.status][1] : "#eef0ee";
+  if (layer === "hotspot") return c.hotspot ? HOT_COLORS[c.hotspot] : "#eef0ee";
+}
+
+function legendHtml(layer) {
+  const item = (color, label) => `<span class="row" style="gap:6px;margin-right:14px"><span style="width:14px;height:14px;border-radius:3px;background:${color};display:inline-block"></span><span class="small">${esc(label)}</span></span>`;
+  if (layer === "type") return Object.entries(FD.summary.types).map(([k, v]) => item(TYPE_COLORS[k], `${v.label} (${v.count})`)).join("") + item("#dfe3de", "Not scored: data missing or too old");
+  if (layer === "priority") return item(d3.interpolateYlOrRd(0.2), "Lower priority") + item(d3.interpolateYlOrRd(0.6), "") + item(d3.interpolateYlOrRd(1), "Higher priority") + item("#dfe3de", "Not scored");
+  if (layer === "pace") return Object.values(PACE_LABELS).map(([l, c]) => item(c, l)).join("");
+  return item(HOT_COLORS["high-high"], "Hot spot: high priority, neighbours too") + item(HOT_COLORS["low-low"], "Cold spot") + item(HOT_COLORS["high-low"], "High, neighbours low") + item(HOT_COLORS["not significant"], "No significant pattern / not scored");
+}
+
+function drawMap(el, layer) {
+  el.innerHTML = "";
+  const width = el.clientWidth || 900, height = Math.round(width * 0.5);
+  const geo = topojson.feature(FD.world, FD.world.objects.countries);
+  geo.features = geo.features.filter(f => f.properties.name !== "Antarctica");
+  const proj = d3.geoNaturalEarth1().fitSize([width, height], geo);
+  const path = d3.geoPath(proj);
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${width} ${height}`).attr("width", "100%").attr("role", "img")
+    .attr("aria-label", "World map of education priorities");
+  const tip = d3.select(el).append("div").attr("class", "maptip hidden");
+  svg.append("g").selectAll("path").data(geo.features).join("path")
+    .attr("d", path).attr("fill", f => countryColor(FD.byCode[f.properties.iso3], layer))
+    .attr("stroke", "#fff").attr("stroke-width", 0.5)
+    .style("cursor", f => FD.byCode[f.properties.iso3] ? "pointer" : "default")
+    .on("mousemove", (ev, f) => {
+      const c = FD.byCode[f.properties.iso3];
+      const [x, y] = d3.pointer(ev, el);
+      tip.classed("hidden", false).style("left", (x + 12) + "px").style("top", (y + 12) + "px")
+        .html(`<b>${esc(c?.name || f.properties.name)}</b><br>${tipLine(c, layer)}`);
+    })
+    .on("mouseleave", () => tip.classed("hidden", true))
+    .on("click", (ev, f) => { if (FD.byCode[f.properties.iso3]) go("brief", f.properties.iso3); });
+}
+
+function tipLine(c, layer) {
+  if (!c) return "No data";
+  if (layer === "type") return c.type_label ? esc(c.type_label) : "Not scored";
+  if (layer === "priority") return c.priority_score != null ? `Priority ${c.priority_score} (rank ${c.priority_rank} of ${FD.summary.counts.complete})` : "Not scored";
+  if (layer === "pace") return c.pace ? esc(PACE_LABELS[c.pace.status][0]) : "No enrolment trend";
+  return c.hotspot ? esc(c.hotspot) : "Not scored";
+}
+
+async function viewFunders(layer = "type") {
+  const token = routeToken;
+  navFor("funders");
+  $app.innerHTML = `<div class="card"><p>Loading country data…</p></div>`;
+  await loadFunderData();
+  if (token !== routeToken) return;
+  const s = FD.summary, p = s.pace, cl = s.clustering.priority_score;
+  const t = s.types;
+  const offPace = p.too_slow + p.going_backwards;
+  const top = FD.countries.filter(c => c.priority_rank != null).sort((a, b) => a.priority_rank - b.priority_rank).slice(0, 20);
+  $app.innerHTML = `
+    <h1>Where should education funding go first?</h1>
+    <p class="muted">For funders and programme officers. Click any country for a one-page brief with a recommended package, the evidence behind it, and where the data falls short.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="v">${s.counts.complete}</div><div class="l">countries with complete, recent data (of ${s.counts.countries_listed})</div></div>
+      <div class="kpi"><div class="v" style="color:var(--be)">${t.leave_and_low_learning.count}</div><div class="l">where children leave <i>and</i> learn little</div></div>
+      <div class="kpi"><div class="v" style="color:var(--ae)">${offPace} of ${p.assessed}</div><div class="l">too slow or going backwards for universal secondary by 2030</div></div>
+      <div class="kpi"><div class="v">${cl.clustered ? "Yes" : "No"}</div><div class="l">do the worst-off countries cluster? (Moran's I ${cl.I}, p ${cl.p_value < 0.001 ? "< 0.001" : "= " + cl.p_value})</div></div>
+    </div>
+    <div class="card">
+      <div class="row spread"><h2 style="margin:0">Map</h2>
+        <div class="chips" id="layers">${[["type", "Problem type"], ["priority", "Priority score"], ["pace", "Pace to 2030"], ["hotspot", "Hot spots"]].map(([k, l]) => `<button class="chip ${k === layer ? "on" : ""}" data-l="${k}">${l}</button>`).join("")}</div></div>
+      <div class="row" style="margin-top:10px">
+        <input id="csearch" list="clist" placeholder="Find a country…" style="max-width:280px"><datalist id="clist">${FD.countries.map(c => `<option value="${esc(c.name)}">`).join("")}</datalist>
+      </div>
+      <div id="map" class="mapbox"></div>
+      <div class="row" style="flex-wrap:wrap;margin-top:8px">${legendHtml(layer)}</div>
+    </div>
+
+    <div class="card"><h2 style="margin-top:0">Finding 1: the problems come together</h2>
+      <p>In the data, <b>${t.low_learning.count} countries</b> have low learning without children also leaving before secondary. Where learning is low, children leave too, so packages need to address both access and learning together.</p>
+      <details><summary class="muted small">How robust is this? Thresholds and cross-check</summary>
+        <p class="small">Types use two simple tests: enrolment drop-off of at least ${s.thresholds.dropoff_high} points between primary and secondary, and fewer than ${s.thresholds.lays_low} learning-adjusted years. Across nine threshold combinations, "stay but learn little" never exceeds ${Math.max(...s.type_sensitivity.map(x => x.low_learning))} countries. An unsupervised k-means grouping of the same two measures agrees with these types (adjusted Rand index ${s.kmeans_check.adjusted_rand_index}).</p>
+        <div class="table-wrap"><table class="small"><tr><th>Drop-off ≥</th><th>Learning <</th><th>Leave + learn little</th><th>Leave</th><th>Stay, learn little</th><th>Smaller gaps</th></tr>
+        ${s.type_sensitivity.map(x => `<tr><td>${x.dropoff_threshold}</td><td>${x.lays_threshold}</td><td>${x.leave_and_low_learning}</td><td>${x.leave}</td><td>${x.low_learning}</td><td>${x.smaller_gaps}</td></tr>`).join("")}</table></div>
+      </details></div>
+
+    <div class="card"><h2 style="margin-top:0">Finding 2: almost everyone is too slow for 2030</h2>
+      <p>Of ${p.assessed} countries with a recent trend in secondary enrolment, only <b>${p.on_pace}</b> are moving fast enough to reach 100% by 2030. <b>${p.too_slow}</b> are too slow and <b>${p.going_backwards}</b> are going backwards. ${p.data_too_old} more, including Kenya, have no enrolment data since 2015.</p>
+      <canvas id="paceChart" height="90"></canvas></div>
+
+    <div class="card"><h2 style="margin-top:0">Finding 3: the worst-off countries sit next to each other</h2>
+      <p>Neighbouring countries have strikingly similar priority scores: Moran's I = <b>${cl.I}</b> across ${cl.countries} countries with land neighbours (about ${cl.expected_if_random} if there were no pattern; p ${cl.p_value < 0.001 ? "< 0.001" : "= " + cl.p_value}, permutation test).
+        The same holds for learning-adjusted years (I = ${s.clustering.lays.I}) and enrolment drop-off (I = ${s.clustering.dropoff.I}).
+        Significant hot spots: ${s.hotspots.map(c => `<a href="#" data-c="${c}">${esc(FD.byCode[c]?.name || c)}</a>`).join(", ")}. Regional programmes can share materials, teacher training and evidence across borders.</p></div>
+
+    <div class="card"><h2 style="margin-top:0">Priority ranking</h2>
+      <p class="muted small">Score = average of three scaled measures: enrolment drop-off, learning gap and adults with no schooling. To test the equal weights, countries were re-ranked under ${s.priority.weights.includes("2,000") ? "2,000" : "many"} random weightings. <span class="pill EE">Robust</span> means ${esc(s.priority.robust_rule)}.</p>
+      <div class="table-wrap"><table><tr><th>#</th><th>Country</th><th>Problem type</th><th>Score</th><th>Rank range</th><th></th></tr>
+      ${top.map(c => `<tr class="click" data-c="${c.code}"><td>${c.priority_rank}</td><td>${esc(c.name)}</td><td><span class="dot" style="background:${TYPE_COLORS[c.type]}"></span> ${esc(c.type_label)}</td>
+        <td>${c.priority_score}</td><td class="small muted">${c.rank_range[0]}–${c.rank_range[1]}</td><td>${s.priority.robust_top.includes(c.code) ? `<span class="pill EE">Robust</span>` : ""}</td></tr>`).join("")}
+      </table></div></div>
+
+    <div class="card"><h3>What this data cannot tell you</h3><ul class="limits">${s.caveats.map(c => `<li>${esc(c)}</li>`).join("")}<li>${esc(FD.evidence.cards.find(x => x.id === "D01").finding)}</li></ul></div>`;
+
+  drawMap(document.getElementById("map"), layer);
+  $app.querySelectorAll("#layers .chip").forEach(b => b.onclick = () => viewFunders(b.dataset.l));
+  $app.querySelectorAll("[data-c]").forEach(el => el.onclick = (ev) => { ev.preventDefault(); go("brief", el.dataset.c); });
+  document.getElementById("csearch").onchange = (ev) => {
+    const c = FD.countries.find(x => x.name.toLowerCase() === ev.target.value.trim().toLowerCase());
+    if (c) go("brief", c.code); else toast("Country not found");
+  };
+  const keys = ["on_pace", "too_slow", "going_backwards", "near_universal", "data_too_old", "too_little_data"];
+  charts.push(new Chart(document.getElementById("paceChart"), {
+    type: "bar",
+    data: { labels: ["Countries"], datasets: keys.map(k => ({ label: PACE_LABELS[k][0], data: [p[k]], backgroundColor: PACE_LABELS[k][1] })) },
+    options: { indexAxis: "y", plugins: { legend: { position: "bottom" } }, scales: { x: { stacked: true }, y: { stacked: true, display: false } } },
+  }));
+}
+
+function cardHtml(card) {
+  const src = card.source ? FD.evidence.sources[card.source] : null;
+  return `<div class="evcard ${card.role}">
+    <div class="row spread"><b>${esc(card.title)}</b><span class="pill gray">${esc(STRENGTH[card.strength] || card.strength)}</span></div>
+    <div class="small" style="margin-top:4px">${esc(card.finding)}</div>
+    <div class="muted small" style="margin-top:4px">[${card.id}] ${src ? (src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.title)}</a>` : esc(src.title)) : "Edu-Bora team note"}
+      ${card.verify ? ` · <span class="pill warn">source to verify</span>` : ""}</div></div>`;
+}
+
+function packageFor(c) {
+  const cards = FD.evidence.cards;
+  const type = c.type;  // unscored countries get the general package across all types
+  const fits = (x) => type ? x.applies_to.includes(type) : !x.applies_to.includes("girls_gap") && !x.applies_to.includes("all") && !x.applies_to.some(a => /^[A-Z]{3}$/.test(a));
+  const pick = (pkg) => cards.filter(x => x.package === pkg && fits(x));
+  const girls = (c.out_of_school_girls_share != null && c.out_of_school_girls_share > 0.5) || (c.secondary_gpi != null && c.secondary_gpi < 0.97);
+  const access = pick("access").filter(x => x.role === "recommend");
+  if (girls) access.push(cards.find(x => x.id === "E13"));
+  return {
+    learning: pick("learning"), access,
+    caution: cards.filter(x => x.role === "caution" && fits(x)),
+    context: cards.filter(x => x.package === "context" && fits(x)),
+    deaf: cards.filter(x => x.package === "deaf" && (x.applies_to.includes("all") || x.applies_to.includes(c.code))),
+    girls,
+  };
+}
+
+function headline(c) {
+  if (!c.complete) return "Not scored: the data is missing or too old to compare fairly. The general evidence and deaf-learner steps below still apply.";
+  const lead = {
+    leave_and_low_learning: "Children leave before secondary and those in school learn little. Fund access and learning together.",
+    leave: "Many children leave before secondary, but learning is comparatively stronger. Lead with access to secondary.",
+    low_learning: "Children stay in school but learn little. Lead with teaching quality.",
+    smaller_gaps: "Gaps are smaller than elsewhere. Focus on teaching quality and the learners still left out.",
+  }[c.type];
+  return lead;
+}
+
+async function viewBrief(code) {
+  const token = routeToken;
+  navFor("funders");
+  await loadFunderData();
+  if (token !== routeToken) return;
+  const c = FD.byCode[code];
+  if (!c) { $app.innerHTML = `<div class="card">Unknown country.</div>`; return; }
+  const s = FD.summary, pk = packageFor(c), pace = c.pace;
+  const robust = s.priority.robust_top.includes(c.code);
+  const paceText = !pace ? "No secondary enrolment trend in the data." :
+    pace.status === "data_too_old" ? `Latest secondary enrolment is from ${pace.latest_year} (${pace.latest}%): too old to judge the pace today.` :
+    pace.status === "too_little_data" ? `Only ${pace.points} data point(s) between ${pace.first_year} and ${pace.latest_year}: too few for a reliable trend.` :
+    pace.status === "near_universal" ? `Secondary enrolment is already ${pace.latest}% (${pace.latest_year}).` :
+    `Secondary enrolment is ${pace.latest}% (${pace.latest_year}). It has changed by ${pace.slope > 0 ? "+" : ""}${pace.slope} points a year; reaching 100% by 2030 needs +${pace.needed} a year.` +
+      (pace.status === "on_pace" ? " On pace." : pace.reach_year && pace.reach_year <= 2150 ? ` At today's pace: around ${pace.reach_year}.` : pace.status === "going_backwards" ? " It is going backwards." : " At today's pace: not this century.");
+  $app.innerHTML = `
+    <div class="row noprint"><button class="btn secondary" onclick="go('funders')">← Map</button><button class="btn secondary" onclick="window.print()">Print / save as PDF</button></div>
+    <div class="card brief" style="margin-top:12px">
+      <div class="row spread"><div><div class="muted small">Edu-Bora country brief</div><h1 style="margin:2px 0">${esc(c.name)}</h1></div>
+        ${c.type ? `<span class="pill" style="background:${TYPE_COLORS[c.type]};color:#fff">${esc(c.type_label)}</span>` : `<span class="pill gray">Not scored</span>`}</div>
+      <p style="font-size:17px;margin:10px 0">${esc(headline(c))}</p>
+      ${c.data_notes.length ? `<p class="notice small">${c.data_notes.map(esc).join(" ")}</p>` : ""}
+      <div class="kpis" style="margin-top:10px">
+        ${tile("Primary enrolment", c.primary_enrolment, "%", c.primary_year)}
+        ${tile("Secondary enrolment", c.secondary_enrolment, "%", c.secondary_year)}
+        ${tile("Drop-off", c.dropoff, " pts", c.secondary_year)}
+        ${tile("Learning-adjusted years", c.lays, " yrs", c.lays_year)}
+        ${tile("Adults with no schooling", c.no_schooling_pct, "%", c.no_schooling_pct != null ? 2020 : null)}
+        ${tile("Out of school", c.out_of_school, "", c.out_of_school_year)}
+      </div>
+      ${c.priority_score != null ? `<p>Priority score <b>${c.priority_score}</b>, rank <b>${c.priority_rank}</b> of ${s.counts.complete} (range ${c.rank_range[0]}–${c.rank_range[1]} under different weightings) ${robust ? `<span class="pill EE">Robust top ${s.priority.top_n}</span>` : ""}
+        ${c.hotspot === "high-high" ? ` <span class="pill BE">Regional hot spot</span>` : ""}</p>` : ""}
+    </div>
+    <div class="card"><h2 style="margin-top:0">Pace to 2030</h2><p>${esc(paceText)}</p>${pace && pace.series.length > 1 ? `<canvas id="bpace" height="110"></canvas>` : ""}
+      <p class="muted small">Measures secondary net enrolment, not completion: the datasets do not include completion rates.</p></div>
+    <div class="card"><h2 style="margin-top:0">Recommended package</h2>
+      ${c.type ? "" : `<p class="notice small">General package: not tailored to ${esc(c.name)} because its data is missing or too old. Check local data before choosing.</p>`}
+      <h3>1 · Learning</h3>${pk.learning.map(cardHtml).join("")}
+      <h3 style="margin-top:14px">2 · Access to secondary</h3>${pk.access.length ? pk.access.map(cardHtml).join("") : `<p class="muted small">Access is less pressing here than teaching quality.</p>`}
+      ${pk.girls ? `<p class="small notice">Girls: ${c.out_of_school_girls_share != null ? `${Math.round(c.out_of_school_girls_share * 100)}% of out-of-school children are girls (${c.out_of_school_year})` : ""}${c.secondary_gpi != null ? `${c.out_of_school_girls_share != null ? "; " : ""}secondary gender parity ${c.secondary_gpi}` : ""}.</p>` : ""}
+      <h3 style="margin-top:14px">3 · Avoid or use with care</h3>${pk.caution.map(cardHtml).join("")}
+    </div>
+    <div class="card"><h2 style="margin-top:0">Deaf learners</h2>
+      <p class="small">The datasets do not show deaf children at all, so this section applies the best available evidence to every country.</p>
+      ${pk.deaf.map(cardHtml).join("")}</div>
+    <div class="card"><h3>Context and caveats</h3>${pk.context.map(cardHtml).join("")}<ul class="limits">${s.caveats.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  if (pace && pace.series.length > 1) {
+    const last = pace.series[pace.series.length - 1];
+    const sets = [{ label: "Secondary net enrolment (%)", data: pace.series.map(([x, y]) => ({ x, y })), borderColor: "#0f6e4e" }];
+    if (pace.status !== "data_too_old" && pace.status !== "near_universal")
+      sets.push({ label: "Needed path to 100% by 2030", data: [{ x: last[0], y: last[1] }, { x: 2030, y: 100 }], borderColor: "#b83b3b", borderDash: [6, 4], pointRadius: 0 });
+    charts.push(new Chart(document.getElementById("bpace"), {
+      type: "line", data: { datasets: sets },
+      options: { animation: false, scales: { x: { type: "linear", min: 2000, max: 2030, ticks: { stepSize: 5, callback: v => String(v) } }, y: { min: 0, max: 100 } } },
+    }));
+  }
+}
+
+function tile(label, v, unit, year) {
+  return `<div class="kpi"><div class="v" style="font-size:22px">${v == null ? "–" : num(v, unit === "" ? 0 : 1) + unit}</div><div class="l">${esc(label)}${year ? ` · ${year}` : ""}</div></div>`;
+}
+
+function navFor(active) {
+  const items = session ? (session.role === "teacher" ? [["home", "Class"], ["library", "Resource library"]] : [["home", "My learning"]]) : [];
+  setNav([...items, ["funders", "Funder view"], ["analytics", "Education data"]], active);
+  if (!session) $nav.insertAdjacentHTML("beforeend", `<button onclick="viewLogin()">Sign in</button>`);
+}

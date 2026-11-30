@@ -1,0 +1,190 @@
+{
+  "generated_by": "data-science/src/funder_models.py",
+  "thresholds": {
+    "dropoff_high": 15.0,
+    "lays_low": 7.0,
+    "recent_from": 2015,
+    "target": "100% secondary net enrolment by 2030",
+    "trend": "linear trend since 2000, at least 3 points over 8+ years"
+  },
+  "types": {
+    "leave_and_low_learning": {
+      "label": "Children leave and learn little",
+      "count": 29
+    },
+    "leave": {
+      "label": "Children leave secondary",
+      "count": 4
+    },
+    "low_learning": {
+      "label": "Children stay but learn little",
+      "count": 0
+    },
+    "smaller_gaps": {
+      "label": "Smaller gaps",
+      "count": 46
+    }
+  },
+  "type_sensitivity": [
+    {
+      "dropoff_threshold": 10,
+      "lays_threshold": 6.0,
+      "leave_and_low_learning": 20,
+      "leave": 18,
+      "low_learning": 0,
+      "smaller_gaps": 41
+    },
+    {
+      "dropoff_threshold": 10,
+      "lays_threshold": 7.0,
+      "leave_and_low_learning": 29,
+      "leave": 9,
+      "low_learning": 0,
+      "smaller_gaps": 41
+    },
+    {
+      "dropoff_threshold": 10,
+      "lays_threshold": 8.0,
+      "leave_and_low_learning": 34,
+      "leave": 4,
+      "low_learning": 3,
+      "smaller_gaps": 38
+    },
+    {
+      "dropoff_threshold": 15,
+      "lays_threshold": 6.0,
+      "leave_and_low_learning": 20,
+      "leave": 13,
+      "low_learning": 0,
+      "smaller_gaps": 46
+    },
+    {
+      "dropoff_threshold": 15,
+      "lays_threshold": 7.0,
+      "leave_and_low_learning": 29,
+      "leave": 4,
+      "low_learning": 0,
+      "smaller_gaps": 46
+    },
+    {
+      "dropoff_threshold": 15,
+      "lays_threshold": 8.0,
+      "leave_and_low_learning": 32,
+      "leave": 1,
+      "low_learning": 5,
+      "smaller_gaps": 41
+    },
+    {
+      "dropoff_threshold": 20,
+      "lays_threshold": 6.0,
+      "leave_and_low_learning": 19,
+      "leave": 9,
+      "low_learning": 1,
+      "smaller_gaps": 50
+    },
+    {
+      "dropoff_threshold": 20,
+      "lays_threshold": 7.0,
+      "leave_and_low_learning": 27,
+      "leave": 1,
+      "low_learning": 2,
+      "smaller_gaps": 49
+    },
+    {
+      "dropoff_threshold": 20,
+      "lays_threshold": 8.0,
+      "leave_and_low_learning": 28,
+      "leave": 0,
+      "low_learning": 9,
+      "smaller_gaps": 42
+    }
+  ],
+  "kmeans_check": {
+    "k": 3,
+    "adjusted_rand_index": 0.54,
+    "note": "Agreement between the simple rule-based types and an unsupervised k-means grouping of the same two measures (1 = identical, 0 = chance)."
+  },
+  "priority": {
+    "components": [
+      "enrolment drop-off",
+      "learning gap (LAYS below best)",
+      "share of adults with no schooling"
+    ],
+    "weights": "equal (1/3 each); robustness re-ranks under 2,000 random weightings",
+    "top_n": 15,
+    "robust_top": [
+      "MOZ",
+      "NER",
+      "TCD",
+      "MLI",
+      "LBR",
+      "BFA",
+      "SLE",
+      "BDI",
+      "ETH",
+      "SEN",
+      "CIV",
+      "RWA"
+    ],
+    "robust_rule": "in the top 15 under at least 80% of random weightings"
+  },
+  "pace": {
+    "assessed": 101,
+    "on_pace": 16,
+    "too_slow": 70,
+    "going_backwards": 15,
+    "near_universal": 19,
+    "too_little_data": 27,
+    "data_too_old": 33
+  },
+  "clustering": {
+    "priority_score": {
+      "I": 0.9,
+      "p_value": 0.0001,
+      "countries": 59,
+      "expected_if_random": -0.017,
+      "label": "Priority score (79 countries with complete data)",
+      "clustered": true
+    },
+    "lays": {
+      "I": 0.782,
+      "p_value": 0.0001,
+      "countries": 138,
+      "expected_if_random": -0.007,
+      "label": "Learning-adjusted years of school",
+      "clustered": true
+    },
+    "dropoff": {
+      "I": 0.763,
+      "p_value": 0.0001,
+      "countries": 59,
+      "expected_if_random": -0.017,
+      "label": "Enrolment drop-off, primary to secondary",
+      "clustered": true
+    }
+  },
+  "hotspots": [
+    "BFA",
+    "CIV",
+    "CMR",
+    "GHA",
+    "LBR",
+    "MLI",
+    "NER",
+    "RWA",
+    "SWZ",
+    "TCD",
+    "TZA",
+    "ZAF"
+  ],
+  "counts": {
+    "countries_listed": 209,
+    "complete": 79
+  },
+  "caveats": [
+    "Enrolment drop-off compares primary and secondary net enrolment rates in the latest year since 2015. It is not a transition or completion rate: the datasets do not include those.",
+    "The 2030 target here is 100% secondary net enrolment; SDG 4.1 is about completion, which the data cannot measure.",
+    "No population or spending data: results say where to look first, not how many children or dollars are involved.",
+    "Countries without complete recent data are shown but not scored."
+  ]
+}

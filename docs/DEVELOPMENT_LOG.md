@@ -36,3 +36,49 @@
 - `CLAUDE.md` added because both team members may use AI assistants; it points every session at HANDOVER first.
 - `*.pdf` gitignored so KICD source PDFs are never committed by accident.
 - `frontend/` and `data-science/src` not created yet, to avoid empty placeholder files.
+
+## 2026-11-30 — MVP build (deadline 01:00 EAT, 1 Dec)
+**Changes**
+- `data-science/src/pipeline.py`: cleaning plus three analyses → `datasets/processed/`, `outputs/analytics.json`.
+- `backend/app/`: config, SQLite db, auth, learning loop (`learning.py`), API (`main.py`), seed with demo and simulated students.
+- `backend/app/ai/`: providers (Gemini, Claude, OpenAI-compatible, mock), prompts, validator, reuse-first generator, 78-item question bank.
+- `backend/static/`: single-page frontend (student, teacher, analytics), Chart.js bundled.
+- `curriculum/.../content-policy.json`: added exclusion and safety keyword lists used by the validator.
+- `tests/test_api.py` (15 tests), `render.yaml`, `.env.example`, and docs for datasets, AI and API.
+
+**Decisions and reasons (architecture change from the plan)**
+- **Dropped Next.js and PostgreSQL for one FastAPI app plus SQLite plus a plain-JS frontend.** With about 13 hours left, one process with no build step and no database server has the fewest failure points and deploys as one free Render service. Swapping in PostgreSQL later means replacing `db.py`.
+- **One AI call returns a whole lesson pack**, to keep requests within free-tier rate limits.
+- **Reuse key is interest|level|language per sub-strand.** It is coarse enough to give real reuse, but still personalised.
+- **Students see drafts for normal topics (labelled "awaiting teacher review")** so the loop works live. Restricted topics show nothing until approved.
+- **Simulated students only have quiz history, never resource events**, so the SDG 12 reuse figures always reflect real use.
+- **Mastery bands reuse the CBC rubric terms** so teachers read them without training.
+
+## 2026-11-30 — Funder view (dashboards first, backend later)
+**Changes**
+- `data-science/src/funder_models.py`: country table, problem types, k-means cross-check, pace to 2030, Moran's I/LISA, priority score with weight robustness → `outputs/countries.json`, `outputs/funder_summary.json` (copied to `backend/static/data/`).
+- `data-science/src/map/`: builds ISO3-tagged world shapes and land-border adjacency (Natural Earth via world-atlas).
+- `evidence/evidence_cards.json`: 20 cited evidence cards (Smart Buys 2023, Kenya textbooks trial, Ghana scholarships trial, UN SDG 2026, BU deaf research, Kenya Constitution).
+- `backend/static/funder.js` and routing in `app.js`: public map, findings, ranking and printable country briefs; d3 and topojson-client bundled.
+- `tests/test_funder.py`: 9 data consistency and honesty tests.
+- `docs/FUNDER_TOOL.md`: methods, limits and backend spec.
+
+**Decisions and reasons**
+- Dashboards read static JSON, so they need no backend and can't break if the API is down. The RAG/LLM features are layered on top later.
+- Rule-based types (not clustering) so funders can follow the logic. k-means is reported as a cross-check only.
+- The planned "stay but learn little" type is kept and shown with its count of 0. It is a finding, not hidden.
+- The earlier "94 of 114 too slow" figure counted stale data. With data from 2015 onwards only, it is 85 of 101 (70 too slow, 15 backwards), and Kenya is "data too old".
+- Clustering is claimed only because the permutation test supports it (p < 0.001).
+- Deaf-teacher evidence is labelled expert guidance, not proven.
+
+## 2026-11-30 16:40 — Integrated with partner's work (PR #1)
+**Changes**
+- Replayed the MVP and funder-view commits on top of the partner's merged branch (no code conflicts; doc conflicts resolved by merging both sides).
+- `DEPLOY_RENDER.md` and `render.yaml`: environment names now match `config.py` (`OPENAI_COMPAT_*`), OpenRouter as the provider; no Postgres needed (SQLite).
+- Country brief notes when out-of-school data is old (Kenya: 2009), as the review asked.
+- `FUNDER_TOOL.md`: "Headline figures" table answering the review's "out of which table?".
+- HANDOVER: response to each review point and the deck/script lines the data now contradicts.
+
+**Decisions and reasons**
+- Did not edit the partner's deck or script; listed the needed changes instead, since the partner owns them.
+- "94 of 114" is retired: it counted pre-2015 data. The reproducible figure is 85 of 101.

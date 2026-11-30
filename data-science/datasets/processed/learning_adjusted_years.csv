@@ -1,0 +1,638 @@
+entity,code,year,lays,is_country
+Afghanistan,AFG,2017,4.87,True
+Afghanistan,AFG,2018,4.9497876,True
+Afghanistan,AFG,2020,5.0528383,True
+Africa,,2017,4.931378,False
+Africa,,2018,5.1239038,False
+Africa,,2020,5.12062,False
+Albania,ALB,2010,7.3824778,True
+Albania,ALB,2017,8.92,True
+Albania,ALB,2018,8.851396,True
+Albania,ALB,2020,8.953018,True
+Algeria,DZA,2010,7.2022004,True
+Algeria,DZA,2017,6.84,True
+Algeria,DZA,2018,7.0480285,True
+Algeria,DZA,2020,7.0915527,True
+Angola,AGO,2017,4.11,True
+Angola,AGO,2018,4.2349777,True
+Angola,AGO,2020,4.2349777,True
+Antigua and Barbuda,ATG,2018,8.093484,True
+Antigua and Barbuda,ATG,2020,8.444422,True
+Argentina,ARG,2010,8.238216,True
+Argentina,ARG,2017,8.87,True
+Argentina,ARG,2018,8.739134,True
+Argentina,ARG,2020,8.41131,True
+Armenia,ARM,2017,7.86,True
+Armenia,ARM,2018,8.07041,True
+Armenia,ARM,2020,7.994621,True
+Asia,,2017,7.8252707,False
+Asia,,2018,8.02626,False
+Asia,,2020,8.04233,False
+Australia,AUS,2010,11.056325,True
+Australia,AUS,2017,11.55,True
+Australia,AUS,2018,11.40922,True
+Australia,AUS,2020,11.222505,True
+Austria,AUT,2010,10.845024,True
+Austria,AUT,2017,11.67,True
+Austria,AUT,2018,11.275588,True
+Austria,AUT,2020,10.906205,True
+Azerbaijan,AZE,2010,6.878968,True
+Azerbaijan,AZE,2017,8.75,True
+Azerbaijan,AZE,2018,9.373489,True
+Azerbaijan,AZE,2020,8.281513,True
+Bahrain,BHR,2010,8.422845,True
+Bahrain,BHR,2017,9.6,True
+Bahrain,BHR,2018,9.518841,True
+Bahrain,BHR,2020,9.286839,True
+Bangladesh,BGD,2017,6.5,True
+Bangladesh,BGD,2018,5.9978147,True
+Bangladesh,BGD,2020,5.989421,True
+Belarus,BLR,2020,10.784273,True
+Belgium,BEL,2010,11.161227,True
+Belgium,BEL,2017,11.14,True
+Belgium,BEL,2018,11.240353,True
+Belgium,BEL,2020,11.183289,True
+Benin,BEN,2010,4.9740124,True
+Benin,BEN,2017,5.73,True
+Benin,BEN,2018,5.64372,True
+Benin,BEN,2020,5.6664166,True
+Bhutan,BTN,2020,6.3267903,True
+Bosnia and Herzegovina,BIH,2017,8.64,True
+Bosnia and Herzegovina,BIH,2018,8.638537,True
+Bosnia and Herzegovina,BIH,2020,7.801883,True
+Botswana,BWA,2010,5.109524,True
+Botswana,BWA,2017,5.27,True
+Botswana,BWA,2018,5.074523,True
+Botswana,BWA,2020,5.0830455,True
+Brazil,BRA,2010,7.648079,True
+Brazil,BRA,2017,7.63,True
+Brazil,BRA,2018,7.774814,True
+Brazil,BRA,2020,7.8728395,True
+Brunei,BRN,2020,9.218924,True
+Bulgaria,BGR,2010,9.222812,True
+Bulgaria,BGR,2017,10.29,True
+Bulgaria,BGR,2018,9.80042,True
+Bulgaria,BGR,2020,8.687309,True
+Burkina Faso,BFA,2010,3.1555173,True
+Burkina Faso,BFA,2017,4.2,True
+Burkina Faso,BFA,2018,4.3516855,True
+Burkina Faso,BFA,2020,4.5330615,True
+Burundi,BDI,2010,4.3617525,True
+Burundi,BDI,2017,5.08,True
+Burundi,BDI,2018,5.3796825,True
+Burundi,BDI,2020,5.1646743,True
+Cambodia,KHM,2017,6.9,True
+Cambodia,KHM,2018,6.8543167,True
+Cambodia,KHM,2020,6.8439803,True
+Cameroon,CMR,2010,5.451394,True
+Cameroon,CMR,2017,5.5,True
+Cameroon,CMR,2018,5.2889247,True
+Cameroon,CMR,2020,5.2868743,True
+Canada,CAN,2010,11.427462,True
+Canada,CAN,2017,11.74,True
+Canada,CAN,2018,11.784588,True
+Canada,CAN,2020,11.724046,True
+Central African Republic,CAF,2020,2.6961548,True
+Chad,TCD,2010,2.7752626,True
+Chad,TCD,2017,2.64,True
+Chad,TCD,2018,2.872748,True
+Chad,TCD,2020,2.830429,True
+Chile,CHL,2010,9.021066,True
+Chile,CHL,2017,9.57,True
+Chile,CHL,2018,9.688812,True
+Chile,CHL,2020,9.40743,True
+China,CHN,2017,9.67,True
+China,CHN,2018,9.171392,True
+China,CHN,2020,9.270027,True
+Colombia,COL,2010,8.228467,True
+Colombia,COL,2017,8.46,True
+Colombia,COL,2018,8.520751,True
+Colombia,COL,2020,8.622162,True
+Comoros,COM,2017,5.3,True
+Comoros,COM,2018,5.0643597,True
+Comoros,COM,2020,5.12939,True
+Congo,COG,2010,5.595566,True
+Congo,COG,2017,5.22,True
+Congo,COG,2018,5.2851167,True
+Congo,COG,2020,5.2851167,True
+Costa Rica,CRI,2010,8.448671,True
+Costa Rica,CRI,2017,8.58,True
+Costa Rica,CRI,2018,8.500433,True
+Costa Rica,CRI,2020,8.993311,True
+Cote d'Ivoire,CIV,2010,3.0248766,True
+Cote d'Ivoire,CIV,2017,4.21,True
+Cote d'Ivoire,CIV,2018,4.55083,True
+Cote d'Ivoire,CIV,2020,4.811591,True
+Croatia,HRV,2010,10.321753,True
+Croatia,HRV,2017,10.75,True
+Croatia,HRV,2018,10.809689,True
+Croatia,HRV,2020,10.446162,True
+Cyprus,CYP,2010,9.809347,True
+Cyprus,CYP,2017,10.87,True
+Cyprus,CYP,2018,10.91709,True
+Cyprus,CYP,2020,10.91709,True
+Czechia,CZE,2010,10.843941,True
+Czechia,CZE,2017,11.65,True
+Czechia,CZE,2018,11.33578,True
+Czechia,CZE,2020,11.116524,True
+Democratic Republic of Congo,COD,2017,4.67,True
+Democratic Republic of Congo,COD,2018,4.5322757,True
+Democratic Republic of Congo,COD,2020,4.5322757,True
+Denmark,DNK,2010,11.091454,True
+Denmark,DNK,2017,11.42,True
+Denmark,DNK,2018,11.37422,True
+Denmark,DNK,2020,11.098828,True
+Dominica,DMA,2018,8.159858,True
+Dominica,DMA,2020,8.008872,True
+Dominican Republic,DOM,2017,6.33,True
+Dominican Republic,DOM,2018,6.6819587,True
+Dominican Republic,DOM,2020,6.558533,True
+East Timor,TLS,2010,5.5983944,True
+East Timor,TLS,2017,5.86,True
+East Timor,TLS,2018,6.2931814,True
+East Timor,TLS,2020,6.292721,True
+Ecuador,ECU,2010,7.336009,True
+Ecuador,ECU,2017,8.86,True
+Ecuador,ECU,2018,8.754255,True
+Ecuador,ECU,2020,8.69649,True
+Egypt,EGY,2010,6.486408,True
+Egypt,EGY,2017,6.34,True
+Egypt,EGY,2018,6.504568,True
+Egypt,EGY,2020,6.5293627,True
+El Salvador,SLV,2017,6.55,True
+El Salvador,SLV,2018,7.6339335,True
+El Salvador,SLV,2020,7.6372886,True
+Estonia,EST,2010,11.240217,True
+Estonia,EST,2017,11.36,True
+Estonia,EST,2018,11.6930065,True
+Estonia,EST,2020,11.719313,True
+Eswatini,SWZ,2010,4.089244,True
+Eswatini,SWZ,2017,5.74,True
+Eswatini,SWZ,2018,4.5254297,True
+Eswatini,SWZ,2020,4.5254297,True
+Ethiopia,ETH,2017,4.51,True
+Ethiopia,ETH,2018,4.4886994,True
+Ethiopia,ETH,2020,4.3491125,True
+Europe,,2010,10.595933,False
+Europe,,2017,11.227396,False
+Europe,,2018,11.104548,False
+Europe,,2020,10.7801485,False
+European Union (27),,2010,10.847823,False
+European Union (27),,2017,11.171384,False
+European Union (27),,2018,11.0168705,False
+European Union (27),,2020,10.806525,False
+Fiji,FJI,2020,6.951136,True
+Finland,FIN,2010,12.208893,True
+Finland,FIN,2017,12.05,True
+Finland,FIN,2018,12.047586,True
+Finland,FIN,2020,11.738752,True
+France,FRA,2010,11.24583,True
+France,FRA,2017,11.3,True
+France,FRA,2018,11.17285,True
+France,FRA,2020,11.2687235,True
+Gabon,GAB,2017,6.03,True
+Gabon,GAB,2018,6.024927,True
+Gabon,GAB,2020,6.024927,True
+Gambia,GMB,2010,4.263064,True
+Gambia,GMB,2017,4.84,True
+Gambia,GMB,2018,5.003186,True
+Gambia,GMB,2020,5.3754196,True
+Georgia,GEO,2010,7.8855686,True
+Georgia,GEO,2017,8.88,True
+Georgia,GEO,2018,9.153195,True
+Georgia,GEO,2020,8.273992,True
+Germany,DEU,2010,11.262253,True
+Germany,DEU,2017,11.74,True
+Germany,DEU,2018,11.264978,True
+Germany,DEU,2020,11.03309,True
+Ghana,GHA,2017,5.7,True
+Ghana,GHA,2018,5.826932,True
+Ghana,GHA,2020,5.9587283,True
+Greece,GRC,2010,10.464372,True
+Greece,GRC,2017,9.77,True
+Greece,GRC,2018,10.073087,True
+Greece,GRC,2020,9.964251,True
+Grenada,GRD,2018,7.741019,True
+Grenada,GRD,2020,8.273588,True
+Guatemala,GTM,2010,6.0727935,True
+Guatemala,GTM,2017,6.29,True
+Guatemala,GTM,2018,6.2009287,True
+Guatemala,GTM,2020,6.29769,True
+Guinea,GIN,2017,4.54,True
+Guinea,GIN,2018,4.6119046,True
+Guinea,GIN,2020,4.56822,True
+Guyana,GUY,2017,6.69,True
+Guyana,GUY,2018,6.7632494,True
+Guyana,GUY,2020,6.7632494,True
+Haiti,HTI,2017,6.29,True
+Haiti,HTI,2018,6.1498604,True
+Haiti,HTI,2020,6.1498604,True
+High-income countries,,2010,10.798922,False
+High-income countries,,2017,11.209903,False
+High-income countries,,2018,11.049602,False
+High-income countries,,2020,10.811929,False
+Honduras,HND,2017,6.38,True
+Honduras,HND,2018,6.133804,True
+Honduras,HND,2020,6.133804,True
+Hong Kong,HKG,2010,11.556189,True
+Hong Kong,HKG,2017,12.07,True
+Hong Kong,HKG,2018,12.043218,True
+Hong Kong,HKG,2020,11.886783,True
+Hungary,HUN,2010,10.68446,True
+Hungary,HUN,2017,10.74,True
+Hungary,HUN,2018,10.6924305,True
+Hungary,HUN,2020,10.271568,True
+Iceland,ISL,2010,10.965888,True
+Iceland,ISL,2017,10.65,True
+Iceland,ISL,2018,10.705074,True
+Iceland,ISL,2020,10.718311,True
+India,IND,2017,5.78,True
+India,IND,2018,6.9247475,True
+India,IND,2020,7.1021705,True
+Indonesia,IDN,2010,7.230374,True
+Indonesia,IDN,2017,7.93,True
+Indonesia,IDN,2018,7.93458,True
+Indonesia,IDN,2020,7.8277683,True
+Iran,IRN,2010,7.9503584,True
+Iran,IRN,2017,8.07,True
+Iran,IRN,2018,8.192462,True
+Iran,IRN,2020,8.192462,True
+Iraq,IRQ,2017,4.0,True
+Iraq,IRQ,2018,4.004375,True
+Iraq,IRQ,2020,4.0308604,True
+Ireland,IRL,2010,11.299463,True
+Ireland,IRL,2017,11.8,True
+Ireland,IRL,2018,11.959568,True
+Ireland,IRL,2020,11.594797,True
+Israel,ISR,2010,10.416695,True
+Israel,ISR,2017,11.08,True
+Israel,ISR,2018,11.087428,True
+Israel,ISR,2020,10.586509,True
+Italy,ITA,2010,10.928949,True
+Italy,ITA,2017,11.16,True
+Italy,ITA,2018,10.890854,True
+Italy,ITA,2020,10.451879,True
+Jamaica,JAM,2017,7.25,True
+Jamaica,JAM,2018,7.1720037,True
+Jamaica,JAM,2020,7.057986,True
+Japan,JPN,2010,12.002888,True
+Japan,JPN,2017,12.29,True
+Japan,JPN,2018,12.294594,True
+Japan,JPN,2020,11.735149,True
+Jordan,JOR,2010,7.877404,True
+Jordan,JOR,2017,7.61,True
+Jordan,JOR,2018,7.5474086,True
+Jordan,JOR,2020,7.6661263,True
+Kazakhstan,KAZ,2010,8.998002,True
+Kazakhstan,KAZ,2017,11.47,True
+Kazakhstan,KAZ,2018,11.797472,True
+Kazakhstan,KAZ,2020,9.127437,True
+Kenya,KEN,2017,7.79,True
+Kenya,KEN,2018,8.413991,True
+Kenya,KEN,2020,8.469239,True
+Kiribati,KIR,2017,7.09,True
+Kiribati,KIR,2018,6.872484,True
+Kiribati,KIR,2020,7.381945,True
+Kosovo,OWID_KOS,2017,7.7,True
+Kosovo,OWID_KOS,2018,7.9088855,True
+Kosovo,OWID_KOS,2020,7.8708215,True
+Kuwait,KWT,2010,7.7299128,True
+Kuwait,KWT,2017,7.63,True
+Kuwait,KWT,2018,7.432086,True
+Kuwait,KWT,2020,7.382034,True
+Kyrgyzstan,KGZ,2017,8.44,True
+Kyrgyzstan,KGZ,2018,8.637445,True
+Kyrgyzstan,KGZ,2020,8.652101,True
+Laos,LAO,2017,6.39,True
+Laos,LAO,2018,6.309405,True
+Laos,LAO,2020,6.252321,True
+Latvia,LVA,2010,10.714331,True
+Latvia,LVA,2017,11.27,True
+Latvia,LVA,2018,11.557375,True
+Latvia,LVA,2020,10.978801,True
+Lebanon,LBN,2017,6.83,True
+Lebanon,LBN,2018,6.579643,True
+Lebanon,LBN,2020,6.3352394,True
+Lesotho,LSO,2010,5.3775744,True
+Lesotho,LSO,2017,5.5,True
+Lesotho,LSO,2018,6.314051,True
+Lesotho,LSO,2020,6.314051,True
+Liberia,LBR,2017,2.34,True
+Liberia,LBR,2018,2.2065024,True
+Liberia,LBR,2020,2.2065024,True
+Lithuania,LTU,2010,10.953849,True
+Lithuania,LTU,2017,11.17,True
+Lithuania,LTU,2018,11.367647,True
+Lithuania,LTU,2020,10.975232,True
+Low-income countries,,2017,4.3151164,False
+Low-income countries,,2018,4.336187,False
+Low-income countries,,2020,4.3092637,False
+Lower-middle-income countries,,2017,6.2626147,False
+Lower-middle-income countries,,2018,6.8243856,False
+Lower-middle-income countries,,2020,6.882163,False
+Luxembourg,LUX,2010,10.184711,True
+Luxembourg,LUX,2017,9.91,True
+Luxembourg,LUX,2018,9.929836,True
+Luxembourg,LUX,2020,9.795577,True
+Macao,MAC,2010,9.175985,True
+Macao,MAC,2017,11.0,True
+Macao,MAC,2018,11.072586,True
+Macao,MAC,2020,11.573814,True
+Madagascar,MDG,2010,5.1180897,True
+Madagascar,MDG,2017,4.19,True
+Madagascar,MDG,2018,4.713441,True
+Madagascar,MDG,2020,4.713441,True
+Malawi,MWI,2010,5.1356025,True
+Malawi,MWI,2017,5.39,True
+Malawi,MWI,2018,5.5110817,True
+Malawi,MWI,2020,5.5056524,True
+Malaysia,MYS,2010,8.286579,True
+Malaysia,MYS,2017,9.11,True
+Malaysia,MYS,2018,9.335915,True
+Malaysia,MYS,2020,8.889285,True
+Mali,MLI,2017,2.74,True
+Mali,MLI,2018,2.860348,True
+Mali,MLI,2020,2.5783932,True
+Malta,MLT,2010,9.726167,True
+Malta,MLT,2017,10.08,True
+Malta,MLT,2018,10.193724,True
+Malta,MLT,2020,10.193024,True
+Marshall Islands,MHL,2018,5.0962,True
+Marshall Islands,MHL,2020,5.659488,True
+Mauritania,MRT,2017,3.42,True
+Mauritania,MRT,2018,4.025404,True
+Mauritania,MRT,2020,4.2314367,True
+Mauritius,MUS,2010,9.054855,True
+Mauritius,MUS,2017,9.46,True
+Mauritius,MUS,2018,9.447635,True
+Mauritius,MUS,2020,9.405725,True
+Mexico,MEX,2010,8.503864,True
+Mexico,MEX,2017,8.64,True
+Mexico,MEX,2018,8.812746,True
+Mexico,MEX,2020,8.824254,True
+Micronesia (country),FSM,2018,6.2033944,True
+Micronesia (country),FSM,2020,7.186352,True
+Moldova,MDA,2010,7.9066463,True
+Moldova,MDA,2017,8.21,True
+Moldova,MDA,2018,8.250541,True
+Moldova,MDA,2020,8.288821,True
+Mongolia,MNG,2017,9.45,True
+Mongolia,MNG,2018,9.193137,True
+Mongolia,MNG,2020,9.153257,True
+Montenegro,MNE,2010,8.023244,True
+Montenegro,MNE,2017,8.55,True
+Montenegro,MNE,2018,8.71593,True
+Montenegro,MNE,2020,8.9080925,True
+Morocco,MAR,2010,5.7517395,True
+Morocco,MAR,2017,6.23,True
+Morocco,MAR,2018,6.0500154,True
+Morocco,MAR,2020,6.3176813,True
+Mozambique,MOZ,2017,4.39,True
+Mozambique,MOZ,2018,4.318279,True
+Mozambique,MOZ,2020,4.471788,True
+Myanmar,MMR,2017,6.7,True
+Myanmar,MMR,2018,6.673929,True
+Myanmar,MMR,2020,6.787967,True
+Namibia,NAM,2010,5.4058714,True
+Namibia,NAM,2017,5.82,True
+Namibia,NAM,2018,6.134818,True
+Namibia,NAM,2020,6.106065,True
+Nauru,NRU,2020,6.5116167,True
+Nepal,NPL,2017,6.89,True
+Nepal,NPL,2018,7.1095786,True
+Nepal,NPL,2020,7.226661,True
+Netherlands,NLD,2010,11.739408,True
+Netherlands,NLD,2017,11.71,True
+Netherlands,NLD,2018,11.760834,True
+Netherlands,NLD,2020,11.539022,True
+New Zealand,NZL,2010,11.5202,True
+New Zealand,NZL,2017,11.25,True
+New Zealand,NZL,2018,11.333543,True
+New Zealand,NZL,2020,11.390235,True
+Nicaragua,NIC,2017,7.26,True
+Nicaragua,NIC,2018,6.747723,True
+Nicaragua,NIC,2020,6.747723,True
+Niger,NER,2017,2.61,True
+Niger,NER,2018,2.69209,True
+Niger,NER,2020,2.682462,True
+Nigeria,NGA,2017,4.25,True
+Nigeria,NGA,2018,5.0383425,True
+Nigeria,NGA,2020,5.0383425,True
+North America,,2018,9.877383,False
+North America,,2020,9.7428,False
+North Macedonia,MKD,2010,7.052856,True
+North Macedonia,MKD,2017,6.82,True
+North Macedonia,MKD,2018,6.816772,True
+North Macedonia,MKD,2020,7.296405,True
+Norway,NOR,2010,11.301275,True
+Norway,NOR,2017,11.24,True
+Norway,NOR,2018,11.209513,True
+Norway,NOR,2020,11.233873,True
+Oceania,,2018,9.918344,False
+Oceania,,2020,9.761175,False
+Oman,OMN,2010,7.4834166,True
+Oman,OMN,2017,8.9,True
+Oman,OMN,2018,8.733114,True
+Oman,OMN,2020,8.644991,True
+Pakistan,PAK,2017,4.78,True
+Pakistan,PAK,2018,5.0658207,True
+Pakistan,PAK,2020,5.079235,True
+Palau,PLW,2018,8.249453,True
+Palau,PLW,2020,8.692236,True
+Palestine,PSE,2017,7.5,True
+Palestine,PSE,2018,7.88784,True
+Palestine,PSE,2020,8.047291,True
+Panama,PAN,2010,6.9109573,True
+Panama,PAN,2017,7.19,True
+Panama,PAN,2018,6.811759,True
+Panama,PAN,2020,6.4808674,True
+Papua New Guinea,PNG,2017,4.71,True
+Papua New Guinea,PNG,2018,5.9078517,True
+Papua New Guinea,PNG,2020,5.9989457,True
+Paraguay,PRY,2010,6.9451528,True
+Paraguay,PRY,2017,7.1,True
+Paraguay,PRY,2018,6.976486,True
+Paraguay,PRY,2020,6.976486,True
+Peru,PER,2010,7.7179785,True
+Peru,PER,2017,8.28,True
+Peru,PER,2018,8.447705,True
+Peru,PER,2020,8.632247,True
+Philippines,PHL,2017,8.37,True
+Philippines,PHL,2018,8.34696,True
+Philippines,PHL,2020,7.492334,True
+Poland,POL,2010,10.688769,True
+Poland,POL,2017,11.34,True
+Poland,POL,2018,11.517844,True
+Poland,POL,2020,11.374183,True
+Portugal,PRT,2010,11.013366,True
+Portugal,PRT,2017,11.46,True
+Portugal,PRT,2018,11.563686,True
+Portugal,PRT,2020,11.310053,True
+Qatar,QAT,2010,7.963889,True
+Qatar,QAT,2017,8.5,True
+Qatar,QAT,2018,8.734696,True
+Qatar,QAT,2020,8.77822,True
+Romania,ROU,2010,8.935521,True
+Romania,ROU,2017,8.81,True
+Romania,ROU,2018,8.613272,True
+Romania,ROU,2020,8.369189,True
+Russia,RUS,2010,9.808328,True
+Russia,RUS,2017,11.9,True
+Russia,RUS,2018,11.776281,True
+Russia,RUS,2020,10.898087,True
+Rwanda,RWA,2017,3.75,True
+Rwanda,RWA,2018,3.8871112,True
+Rwanda,RWA,2020,3.9257712,True
+Saint Kitts and Nevis,KNA,2018,8.18676,True
+Saint Kitts and Nevis,KNA,2020,8.477751,True
+Saint Lucia,LCA,2018,8.201881,True
+Saint Lucia,LCA,2020,8.4803295,True
+Saint Vincent and the Grenadines,VCT,2018,7.798963,True
+Saint Vincent and the Grenadines,VCT,2020,7.71073,True
+Samoa,WSM,2018,6.6519566,True
+Samoa,WSM,2020,7.2451687,True
+Saudi Arabia,SAU,2010,7.4291887,True
+Saudi Arabia,SAU,2017,8.1,True
+Saudi Arabia,SAU,2018,8.0062895,True
+Saudi Arabia,SAU,2020,7.8881774,True
+Senegal,SEN,2010,4.5150957,True
+Senegal,SEN,2017,4.78,True
+Senegal,SEN,2018,4.8641224,True
+Senegal,SEN,2020,4.838319,True
+Serbia,SRB,2010,9.430452,True
+Serbia,SRB,2017,11.15,True
+Serbia,SRB,2018,11.210345,True
+Serbia,SRB,2020,9.752607,True
+Seychelles,SYC,2010,8.550605,True
+Seychelles,SYC,2017,10.14,True
+Seychelles,SYC,2018,9.674071,True
+Seychelles,SYC,2020,9.700825,True
+Sierra Leone,SLE,2017,4.52,True
+Sierra Leone,SLE,2018,4.6573877,True
+Sierra Leone,SLE,2020,4.8547077,True
+Singapore,SGP,2010,12.450817,True
+Singapore,SGP,2017,12.9,True
+Singapore,SGP,2018,12.937873,True
+Singapore,SGP,2020,12.81329,True
+Slovakia,SVK,2010,10.243245,True
+Slovakia,SVK,2017,10.38,True
+Slovakia,SVK,2018,10.101996,True
+Slovakia,SVK,2020,9.799783,True
+Slovenia,SVN,2010,11.185949,True
+Slovenia,SVN,2017,11.61,True
+Slovenia,SVN,2018,11.61505,True
+Slovenia,SVN,2020,11.370939,True
+Solomon Islands,SLB,2017,5.34,True
+Solomon Islands,SLB,2018,5.015643,True
+Solomon Islands,SLB,2020,4.675106,True
+South Africa,ZAF,2010,6.2357073,True
+South Africa,ZAF,2017,5.11,True
+South Africa,ZAF,2018,5.570013,True
+South Africa,ZAF,2020,5.603404,True
+South America,,2010,7.8458357,False
+South America,,2017,8.0794735,False
+South America,,2018,8.169077,False
+South America,,2020,8.199132,False
+South Korea,KOR,2010,12.246545,True
+South Korea,KOR,2017,12.24,True
+South Korea,KOR,2018,12.247689,True
+South Korea,KOR,2020,11.684028,True
+South Sudan,SSD,2017,2.28,True
+South Sudan,SSD,2018,2.5113463,True
+South Sudan,SSD,2020,2.5113463,True
+Spain,ESP,2010,10.266474,True
+Spain,ESP,2017,10.78,True
+Spain,ESP,2018,10.662965,True
+Spain,ESP,2020,10.514696,True
+Sri Lanka,LKA,2017,8.3,True
+Sri Lanka,LKA,2018,8.374124,True
+Sri Lanka,LKA,2020,8.462184,True
+Sudan,SDN,2017,4.42,True
+Sudan,SDN,2018,4.299639,True
+Sudan,SDN,2020,4.301438,True
+Sweden,SWE,2010,11.119785,True
+Sweden,SWE,2017,11.67,True
+Sweden,SWE,2018,11.709058,True
+Sweden,SWE,2020,11.580874,True
+Switzerland,CHE,2010,11.223486,True
+Switzerland,CHE,2017,11.13,True
+Switzerland,CHE,2018,11.112429,True
+Switzerland,CHE,2020,10.933773,True
+Tajikistan,TJK,2017,7.67,True
+Tajikistan,TJK,2018,7.721502,True
+Tajikistan,TJK,2020,6.785475,True
+Tanzania,TZA,2017,4.82,True
+Tanzania,TZA,2018,4.474151,True
+Tanzania,TZA,2020,4.4849176,True
+Thailand,THA,2010,8.45008,True
+Thailand,THA,2017,8.64,True
+Thailand,THA,2018,8.855771,True
+Thailand,THA,2020,8.68309,True
+Togo,TGO,2010,4.5438156,True
+Togo,TGO,2017,5.57,True
+Togo,TGO,2018,5.709833,True
+Togo,TGO,2020,5.9727387,True
+Tonga,TON,2017,6.55,True
+Tonga,TON,2018,6.845385,True
+Tonga,TON,2020,7.1402106,True
+Trinidad and Tobago,TTO,2010,8.134325,True
+Trinidad and Tobago,TTO,2017,9.13,True
+Trinidad and Tobago,TTO,2018,9.115808,True
+Trinidad and Tobago,TTO,2020,9.115808,True
+Tunisia,TUN,2010,6.803711,True
+Tunisia,TUN,2017,6.27,True
+Tunisia,TUN,2018,6.368259,True
+Tunisia,TUN,2020,6.494052,True
+Turkey,TUR,2010,9.119613,True
+Turkey,TUR,2017,8.9,True
+Turkey,TUR,2018,8.864876,True
+Turkey,TUR,2020,9.227495,True
+Tuvalu,TUV,2017,7.36,True
+Tuvalu,TUV,2018,5.8087997,True
+Tuvalu,TUV,2020,5.9977837,True
+Uganda,UGA,2010,3.9197464,True
+Uganda,UGA,2017,4.45,True
+Uganda,UGA,2018,4.3321576,True
+Uganda,UGA,2020,4.335872,True
+Ukraine,UKR,2010,10.271507,True
+Ukraine,UKR,2017,10.2,True
+Ukraine,UKR,2018,10.121033,True
+Ukraine,UKR,2020,9.874516,True
+United Arab Emirates,ARE,2010,8.794636,True
+United Arab Emirates,ARE,2017,9.49,True
+United Arab Emirates,ARE,2018,9.717064,True
+United Arab Emirates,ARE,2020,9.645997,True
+United Kingdom,GBR,2010,11.32212,True
+United Kingdom,GBR,2017,11.48,True
+United Kingdom,GBR,2018,11.457277,True
+United Kingdom,GBR,2020,11.538006,True
+United States,USA,2010,10.35244,True
+United States,USA,2017,11.14,True
+United States,USA,2018,10.779745,True
+United States,USA,2020,10.55677,True
+Upper-middle-income countries,,2010,8.286774,False
+Upper-middle-income countries,,2017,9.186381,False
+Upper-middle-income countries,,2018,8.931116,False
+Upper-middle-income countries,,2020,8.91147,False
+Uruguay,URY,2010,8.48609,True
+Uruguay,URY,2017,8.38,True
+Uruguay,URY,2018,8.650635,True
+Uruguay,URY,2020,8.551203,True
+Uzbekistan,UZB,2020,9.133364,True
+Vanuatu,VUT,2017,6.06,True
+Vanuatu,VUT,2018,5.37012,True
+Vanuatu,VUT,2020,5.6242585,True
+Vietnam,VNM,2010,10.082015,True
+Vietnam,VNM,2017,10.21,True
+Vietnam,VNM,2018,10.643042,True
+Vietnam,VNM,2020,10.680542,True
+Yemen,YEM,2017,4.13,True
+Yemen,YEM,2018,4.1787615,True
+Yemen,YEM,2020,4.1787615,True
+Zambia,ZMB,2017,5.25,True
+Zambia,ZMB,2018,5.022243,True
+Zambia,ZMB,2020,5.036293,True
+Zimbabwe,ZWE,2010,6.8357744,True
+Zimbabwe,ZWE,2017,6.35,True
+Zimbabwe,ZWE,2018,7.0066104,True
+Zimbabwe,ZWE,2020,7.0066104,True
