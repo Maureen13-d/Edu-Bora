@@ -70,3 +70,15 @@
 - The earlier "94 of 114 too slow" figure counted stale data. With data from 2015 onwards only, it is 85 of 101 (70 too slow, 15 backwards), and Kenya is "data too old".
 - Clustering is claimed only because the permutation test supports it (p < 0.001).
 - Deaf-teacher evidence is labelled expert guidance, not proven.
+
+## 2026-11-30 16:40 — Integrated with partner's work (PR #1)
+**Changes**
+- Replayed the MVP and funder-view commits on top of the partner's merged branch (no code conflicts; doc conflicts resolved by merging both sides).
+- `DEPLOY_RENDER.md` and `render.yaml`: environment names now match `config.py` (`OPENAI_COMPAT_*`), OpenRouter as the provider; no Postgres needed (SQLite).
+- Country brief notes when out-of-school data is old (Kenya: 2009), as the review asked.
+- `FUNDER_TOOL.md`: "Headline figures" table answering the review's "out of which table?".
+- HANDOVER: response to each review point and the deck/script lines the data now contradicts.
+
+**Decisions and reasons**
+- Did not edit the partner's deck or script; listed the needed changes instead, since the partner owns them.
+- "94 of 114" is retired: it counted pre-2015 data. The reproducible figure is 85 of 101.

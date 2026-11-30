@@ -6,6 +6,27 @@ AI adaptive learning platform for a hackathon (SDG 12). Proposition: one curricu
 ## Current phase
 MVP and funder view built and tested (38 tests); hackathon deadline 01:00 EAT on 1 Dec 2026. Remaining work: real AI key test, deployment, demo prep. See docs/IMPLEMENTATION_STATUS.md.
 
+The timed **Final plan** sheet is the plan being executed through the 01:00 submit (partner's point, kept). Owners: Maureen builds and drives the live product; partner owns the review, Render, the pitch and the backup recording; both share the demo script, rehearsals, final test and submit.
+
+Partner deliverables (merged via PR #1, `feature/partner-review-and-pitch`):
+- `docs/PARTNER_REVIEW.md`: review written before the app was pushed. See "Response to the partner review" below.
+- `pitch/index.html`: deck (open in a browser; arrow keys move). `pitch/DEMO_SCRIPT.md`: 3–4 minute path and speaking roles.
+- `docs/DEPLOY_RENDER.md`: Render runbook (variable names now match the code).
+
+## Response to the partner review
+1. Plans disagree → resolved: the Final plan is the plan; this file now says so.
+2. Nothing to deploy → resolved once the MVP and funder-view commits are merged to `main`.
+3. Headlines not reproducible → resolved: `docs/FUNDER_TOOL.md` has a "Headline figures" table with script, table and definition. **"94 of 114" is superseded by 85 of 101**, because it counted pre-2015 data.
+4. Kenya 2009 → the brief now states "Out-of-school figures are from 2009" as well as the 2009 enrolment note.
+5. Grade 8–9 wording → still unverified; say so if asked.
+6. Collaborator access → Maureen to add the partner on GitHub.
+
+**Needs updating in the partner's deck and script (data contradicts them):**
+- "94 of 114" → "85 of 101 (70 too slow, 15 going backwards)".
+- The "Stay, and don't learn" problem: the data finds **0** such countries among 79. The honest line is "where learning is low, children also leave; the problems come together".
+- Clustering *was* tested and confirmed (Moran's I 0.90, p < 0.001), so the hot-spot layer may be shown.
+- The deaf-learner lesson tool (plain language and sign flags) is not built yet. Until it is, the demo shows the deaf-learners section of the brief, not a lesson transformation.
+
 ## Run
 `pip install -r backend/requirements.txt`, then from `backend/`: `python -m app.seed` and `uvicorn app.main:app --reload`. Demo password: demo1234 (amina, brian, teacher).
 
@@ -20,13 +41,18 @@ GitHub: https://github.com/Maureen13-d/Edu-Bora (team of two; work on branches, 
 curriculum/kenya-cbc/integrated-science/   knowledge base (see docs/CURRICULUM_KNOWLEDGE_BASE.md)
 backend/app/curriculum/loader.py           load_kb(), get_kb(), grounding_context()
 data-science/datasets/raw/                 the 4 hackathon CSVs, untouched
-tests/test_curriculum.py                   run: python -m pytest tests/
+backend/app/                               FastAPI app, learning loop, AI providers (see README)
+backend/static/                            web frontend incl. funder view (funder.js)
+data-science/src/                          pipeline.py, funder_models.py, map/
+evidence/evidence_cards.json               evidence library for country briefs
+pitch/                                     partner's deck and demo script
+tests/                                     run: python -m pytest tests/
 CLAUDE.md                                  rules for any AI assistant working on the repo
 ```
 
 ## Open questions for the team
-- Who presents and who drives the live demo.
-- Final LLM provider (Gemini free tier recommended).
+- Confirm 00:30 submit / 01:00 deadline (Final plan).
+- Who speaks: the partner's proposal is in `pitch/DEMO_SCRIPT.md`; confirm before the 21:45 rehearsal.
 
 ## Decisions to preserve
 - Curriculum JSON is the source of truth; KICD data and team annotations stay in separate files.
@@ -37,7 +63,8 @@ CLAUDE.md                                  rules for any AI assistant working on
 
 ## Exact next tasks
 0. Funder view backend: see "Backend to do" in docs/FUNDER_TOOL.md.
-1. Get a Gemini key, set `LLM_PROVIDER=gemini` in `.env`, open one lesson and check that it generates. If the model name is rejected, set `GEMINI_MODEL` to a current model listed in AI Studio.
-2. Deploy on Render (Blueprint from `render.yaml`) and add the key there.
-3. Before the demo: as the teacher, pre-generate and approve the lessons you will show, so a rate limit can't break the demo.
-4. After the hackathon: verify Grade 8–9 outcomes against the KICD PDFs, test Kiswahili output, have a teacher review the question bank, move to PostgreSQL.
+1. Merge the app and funder view into `main` (main is still the initial commit).
+2. LLM is OpenRouter: in `.env` set `LLM_PROVIDER=openai_compatible`, `OPENAI_COMPAT_API_KEY`, `OPENAI_COMPAT_MODEL=google/gemma-4-31b-it:free`. Open one lesson and check that it generates.
+3. Deploy on Render (Blueprint from `render.yaml`, per `docs/DEPLOY_RENDER.md`) and add the key there.
+4. Before the demo: as the teacher, pre-generate and approve the lessons you will show, so a rate limit can't break the demo.
+5. After the hackathon: verify Grade 8–9 outcomes against the KICD PDFs, test Kiswahili output, have a teacher review the question bank, move to PostgreSQL.

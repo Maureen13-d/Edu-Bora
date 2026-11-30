@@ -263,6 +263,8 @@ def main():
                                       ("adult schooling share", row.no_schooling_pct)] if pd.isna(v)]
             if missing:
                 rec["data_notes"].append("Missing: " + ", ".join(missing) + ".")
+        if pd.notna(row.get("out_of_school_year")) and row.out_of_school_year < RECENT_FROM:
+            rec["data_notes"].append(f"Out-of-school figures are from {int(row.out_of_school_year)}: too old to describe today.")
         countries.append(rec)
 
     complete = t[t.complete]

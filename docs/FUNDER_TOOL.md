@@ -23,6 +23,20 @@ A public page (no sign-in) that helps a funder or programme officer decide **whi
 | Priority score | Mean of three min-max scaled measures (drop-off, learning gap, adults with no schooling), scaled 0–100 | Robust top 15 (≥ 80% of 2,000 random weightings): 12 countries |
 | Clustering | Global Moran's I with row-standardised land-border weights and 9,999 permutations; local Moran (LISA) with 999 conditional permutations, p < 0.05 | Priority I = 0.90, learning-adjusted years I = 0.78, drop-off I = 0.76, all p < 0.001; 12 hot spots |
 
+## Headline figures: where each one comes from
+Every figure below is recomputed by `python data-science/src/pipeline.py && python data-science/src/funder_models.py` from the raw CSVs.
+
+| Headline | Value | Table / script | Definition |
+|---|---|---|---|
+| Too slow or going backwards for 2030 | **85 of 101** (70 too slow, 15 backwards; 16 on pace) | `outputs/funder_summary.json` → `pace` | Countries with secondary net enrolment below 95%, latest year 2015 or later, and a trend from ≥ 3 points over ≥ 8 years since 2000. Pace needed = (100 − latest) ÷ (2030 − latest year). Enrolment is a proxy; SDG 4.1 is completion. |
+| ~~94 of 114~~ | superseded | — | The earlier figure also counted countries whose latest data is before 2015 (e.g. Kenya, 2009). Do not use it. |
+| Sub-Saharan Africa out-of-school | **+6.9%** (2000→2019); world −31.5% | `outputs/analytics.json` → `out_of_school` | Total out-of-school children, adolescents and youth (counts, male + female), the World Bank SSA aggregate row in `out_of_school_children.csv`. Counts, not rates. |
+| Learning gap | **6.5 years** (10.81 vs 4.31, 2020) | `outputs/analytics.json` → `learning_adjusted_years` | High-income vs low-income aggregate rows in `learning_adjusted_years.csv`. |
+| Children leave and learn little | **29 of 79** | `funder_summary.json` → `types` | Drop-off ≥ 15 points and learning-adjusted years < 7, for countries with complete recent data. |
+| "Stay but don't learn" | **0 of 79** | `funder_summary.json` → `type_sensitivity` | Never more than 2 across nine threshold combinations: where learning is low, children also leave. |
+| Worst-off countries cluster | **Moran's I 0.90, p < 0.001** | `funder_summary.json` → `clustering` | Priority score, land-border weights, 9,999 permutations. Confirmed, so "hot spots" may be used. |
+| Kenya | **not scored** | `countries.json` → `KEN` | Secondary enrolment and out-of-school series both end in 2009; learning-adjusted years 8.47 (2020) is a separate series. |
+
 ## Honest limits (shown on the page)
 - Drop-off is not a transition or completion rate. Pace measures enrolment, while SDG 4.1 is about completion.
 - No population or spending data, so the tool says where to look first, not how many children or dollars are involved.

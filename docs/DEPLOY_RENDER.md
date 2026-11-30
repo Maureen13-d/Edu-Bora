@@ -1,6 +1,6 @@
 # Deploy to Render
 
-Partner task for 16:30. The account has to be created by a person. There is no app on `main` or on `feature/curriculum-kb` to deploy yet. Do this the moment `feature/mvp` is merged and the README has a real start command. Do not point Render at the knowledge-base branch and hope.
+Partner task for 16:30. The account has to be created by a person. Deploy from `main` once the app and funder view are merged into it (they were added to the repo after this runbook was first written).
 
 ## Account
 
@@ -11,19 +11,20 @@ I did not create this account. It needs your email and a password, and those sho
 
 ## Service
 
-One web service, free instance, built from the default branch once the MVP is on it.
+One web service, free instance, built from `main`.
 
 Environment, set in Render, never in git:
 
 | Name | Value |
 |---|---|
 | `LLM_PROVIDER` | `openai_compatible` |
-| `OPENROUTER_API_KEY` | the key Maureen creates |
-| Model, if the app reads a separate variable | `google/gemma-4-31b-it:free` |
+| `OPENAI_COMPAT_API_KEY` | the OpenRouter key Maureen creates |
+| `OPENAI_COMPAT_BASE_URL` | `https://openrouter.ai/api/v1` |
+| `OPENAI_COMPAT_MODEL` | `google/gemma-4-31b-it:free` |
 
-Match the names to whatever `feature/mvp` actually reads. If the README and the Render form disagree, trust the code and fix the README in the same hour.
+These are the names `backend/app/config.py` reads (checked against the code). `render.yaml` at the repo root already declares them, so **New → Blueprint** creates the service with these fields; paste the key into `OPENAI_COMPAT_API_KEY` only.
 
-If the app also needs a database, create the Render Postgres instance before the web service so the URL exists on the first boot. Do not paste that URL into a pull request.
+No database service is needed: the app uses SQLite, re-created and re-seeded on every start (Render's free disk is temporary). Start command (from `render.yaml`): `cd backend && python -m app.seed && uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
 
 ## After the first green deploy
 

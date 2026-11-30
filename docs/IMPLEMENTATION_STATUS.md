@@ -2,7 +2,7 @@
 
 _Last updated: 2026-11-30 (hackathon day; deadline 01:00 EAT, 1 Dec)_
 
-## Completed (implemented and tested; 29 tests passing; full flow clicked through in a browser)
+## Completed (implemented and tested; 38 tests passing; full flows clicked through in a browser)
 - Curriculum knowledge base: Grades 7–9 Integrated Science, 26 sub-strands, 121 outcomes, plus SDG 12, prerequisite and content-policy annotations.
 - Data pipeline and three analyses with limitations; analytics page with charts.
 - Auth with student and teacher roles (demo accounts).
@@ -12,6 +12,11 @@ _Last updated: 2026-11-30 (hackathon day; deadline 01:00 EAT, 1 Dec)_
 - AI providers: Gemini, Claude, OpenAI-compatible, mock; validator; automatic fallback.
 - Render deployment blueprint.
 - Funder view (public): map with four layers, three findings, priority ranking with robustness, printable country briefs with evidence-card packages and a deaf-learners section. Models: problem types plus k-means check, pace to 2030, Moran's I and LISA, priority score robustness. 9 data tests (38 total).
+
+## Partner deliverables (drafted, merged in PR #1)
+- Review: `docs/PARTNER_REVIEW.md` (written before the app was pushed; answered in HANDOVER).
+- Pitch deck `pitch/index.html` and demo script `pitch/DEMO_SCRIPT.md`: **figures need updating** (see HANDOVER).
+- Render runbook `docs/DEPLOY_RENDER.md`: variable names corrected to match the code. Account not yet created.
 
 ## Not verified
 - Real AI providers have not been called from the build environment (no key, network blocked). The code paths are covered only up to the HTTP call. **Test with a real key before the demo.**
@@ -28,5 +33,6 @@ _Last updated: 2026-11-30 (hackathon day; deadline 01:00 EAT, 1 Dec)_
 - Teacher review of the 78-item question bank.
 
 ## Known issues
+- `main` is still the initial commit until the app is merged.
 - Render free disk is temporary: the database resets (and re-seeds) on each restart.
 - Mock content is template text, not real teaching prose.
