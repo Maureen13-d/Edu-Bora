@@ -6,6 +6,15 @@ AI adaptive learning platform for a hackathon (SDG 12). Proposition: one curricu
 ## Current phase
 Phase 1 (investigation and planning) plus the curriculum knowledge base. No application code yet beyond the curriculum loader.
 
+The timed **Final plan** sheet is the plan we are executing through the 01:00 submit. It replaces the earlier “no ML model” stance: the afternoon includes a country table, problem types, a pace proxy, and a clustering test that we cite only if it confirms a pattern. HANDOVER’s open questions below are answered there. The Checklist sheet still has TBD owners; do not start those rows until the Owner column is filled.
+
+Partner pass on 30 Nov (branch `feature/partner-review-and-pitch`):
+
+- `docs/PARTNER_REVIEW.md` — bugs and confusing points. There is no app to click through.
+- `pitch/index.html` — problem, solution, tech, and close. Open in a browser; arrow keys move.
+- `pitch/DEMO_SCRIPT.md` — 3–4 minute path, plus a proposal for who speaks.
+- `docs/DEPLOY_RENDER.md` — Render steps for 16:30. The account still has to be created by a person. There is no app to deploy until `feature/mvp` exists.
+
 ## Agreed so far
 - Curriculum: Kenya CBC Junior School, Integrated Science, Grades 7–9.
 - Proposed stack: Next.js + FastAPI + PostgreSQL, LLM called only from the backend. Not yet formally confirmed by the team.
@@ -22,9 +31,9 @@ CLAUDE.md                                  rules for any AI assistant working on
 ```
 
 ## Open questions for the team
-- Hackathon deadline.
-- Split of work between the two team members.
-- Which LLM API the team has access to (keys/credits).
+- Hackathon deadline: the Final plan submits at 00:30, with a 30-minute buffer before 01:00. Confirm that is the real deadline.
+- Split of work: Owner column on the Final plan. Maureen builds the model, evidence, map, briefs, and lesson tool. Partner owns the review, Render, the pitch, and the backup recording. Shared: who speaks, the demo script, rehearsals, the final test, and submit.
+- LLM: Final plan says OpenRouter, `LLM_PROVIDER=openai_compatible`, model `google/gemma-4-31b-it:free`. The key is not in the repo. Maureen creates it.
 
 ## Decisions to preserve
 - Curriculum JSON is the source of truth; KICD data and team annotations stay in separate files.

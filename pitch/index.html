@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edu-Bora — pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,650;1,9..144,560&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3efe4;
+    --paper-2: #e7e0d2;
+    --ink: #1c1914;
+    --ink-soft: #4a453c;
+    --green: #0e6b52;
+    --green-deep: #08382c;
+    --clay: #e25c2b;
+    --line: rgba(28, 25, 20, 0.14);
+    --serif: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
+    --sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #12110e; color: var(--ink); }
+  body { font-family: var(--sans); }
+
+  .stage {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  .slide {
+    display: none;
+    position: absolute;
+    inset: 0;
+    padding: 6.2% 7.2% 8%;
+    flex-direction: column;
+    background:
+      radial-gradient(1200px 500px at 110% -10%, rgba(14, 107, 82, 0.08), transparent 55%),
+      var(--paper);
+  }
+  .slide.active { display: flex; }
+  .slide.arrange.active {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    column-gap: 4vw;
+  }
+  .slide.dark {
+    background:
+      radial-gradient(900px 480px at 100% 120%, rgba(226, 92, 43, 0.18), transparent 50%),
+      var(--green-deep);
+    color: #f6f1e6;
+  }
+  .slide.ink {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .kicker {
+    font-size: clamp(12px, 1.35vw, 18px);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .dark .kicker, .ink .kicker { color: #f0b089; }
+
+  h1, h2 {
+    font-family: var(--serif);
+    font-weight: 560;
+    letter-spacing: -0.03em;
+    margin: 0;
+    line-height: 0.96;
+  }
+  h1 { font-size: clamp(64px, 8.4vw, 128px); }
+  h2 { font-size: clamp(40px, 4.7vw, 72px); max-width: 16ch; }
+
+  .lede {
+    margin-top: 1.4rem;
+    max-width: 36ch;
+    font-size: clamp(18px, 2vw, 28px);
+    line-height: 1.35;
+    color: var(--ink-soft);
+  }
+  .dark .lede, .ink .lede { color: rgba(246, 241, 230, 0.78); }
+
+  .stat {
+    font-family: var(--serif);
+    font-weight: 650;
+    font-style: italic;
+    letter-spacing: -0.045em;
+    line-height: 0.82;
+    font-size: clamp(92px, 13vw, 210px);
+    color: var(--clay);
+    margin: 0;
+  }
+  .stat span { font-style: normal; font-weight: 560; }
+
+  .claim {
+    margin-top: 0.6rem;
+    max-width: 22ch;
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.3vw, 48px);
+    line-height: 1.05;
+    font-weight: 560;
+  }
+
+  .foot {
+    margin-top: auto;
+    max-width: 78ch;
+    font-size: clamp(12px, 1.15vw, 16px);
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+  .dark .foot, .ink .foot { color: rgba(246, 241, 230, 0.62); }
+
+  .mark {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .mark i {
+    width: 0.85rem;
+    height: 0.85rem;
+    background: var(--green);
+    display: block;
+    border-radius: 2px;
+  }
+  .dark .mark i, .ink .mark i { background: var(--clay); }
+
+  .grow { flex: 1; }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4vw;
+    flex: 1;
+    align-items: end;
+  }
+  .people, .trio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2vw;
+    margin-top: 2.2rem;
+  }
+  .card {
+    border-top: 1px solid var(--line);
+    padding-top: 0.9rem;
+  }
+  .card b {
+    display: block;
+    font-family: var(--serif);
+    font-size: clamp(22px, 2.1vw, 32px);
+    font-weight: 560;
+    margin-bottom: 0.45rem;
+  }
+  .card p { margin: 0; color: var(--ink-soft); font-size: clamp(14px, 1.25vw, 18px); line-height: 1.4; }
+
+  .stack-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.2rem 3vw;
+    margin-top: 1.6rem;
+    max-width: 52rem;
+  }
+  .stack-list div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--line);
+    padding: 0.72rem 0;
+    font-size: clamp(15px, 1.4vw, 20px);
+  }
+  .stack-list em { font-style: normal; color: var(--ink-soft); }
+
+  .path {
+    margin: 1.4rem 0 0;
+    padding: 0;
+    list-style: none;
+    max-width: 40rem;
+  }
+  .path li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.9rem;
+    align-items: baseline;
+    padding: 0.45rem 0;
+    font-size: clamp(16px, 1.55vw, 22px);
+  }
+  .path li span {
+    font-family: var(--serif);
+    color: var(--green);
+    font-size: 1.15em;
+  }
+
+  .specimen {
+    align-self: end;
+    background: #fffdf8;
+    color: var(--ink);
+    border-radius: 18px;
+    padding: 1.3rem 1.35rem 1.15rem;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+    max-width: 26rem;
+  }
+  .specimen small {
+    display: block;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .specimen strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: clamp(26px, 2.4vw, 36px);
+    font-weight: 560;
+    line-height: 1;
+    margin: 0.55rem 0 0.4rem;
+  }
+  .specimen code {
+    font-family: var(--sans);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+  }
+  .chips { display: flex; gap: 0.4rem; margin-top: 0.9rem; }
+  .chips i {
+    font-style: normal;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.28rem 0.65rem;
+  }
+  .chips i.on { background: var(--green); color: white; border-color: var(--green); }
+  .caption {
+    margin-top: 0.7rem;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .chrome {
+    position: absolute;
+    left: 7.2%;
+    right: 7.2%;
+    bottom: 3.2%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--ink-soft);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .dark .chrome, .ink .chrome { color: rgba(246, 241, 230, 0.55); }
+  .bar {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 4px;
+    background: rgba(28, 25, 20, 0.08);
+    z-index: 3;
+  }
+  .bar b { display: block; height: 100%; background: var(--clay); width: 0; }
+
+  .notes {
+    display: none;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: #1c1914;
+    color: #f3efe4;
+    padding: 1rem 8vw 1.2rem;
+    font-size: 16px;
+    line-height: 1.45;
+    z-index: 5;
+  }
+  body.show-notes .notes { display: block; }
+  .hint {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    color: rgba(243, 239, 228, 0.55);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    z-index: 4;
+  }
+
+  @media print {
+    .hint, .chrome, .bar, .notes { display: none !important; }
+    html, body { background: white; height: auto; }
+    .stage { position: static; width: auto; height: auto; background: white; }
+    .slide, .slide.active {
+      display: flex !important;
+      position: relative;
+      height: 100vh;
+      break-after: page;
+    }
+  }
+</style>
+</head>
+<body>
+<p class="hint">Arrows move · N notes</p>
+<div class="stage" id="stage">
+
+  <section class="slide active" data-notes="Open on the name. Do not read the tagline twice. Then go straight to the three numbers.">
+    <div class="mark"><i></i> Edu-Bora</div>
+    <div class="grow"></div>
+    <p class="kicker">Kenya CBC · Grades 7–9 · Integrated Science</p>
+    <h1>One curriculum.<br>Many ways through it.</h1>
+    <p class="lede">Better learning. The approved lesson, used again, instead of generated again.</p>
+  </section>
+
+  <section class="slide" data-notes="Say the split in one breath. Funder first, learner second. This is the story the rest of the deck has to keep.">
+    <p class="kicker">The story</p>
+    <h2>Funders see where to help. The classroom delivers it.</h2>
+    <div class="split">
+      <p class="lede">A country is not a single gap. A learner is not a generic student. The same official outcome has to survive both of those facts.</p>
+      <p class="lede">We show the kind of problem, and the year on the number. Then we teach the outcome the curriculum already named.</p>
+    </div>
+  </section>
+
+  <section class="slide dark" data-notes="Do not add countries, ranks, or a second statistic. If asked how 114 was chosen, say the country table is the source and enrolment is the proxy, not completion.">
+    <p class="kicker">Pace to 2030</p>
+    <p class="stat">94<span> of 114</span></p>
+    <p class="claim">countries are too slow.</p>
+    <p class="foot">Team headline. Pace uses enrolment as a proxy, not completion. The country table is the source of the count. We do not add a rank on this slide.</p>
+  </section>
+
+  <section class="slide dark" data-notes="Say share, not a headcount. The raw file is counts of children. This percentage is the agreed headline, not a rate I recomputed in the room.">
+    <p class="kicker">Sub-Saharan Africa</p>
+    <p class="stat">+6.9%</p>
+    <p class="claim">The out-of-school share moved the wrong way.</p>
+    <p class="foot">Team headline. Being out of school and being in school without learning are different problems. The next slide is the second one.</p>
+  </section>
+
+  <section class="slide dark" data-notes="Learning-adjusted years, not attendance. Do not compare Kenya to Singapore unless the country table is on screen and you can point at the cells.">
+    <p class="kicker">Learning, not attendance</p>
+    <p class="stat">6.5 <span>years</span></p>
+    <p class="claim">The learning gap.</p>
+    <p class="foot">Team headline from the build plan. Not recomputed on this slide. A full classroom can still be years behind, which is why “stay, and don’t learn” is its own problem.</p>
+  </section>
+
+  <section class="slide" data-notes="Do not say clusters or hot spots unless Moran's I has been run and it agrees. Until then these are the three responses we are designing for, not a test result.">
+    <p class="kicker">Three problems, three responses</p>
+    <h2>The help is not the same.</h2>
+    <div class="trio">
+      <article class="card">
+        <b>Leave</b>
+        <p>Children out of school. A lesson app does not reach them by itself. The brief has to say so.</p>
+      </article>
+      <article class="card">
+        <b>Stay, and don’t learn</b>
+        <p>They are enrolled. The years are not becoming learning. This is the classroom’s job.</p>
+      </article>
+      <article class="card">
+        <b>Both</b>
+        <p>Out of school, and the ones inside are behind. One package will not cover both.</p>
+      </article>
+    </div>
+    <p class="foot">We claim a geographic cluster only if the clustering test confirms it. Until then the map shows the type we assigned, not a hot spot.</p>
+  </section>
+
+  <section class="slide" data-notes="You can defend this one from the raw file. Kenya’s last out-of-school row is 2009. Learning-adjusted years for Kenya continue to 2020. Do not blend them into one fresh figure.">
+    <p class="kicker">Say the year</p>
+    <h2>Kenya’s out-of-school series stops in 2009.</h2>
+    <p class="lede">We will print that on the country brief. A number without a year is not evidence. Later learning-adjusted years exist. They do not update 2009.</p>
+    <p class="foot">Checked in the hackathon file: last Kenya out-of-school row is 2009. Male 837,895. Female 1,086,070. Learning-adjusted years for Kenya in 2020 are 8.47, and that is a different series.</p>
+  </section>
+
+  <section class="slide ink" data-notes="Slow down. This is the product in one sentence. Then the curriculum slide earns it with real ids.">
+    <p class="kicker">Edu-Bora</p>
+    <div class="grow"></div>
+    <h2>Teach the official outcome, in a way this learner can use, and keep the approved lesson.</h2>
+    <p class="lede">The next class should receive the copy. They should not pay to generate it again.</p>
+  </section>
+
+  <section class="slide" data-notes="These counts are in the repo and tested: 26 sub-strands, 121 outcomes. Outcome text for Grade 8 is still being checked against the KICD PDF. Do not pretend a paraphrase is a quotation.">
+    <p class="kicker">What we teach</p>
+    <h2>Grades 7 to 9. One subject. Named outcomes.</h2>
+    <div class="stack-list">
+      <div><span>Sub-strands</span><em>26</em></div>
+      <div><span>Learning outcomes</span><em>121</em></div>
+      <div><span>Demo sub-strand</span><em>IS-G8-3.1 Energy</em></div>
+      <div><span>Outcome on screen</span><em>IS-G8-3.1-b</em></div>
+    </div>
+    <p class="foot">Every generated item has to cite the outcome id it targets. Grade 7 was structured from the full curriculum design. Grade 8 and 9 wording is still being checked against the source PDFs. We say that if we are asked.</p>
+  </section>
+
+  <section class="slide" data-notes="Amina, Brian, and the teacher are the three clicks. Do not invent ages, schools, or scores. Restricted topics stay off this demo.">
+    <p class="kicker">Three people</p>
+    <h2>The outcome stays. The path changes.</h2>
+    <div class="people">
+      <article class="card">
+        <b>Amina</b>
+        <p>Grade 8. She meets renewable and non-renewable through a local energy example. The example changes. Outcome IS-G8-3.1-b does not.</p>
+      </article>
+      <article class="card">
+        <b>Brian</b>
+        <p>He missed the prerequisite. The graph sends him back before the next quiz. We do not paper over the gap with a harder item.</p>
+      </article>
+      <article class="card">
+        <b>The teacher</b>
+        <p>She approves a new explanation before a class depends on it, and she can see the weak topic and who needs support.</p>
+      </article>
+    </div>
+    <p class="foot">Reproduction and STI sub-strands are teacher-approved only. Learners are about 12 to 15. They are not in this demo.</p>
+  </section>
+
+  <section class="slide" data-notes="No reuse percentage. The metric is real only after the app has served lessons. Expert guidance for deaf teachers is not an effect size.">
+    <p class="kicker">SDG 12</p>
+    <h2>Reuse is the point, not a badge.</h2>
+    <div class="split">
+      <div>
+        <p class="lede">Search what a teacher already approved. Use that. Generate only when nothing approved fits the outcome.</p>
+        <p class="lede">Picture cues and plain language flag terms that may need a sign. That support is expert guidance. We do not call it a proven gain.</p>
+      </div>
+      <p class="lede">The number we will report is the share of lessons served from the library. It comes from the running app. It is not on this slide, because we have not measured it yet.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-notes="The model key stays on the server. If the live call fails, switch to the pre-generated lesson without narrating the outage.">
+    <p class="kicker">How it is built</p>
+    <h2>The model never sits in the browser.</h2>
+    <div class="stack-list">
+      <div><span>Classroom</span><em>Next.js</em></div>
+      <div><span>API</span><em>FastAPI</em></div>
+      <div><span>Records</span><em>PostgreSQL</em></div>
+      <div><span>Curriculum</span><em>JSON in the repo</em></div>
+      <div><span>Model</span><em>OpenRouter, called by the server</em></div>
+      <div><span>Today’s model</span><em>google/gemma-4-31b-it:free</em></div>
+    </div>
+    <p class="foot">Keys stay in the host’s environment. The curriculum files are the source of truth, and they are reviewed like code. The demo uses lessons approved ahead of time, so a rate limit cannot end the pitch.</p>
+  </section>
+
+  <section class="slide ink arrange" data-notes="This frame is a specimen of the lesson object, not a screenshot. If the live app is up, skip this slide and show the real screen. If it is not, say specimen out loud.">
+    <div>
+      <p class="kicker">What the demo opens</p>
+      <ol class="path">
+        <li><span>01</span> Map of problem type. No hot spot unless the test agrees.</li>
+        <li><span>02</span> Kenya, with 2009 still written on the brief.</li>
+        <li><span>03</span> Amina’s lesson. One outcome id, visible.</li>
+        <li><span>04</span> Brian, sent back to the prerequisite.</li>
+        <li><span>05</span> Teacher approves it. The library keeps the copy.</li>
+      </ol>
+    </div>
+    <article class="specimen">
+      <small>Specimen · not a screenshot</small>
+      <strong>Renewable or not.</strong>
+      <code>IS-G8-3.1-b · classify energy sources</code>
+      <div class="chips"><i class="on">Sun, wind, water</i><i>Coal, once</i></div>
+      <p class="caption">The live screen replaces this card. The id stays.</p>
+    </article>
+  </section>
+
+  <section class="slide" data-notes="Stop. Do not list features. Do not thank the model. If there is time for one question, take the one about the year on the Kenya number.">
+    <p class="kicker">Close</p>
+    <div class="grow"></div>
+    <h1>Where to help.<br>Then the lesson that does it.</h1>
+    <p class="lede">One curriculum. A path for this learner. The approved lesson, used again.</p>
+  </section>
+
+  <div class="chrome"><span class="mark"><i></i> Edu-Bora</span><span id="count">01 / 14</span></div>
+  <div class="bar"><b id="bar"></b></div>
+</div>
+<div class="notes" id="notes"></div>
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const notes = document.getElementById("notes");
+  const count = document.getElementById("count");
+  const bar = document.getElementById("bar");
+  let i = 0;
+
+  function show(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, idx) => s.classList.toggle("active", idx === i));
+    const label = String(i + 1).padStart(2, "0");
+    count.textContent = label + " / " + String(slides.length).padStart(2, "0");
+    bar.style.width = ((i + 1) / slides.length * 100) + "%";
+    notes.textContent = slides[i].dataset.notes || "";
+    history.replaceState(null, "", "#" + (i + 1));
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(e.key)) {
+      e.preventDefault();
+      show(i + 1);
+    } else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) {
+      e.preventDefault();
+      show(i - 1);
+    } else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(slides.length - 1);
+    else if (e.key === "n" || e.key === "N") document.body.classList.toggle("show-notes");
+  });
+
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".notes")) return;
+    const x = e.clientX / window.innerWidth;
+    show(i + (x < 0.28 ? -1 : 1));
+  });
+
+  const start = Math.max(1, parseInt(location.hash.replace("#", ""), 10) || 1);
+  show(start - 1);
+</script>
+</body>
+</html>
