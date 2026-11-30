@@ -32,3 +32,6 @@ One interface, chosen by `LLM_PROVIDER`: `gemini`, `anthropic`, `openai_compatib
 - Mastery per outcome moves with quizzes (weight 0.4) and with every quick check (weight 0.15, partial credit 1 / 0.5 / 0.25 by attempts).
 - Pattern = first-try rate over the last 20 quick checks: below 50% → lessons one level simpler; 85%+ with mastery ≥ 0.7 → stretch.
 - Wrong answers are explained from the option chosen (AI-written per-option feedback, validated for length) and lead back to the one step that teaches that outcome.
+
+## Learning companion (agent)
+Architecture in docs/AGENT_ARCHITECTURE.md, results in docs/EVALUATION.md. The knowledge state is a recency-weighted Beta distribution per outcome (mastery = mean, confidence from evidence). Teaching approaches are chosen by Thompson sampling over each learner's helped / no-change record (class record as a weak prior). No model is trained on learner data.

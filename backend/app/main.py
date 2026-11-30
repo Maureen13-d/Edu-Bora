@@ -687,7 +687,8 @@ def teacher_insights(user: dict = Depends(auth.require_teacher)):
     conn, kb = get_conn(), get_kb()
     mis = [dict(r) for r in conn.execute(
         """SELECT c.id, c.description, c.sub_strand_id, lm.status, COUNT(*) n FROM learner_misconceptions lm
-           JOIN misconception_catalogue c ON c.id = lm.misconception_id GROUP BY c.id, lm.status ORDER BY n DESC""")]
+           JOIN misconception_catalogue c ON c.id = lm.misconception_id WHERE lm.signals > 0
+           GROUP BY c.id, lm.status ORDER BY n DESC""")]
     by_m: dict = {}
     for r in mis:
         m = by_m.setdefault(r["id"], {"id": r["id"], "description": r["description"], "topic": kb.get(r["sub_strand_id"]).title,

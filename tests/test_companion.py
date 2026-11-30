@@ -116,7 +116,7 @@ def test_confused_learner_gets_a_diagnostic_question_then_a_targeted_explanation
     m2 = turn(c, h, rid, {"type": "answer", "item_id": m["item"]["id"], "option": wrong})
     assert m2["action"] == "explain_differently" and "suggests" in m2["reason"]
     mis = lm.learner_misconceptions(uid("amina"))
-    assert mis and mis[0]["status"] == "confirmed"          # a probe answer confirms straight away
+    assert mis and mis[0]["status"] == "suspected"          # one sign may be a guess: a second one confirms
     assert m2["item"]                                          # every explanation is followed by a check
 
 

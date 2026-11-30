@@ -30,6 +30,9 @@ Partner deliverables (merged via PR #1, `feature/partner-review-and-pitch`):
 ## Lessons (format v2)
 Lessons are steps with diagrams and quick checks. The 4 demo topics have hand-written lessons (`backend/app/ai/authored_lessons.json`) that a teacher should read and approve. **Reset the database after updating** (`Remove-Item edubora.db; python -m app.seed`), because old lessons are reused from the library.
 
+## Learning companion (built 30 Nov, evening)
+A study buddy on every lesson ("Talk it through"), a learner's own view ("What Edu-Bora thinks about me"), and a teacher Insights page. Demo: as Amina, open G7 Mixtures → Talk it through → "I don't get it" → answer the question → see the targeted explanation and "Why this". Then Insights as the teacher. Amina and Brian have demo guardian consent; the teacher is the safeguarding lead. **Reset the database after updating** (new tables). Honest evaluation in docs/EVALUATION.md: say "works end to end; in simulation it does not yet beat simple baselines; a pilot is the real test".
+
 ## Run
 `pip install -r backend/requirements.txt`, then from `backend/`: `python -m app.seed` and `uvicorn app.main:app --reload`. Demo password: demo1234 (amina, brian, teacher).
 

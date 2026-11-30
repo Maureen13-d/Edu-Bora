@@ -1,0 +1,44 @@
+{
+  "setup": {
+    "learners": 40,
+    "per_topic": 20,
+    "topics": [
+      "IS-G7-2.1",
+      "IS-G8-3.1"
+    ],
+    "turns": 30,
+    "seed": 2026,
+    "planner": "rule-based (no AI calls)"
+  },
+  "knowledge_error": {
+    "after_5_turns": 0.148,
+    "after_10_turns": 0.193,
+    "after_20_turns": 0.247,
+    "after_30_turns": 0.239
+  },
+  "misconceptions": {
+    "planted": 40,
+    "suspected": {
+      "found": 31,
+      "false_alarms": 48,
+      "recall": 0.775,
+      "precision": 0.392
+    },
+    "confirmed": {
+      "found": 14,
+      "false_alarms": 4,
+      "recall": 0.35,
+      "precision": 0.778
+    }
+  },
+  "approach_choice": {
+    "best_approach_share_first_half": 0.318,
+    "best_approach_share_second_half": 0.299,
+    "random_choice_would_be": 0.25
+  },
+  "learning_gain": {
+    "adaptive": 0.142,
+    "generic_random_approach": 0.146
+  },
+  "interventions_per_learner": 10.925
+}

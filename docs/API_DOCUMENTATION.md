@@ -44,3 +44,17 @@ All JSON. Authenticated calls send `Authorization: Bearer <token>` from `/api/au
 | POST | /api/teacher/resources/{id}/sign-ready | Make (or reuse) a draft sign-ready version of a lesson: short sentences, picture cues, flagged science words. Cannot be edited, only approved or rejected |
 | POST | /api/teacher/resources/generate | `{sub_strand_id, language}` → neutral draft (used for teacher-led topics) |
 | POST | /api/teacher/assignments | `{student_id, sub_strand_id, note}` |
+
+## Learning companion
+| Method | Path | Purpose |
+|---|---|---|
+| POST | /api/student/companion/{resource_id} | `{step, event}`; event = `{type:"open"}`, `{type:"message", text}`, `{type:"answer", item_id, option}` or `{type:"feedback", helpful}` → companion messages (text, reason, item, sources, action, approach, planner). 403 without guardian consent or on restricted topics; 429 over the daily turn limit |
+| GET | /api/student/companion/{resource_id}/history | Last 30 messages and consent status |
+| GET | /api/student/learner-model | What Edu-Bora believes: stated, observed, knowledge with confidence, misconceptions, inferred guesses |
+| POST | /api/student/learner-model/hypotheses/{id}/reject | "That's not right": closes a guess for good |
+| GET | /api/teacher/insights | Misconceptions by status, what approaches worked by topic, learners needing a person, AI-proposed misconceptions, consent list, safeguarding summary (lead) |
+| POST | /api/teacher/misconceptions/{id}/review | `{action: approve|reject}` for an AI-proposed misconception |
+| POST | /api/teacher/students/{id}/consent | `{given, note}`; withdrawing deletes the learner's companion memory |
+| GET | /api/teacher/safeguarding | Alerts (safeguarding lead only) |
+| GET | /api/teacher/safeguarding/{id}/transcript | Chat around an alert (lead only, within 14 days, audited) |
+| POST | /api/teacher/safeguarding/{id}/acknowledge | Mark followed up |

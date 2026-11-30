@@ -111,12 +111,14 @@ def note_misconception(user_id: int, mid: str, confirmed: bool = False) -> str:
     row = conn.execute("SELECT * FROM learner_misconceptions WHERE user_id=? AND misconception_id=?",
                        (user_id, mid)).fetchone()
     if row is None:
-        status = "confirmed" if confirmed else "suspected"
+        status = "suspected"   # one sign, even from a probe, may be a guess
         conn.execute("""INSERT INTO learner_misconceptions (user_id, misconception_id, status, signals, correct_since,
                         first_seen, last_seen) VALUES (?,?,?,1,0,?,?)""", (user_id, mid, status, now(), now()))
         return status
     signals = row["signals"] + 1
-    status = "confirmed" if confirmed or signals >= 2 else "suspected"
+    # confirmed: at least two signs AND a consistent pattern (it is chosen at least twice as often as it is
+    # passed over for another wrong answer), so a learner who is guessing is not labelled
+    status = "confirmed" if signals >= 2 and signals >= 2 * row["counter"] else "suspected"
     conn.execute("""UPDATE learner_misconceptions SET status=?, signals=?, correct_since=0, last_seen=?
                     WHERE user_id=? AND misconception_id=?""", (status, signals, now(), user_id, mid))
     return status
@@ -140,7 +142,7 @@ def note_correct(user_id: int, outcome_id: str) -> list[str]:
 
 def learner_misconceptions(user_id: int, sub_strand_id: str | None = None, include_resolved: bool = False) -> list[dict]:
     q = """SELECT lm.*, c.description, c.outcome_id, c.sub_strand_id FROM learner_misconceptions lm
-           JOIN misconception_catalogue c ON c.id = lm.misconception_id WHERE lm.user_id=?"""
+           JOIN misconception_catalogue c ON c.id = lm.misconception_id WHERE lm.user_id=? AND lm.signals > 0"""
     args: list = [user_id]
     if sub_strand_id:
         q += " AND c.sub_strand_id=?"
@@ -259,8 +261,10 @@ CLOSE_AFTER = 2
 
 
 def evaluate_interventions(user_id: int, outcome_id: str, score: float) -> list[dict]:
-    """A new answer on an outcome counts towards every open intervention on it. After 2 answers it closes:
-    helped (mean >= 0.75), no change (mean <= 0.25) or unclear."""
+    """A new answer on an outcome counts towards every open intervention on it. After 2 answers it closes,
+    judged against what we expected before the explanation (the estimated mastery then):
+    helped if the answers beat it by 0.2 or more, no change if they did not beat it at all, else unclear.
+    So an explanation is not credited when the learner already knew the idea."""
     conn = get_conn()
     closed = []
     for r in conn.execute("SELECT * FROM interventions WHERE user_id=? AND outcome_id=? AND status='open'",
@@ -268,8 +272,8 @@ def evaluate_interventions(user_id: int, outcome_id: str, score: float) -> list[
         n, s = r["answers"] + 1, r["score_sum"] + score
         status = "open"
         if n >= CLOSE_AFTER:
-            mean = s / n
-            status = "helped" if mean >= 0.75 else "no_change" if mean <= 0.25 else "unclear"
+            gain = s / n - (r["mastery_before"] if r["mastery_before"] is not None else 0.5)
+            status = "helped" if gain >= 0.2 else "no_change" if gain <= 0 else "unclear"
         conn.execute("UPDATE interventions SET answers=?, score_sum=?, status=?, closed_at=? WHERE id=?",
                      (n, s, status, now() if status != "open" else None, r["id"]))
         if status != "open":
@@ -305,8 +309,8 @@ def choose_approach(user_id: int, sub_strand_id: str, rng: random.Random | None 
     for a in APPROACHES:
         if exclude and a in exclude:
             continue
-        s = 1 + mine[a]["helped"] + 0.5 * cls[a]["helped"] + 0.25 * mine[a]["unclear"]
-        f = 1 + mine[a]["no_change"] + 0.5 * cls[a]["no_change"] + 0.25 * mine[a]["unclear"]
+        s = 1 + mine[a]["helped"] + 0.2 * cls[a]["helped"] + 0.25 * mine[a]["unclear"]
+        f = 1 + mine[a]["no_change"] + 0.2 * cls[a]["no_change"] + 0.25 * mine[a]["unclear"]
         draws[a] = rng.betavariate(s, f)
     best = max(draws, key=draws.get)
     return best, {"mine": mine, "draws": {k: round(v, 3) for k, v in draws.items()}}
@@ -348,6 +352,8 @@ def observe_answer(user_id: int, sub_strand_id: str, outcome_id: str, question: 
     """Record an answer as evidence: knowledge state, misconceptions, and any open interventions."""
     right = given == correct_index
     sc = score if score is not None else (1.0 if right else 0.0)
+    tags = [(option_misconceptions[j] if option_misconceptions and j < len(option_misconceptions) and option_misconceptions[j]
+             else match_misconception(sub_strand_id, question, o)) for j, o in enumerate(options)]
     state = add_evidence(user_id, outcome_id, sc, source)
     found, resolved = None, []
     if right:
@@ -357,9 +363,19 @@ def observe_answer(user_id: int, sub_strand_id: str, outcome_id: str, question: 
             found = option_misconceptions[given]   # a probe built to tell misconceptions apart
             note_misconception(user_id, found, confirmed=True)
         else:
-            found = match_misconception(sub_strand_id, question, options[given])
-            if found:
+            wrong_tags = [tags[j] for j in range(len(options)) if j != correct_index]
+            found = tags[given]
+            # a sign only if the question could tell the difference: some other wrong option points elsewhere
+            if found and wrong_tags.count(found) < len(wrong_tags):
                 note_misconception(user_id, found)
+            else:
+                found = None
+        for t in set(x for j, x in enumerate(tags) if x and j != correct_index and x != tags[given]):
+            # its option was there but a different wrong one was chosen: evidence against it
+            get_conn().execute(
+                """INSERT INTO learner_misconceptions (user_id, misconception_id, status, signals, counter, correct_since,
+                   first_seen, last_seen) VALUES (?,?, 'suspected', 0, 1, 0, ?, ?)
+                   ON CONFLICT(user_id, misconception_id) DO UPDATE SET counter = counter + 1""", (user_id, t, now(), now()))
     closed = evaluate_interventions(user_id, outcome_id, sc)
     get_conn().commit()
     return {"correct": right, "state": state, "misconception": found, "resolved": resolved, "closed": closed}

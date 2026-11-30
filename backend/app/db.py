@@ -99,7 +99,8 @@ CREATE TABLE IF NOT EXISTS learner_misconceptions (
     user_id INTEGER NOT NULL REFERENCES users(id),
     misconception_id TEXT NOT NULL REFERENCES misconception_catalogue(id),
     status TEXT NOT NULL CHECK (status IN ('suspected', 'confirmed', 'resolved')),
-    signals INTEGER NOT NULL DEFAULT 0,
+    signals INTEGER NOT NULL DEFAULT 0,      -- wrong answers pointing to this misconception
+    counter INTEGER NOT NULL DEFAULT 0,      -- wrong answers where its option was there but another was chosen
     correct_since INTEGER NOT NULL DEFAULT 0,
     first_seen TEXT NOT NULL,
     last_seen TEXT NOT NULL,
@@ -258,6 +259,9 @@ def _migrate(conn: sqlite3.Connection) -> None:
         conn.execute("ALTER TABLE student_profiles ADD COLUMN interests TEXT NOT NULL DEFAULT '[]'")
     if "avatar" not in cols:
         conn.execute("ALTER TABLE student_profiles ADD COLUMN avatar TEXT")
+    lmcols = {r[1] for r in conn.execute("PRAGMA table_info(learner_misconceptions)")}
+    if lmcols and "counter" not in lmcols:
+        conn.execute("ALTER TABLE learner_misconceptions ADD COLUMN counter INTEGER NOT NULL DEFAULT 0")
     ucols = {r[1] for r in conn.execute("PRAGMA table_info(users)")}
     if "safeguarding_lead" not in ucols:
         conn.execute("ALTER TABLE users ADD COLUMN safeguarding_lead INTEGER NOT NULL DEFAULT 0")

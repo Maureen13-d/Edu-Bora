@@ -173,3 +173,16 @@
 
 **Decisions and reasons**
 - Explainable rules rather than a trained model: no learner data exists yet to train or validate one, and teachers can see why a level changed. Bayesian Knowledge Tracing is the natural next step once real usage data exists.
+
+## 2026-11-30 23:30 — Agentic learning companion (Phases A, B, C; D planned)
+**Why:** the team asked for an AI that progressively understands each learner, tries a teaching approach, checks whether it worked and changes it, instead of fixed rules only. Proposal reviewed in the team doc (architecture audit and proposal); the team chose to build all phases today.
+
+**Changes:** see docs/AGENT_ARCHITECTURE.md. New: `backend/app/agent/` (policy, tools, orchestrator), `learner_model.py`, `curriculum/rag.py`, `static/companion.js`, misconception catalogue, `evaluation/` (labelled retrieval questions, simulated learners), tests `test_learner_model`, `test_rag`, `test_companion`, `test_evaluation`.
+
+**Decisions and reasons**
+- The AI plans, code decides: actions come from a fixed list; plans are validated; hypotheses are allow-listed and banned labels (learning styles, ability, health, family, emotions) are rejected in code.
+- A rule-based planner is always available, so the companion works on the free tier (50 requests a day) and when the AI is down.
+- Every explanation is followed by a check question, so whether it helped is measured, not assumed.
+- Guardian consent before any learner memory; transcripts deleted after 14 days; only the safeguarding lead can read a transcript, and every look is logged.
+- Evaluation changed the design (see docs/EVALUATION.md): one sign no longer confirms a misconception; a sign must come from a question that can tell the difference; "helped" must beat expected mastery; the class prior is weaker.
+- Honest result: in simulation the companion does not yet beat a random-approach baseline on learning gain (0.176 vs 0.171), and confirmed-misconception precision is 0.38–0.56. Next steps are listed in EVALUATION.md.
