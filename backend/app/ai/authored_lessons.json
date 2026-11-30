@@ -155,7 +155,7 @@
           "body": "Energy is what makes things happen: it makes things move, heat up, light up or make sound. It comes in different forms. Kinetic energy is the energy of moving things, like a running athlete. Gravitational potential energy is stored in things that are high up, like water held behind a dam. Chemical energy is stored in food, firewood, charcoal and batteries. Electrical energy flows in wires. Heat, light and sound are forms too, and nuclear energy is released in the Sun.",
           "outcome_ids": ["IS-G8-3.1-a"],
           "picture": {"kind": "parts", "title": "Forms of energy",
-                      "items": ["Kinetic: moving things", "Potential: things high up", "Chemical: food, fuel, batteries", "Electrical: current in wires", "Heat, light and sound", "Nuclear: in the Sun"]},
+                      "items": ["Kinetic: moving things", "Potential: things high up", "Chemical: food, fuel, batteries", "Electrical: current in wires", "Heat, light and sound: from fires, lamps and drums", "Nuclear: in the Sun"]},
           "try_it": {"question": "Charcoal stores which form of energy?", "options": ["Chemical", "Kinetic", "Sound"], "answer_index": 0,
                      "explanation": "Fuels like charcoal and firewood store chemical energy, released as heat and light when they burn."}
         },

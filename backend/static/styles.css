@@ -266,8 +266,10 @@ canvas { max-height: 320px; }
 .part b { display: block; color: var(--jacaranda-deep); }
 .part span { display: block; font-size: 14px; max-height: 0; overflow: hidden; transition: max-height .3s; }
 .part.open span { max-height: 6em; margin-top: 4px; }
-.part:not(.open)::after { content: "tap to see"; font-size: 12px; color: var(--muted); }
-.part[disabled] { cursor: default; }
+button.part:not(.open)::after { content: "tap to see ▸"; display: block; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--jacaranda); }
+button.part:hover { border-color: var(--jacaranda); }
+button.part.open { border-color: var(--jacaranda); background: #fbfaff; }
+.part.label { cursor: default; }
 .cmp-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: stretch; }
 .cmp { background: #fff; border-radius: var(--r-sm); overflow: hidden; border: 2px solid #d9cff8; }
 .cmp-h { font-weight: 800; padding: 8px 10px; color: #fff; }

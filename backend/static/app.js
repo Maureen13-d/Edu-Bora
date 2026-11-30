@@ -455,8 +455,11 @@ function pictureHtml(p, staticView) {
       ${staticView ? "" : `<button class="btn small flow-next">Show what happens next ▸</button>`}</figure>`;
   }
   if (p.kind === "parts") {
-    return `<figure class="pic parts">${title}${staticView ? "" : `<div class="small muted">Tap a card to find out more</div>`}
-      <div class="parts-grid">${p.items.map(t => { const [a, b] = splitLabel(t); return `<button class="part ${b && !staticView ? "" : "open"}" ${b ? "" : "disabled"}><b>${esc(a)}</b>${b ? `<span>${esc(b)}</span>` : ""}</button>`; }).join("")}</div></figure>`;
+    const split = p.items.map(splitLabel), hidden = !staticView && split.some(([, b]) => b);
+    return `<figure class="pic parts">${title}${hidden ? `<div class="small muted">Tap a card to find out more</div>` : ""}
+      <div class="parts-grid">${split.map(([a, b]) => b
+        ? `<button class="part ${hidden ? "" : "open"}" aria-expanded="${!hidden}"><b>${esc(a)}</b><span>${esc(b)}</span></button>`
+        : `<div class="part label"><b>${esc(a)}</b></div>`).join("")}</div></figure>`;
   }
   if (p.kind === "compare") {
     const col = (side, cls) => `<div class="cmp ${cls}"><div class="cmp-h">${esc(side.title || "")}</div><ul>${side.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>`;
@@ -477,7 +480,7 @@ function bindPictures(root) {
       btn.textContent = n >= boxes.length ? "Watch it again ↺" : "Show what happens next ▸";
     };
   });
-  root.querySelectorAll(".part:not([disabled])").forEach(b => b.onclick = () => b.classList.toggle("open"));
+  root.querySelectorAll("button.part").forEach(b => b.onclick = () => b.setAttribute("aria-expanded", b.classList.toggle("open")));
 }
 
 function simHtml(sim) {

@@ -152,7 +152,7 @@ class MockProvider:
                 "outcome_ids": [target],
             })
             parts = [p.strip() for p in re.split(r",|;| vs ", detail) if p.strip()]
-            if 2 <= len(parts) <= 6 and all(len(p) <= 80 for p in parts):
+            if 3 <= len(parts) <= 6 and all(len(p.split()) <= 5 for p in parts):
                 sections[-1]["picture"] = {"kind": "parts", "title": heading, "items": parts}
         quiz = [{k: q[k] for k in ("question", "options", "answer_index", "explanation", "outcome_id")}
                 for q in bank.for_sub_strand(context["learning_outcomes"][0]["id"].rsplit("-", 1)[0])]
