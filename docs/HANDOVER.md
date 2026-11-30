@@ -4,7 +4,7 @@
 AI adaptive learning platform for a hackathon (SDG 12). Proposition: one curriculum, multiple learning experiences, better outcomes, less resource waste.
 
 ## Current phase
-MVP built and tested (29 tests); hackathon deadline 01:00 EAT on 1 Dec 2026. Remaining work: real AI key test, deployment, demo prep. See docs/IMPLEMENTATION_STATUS.md.
+MVP and funder view built and tested (38 tests); hackathon deadline 01:00 EAT on 1 Dec 2026. Remaining work: real AI key test, deployment, demo prep. See docs/IMPLEMENTATION_STATUS.md.
 
 ## Run
 `pip install -r backend/requirements.txt`, then from `backend/`: `python -m app.seed` and `uvicorn app.main:app --reload`. Demo password: demo1234 (amina, brian, teacher).
@@ -36,6 +36,7 @@ CLAUDE.md                                  rules for any AI assistant working on
 - Do not commit KICD PDFs; cite them instead.
 
 ## Exact next tasks
+0. Funder view backend: see "Backend to do" in docs/FUNDER_TOOL.md.
 1. Get a Gemini key, set `LLM_PROVIDER=gemini` in `.env`, open one lesson and check that it generates. If the model name is rejected, set `GEMINI_MODEL` to a current model listed in AI Studio.
 2. Deploy on Render (Blueprint from `render.yaml`) and add the key there.
 3. Before the demo: as the teacher, pre-generate and approve the lessons you will show, so a rate limit can't break the demo.

@@ -23,6 +23,11 @@ async function api(path, opts = {}) {
 }
 
 function setNav(items, active) {
+  if (!items.some(([k]) => k === "funders")) {
+    const i = items.findIndex(([k]) => k === "analytics");
+    items = [...items];
+    items.splice(i < 0 ? items.length : i, 0, ["funders", "Funder view"]);
+  }
   $nav.innerHTML = items.map(([k, label]) => `<button data-k="${k}" class="${k === active ? "active" : ""}">${label}</button>`).join("")
     + (session ? `<button data-k="logout">Sign out</button>` : "");
   $nav.querySelectorAll("button").forEach(b => b.onclick = () => go(b.dataset.k));
@@ -30,11 +35,17 @@ function setNav(items, active) {
 
 function clearCharts() { charts.forEach(c => c.destroy()); charts = []; }
 
+let routeToken = 0;  // increases on every navigation; slow pages check it before drawing
 function go(route, arg) {
+  routeToken++;
   clearCharts();
   window.scrollTo(0, 0);
   if (route === "logout") return logout();
   if (route === "analytics") return viewAnalytics();
+  const hash = route === "brief" ? "#brief/" + arg : route === "funders" ? "#funders" : route === "analytics" ? "#analytics" : "";
+  if (location.hash !== hash) history.replaceState(null, "", hash || location.pathname);
+  if (route === "funders") return viewFunders(arg);
+  if (route === "brief") return viewBrief(arg);
   if (!session) return viewLogin();
   if (session.role === "teacher") {
     if (route === "library") return viewLibrary(arg);
@@ -68,6 +79,11 @@ function viewLogin() {
         <button class="btn" id="login" style="margin-top:12px">Sign in</button>
       </details>
       <p class="muted small" style="margin-top:14px">Demo password: demo1234</p>
+    </div>
+    <div class="card">
+      <h3>For funders and programme officers</h3>
+      <p class="muted small">Which countries to help first, how fast each is improving, and what to fund there, with the evidence behind it. No sign-in needed.</p>
+      <button class="btn secondary" onclick="go('funders')">Open the funder view</button>
     </div>
   </div>`;
   $app.querySelectorAll("[data-u]").forEach(b => b.onclick = () => doLogin(b.dataset.u, "demo1234"));
@@ -406,4 +422,11 @@ function block(an, inner) {
     <details style="margin-top:8px"><summary class="muted small">Limitations</summary><ul class="limits">${an.limitations.map(l => `<li>${esc(l)}</li>`).join("")}</ul></details></div>`;
 }
 
-go(location.hash === "#analytics" ? "analytics" : "home");
+function routeFromHash() {
+  const h = location.hash.slice(1);
+  if (h === "analytics" || h === "funders") return go(h);
+  if (h.startsWith("brief/")) return go("brief", h.slice(6));
+  go("home");
+}
+window.addEventListener("hashchange", routeFromHash);
+routeFromHash();

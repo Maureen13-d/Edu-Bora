@@ -63,3 +63,17 @@ textarea.code { min-height: 320px; }
 canvas { max-height: 320px; }
 .limits li { color: var(--muted); font-size: 13px; }
 @media (max-width: 600px) { .tag { display: none; } h1 { font-size: 22px; } }
+/* funder dashboards */
+.mapbox { position: relative; margin-top: 10px; }
+.mapbox svg path:hover { opacity: .8; }
+.maptip { position: absolute; background: var(--ink); color: #fff; padding: 6px 9px; border-radius: 8px; font-size: 13px; pointer-events: none; max-width: 240px; z-index: 3; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+.evcard { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 10px; padding: 10px 12px; margin: 8px 0; background: #fff; }
+.evcard.caution { border-left-color: var(--ae); }
+.evcard.context { border-left-color: var(--ns); }
+@media print {
+  .topbar, .noprint, .toast { display: none !important; }
+  body { background: #fff; }
+  .card { box-shadow: none; break-inside: avoid; }
+  main { padding: 0; max-width: none; }
+}

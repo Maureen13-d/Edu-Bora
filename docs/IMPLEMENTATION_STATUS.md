@@ -11,10 +11,15 @@ _Last updated: 2026-11-30 (hackathon day; deadline 01:00 EAT, 1 Dec)_
 - Teacher: class overview, needs-support flags, hardest topics chart, student detail, assignments, library with approve/reject, versioned edits, neutral drafts for restricted topics.
 - AI providers: Gemini, Claude, OpenAI-compatible, mock; validator; automatic fallback.
 - Render deployment blueprint.
+- Funder view (public): map with four layers, three findings, priority ranking with robustness, printable country briefs with evidence-card packages and a deaf-learners section. Models: problem types plus k-means check, pace to 2030, Moran's I and LISA, priority score robustness. 9 data tests (38 total).
 
 ## Not verified
 - Real AI providers have not been called from the build environment (no key, network blocked). The code paths are covered only up to the HTTP call. **Test with a real key before the demo.**
 - Deployment on Render not yet run.
+
+## Pending: backend for the funder view (Maureen; spec in docs/FUNDER_TOOL.md)
+- RAG brief endpoint, "Ask the evidence", deaf-learner sign-ready lesson tool.
+- Verify evidence cards D04 and D06.
 
 ## Pending / out of scope today
 - Grade 8 and 9 outcome wording checked against the KICD PDFs.

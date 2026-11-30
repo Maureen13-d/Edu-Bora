@@ -1,0 +1,10 @@
+{
+  "name": "edubora-map-data",
+  "private": true,
+  "description": "Builds world geometry with ISO3 codes and a country-adjacency list for the clustering test. Run: npm install && node build_map_data.js",
+  "dependencies": {
+    "world-atlas": "^2.0.2",
+    "topojson-client": "^3.1.0",
+    "i18n-iso-countries": "^7.0.0"
+  }
+}

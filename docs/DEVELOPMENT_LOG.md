@@ -53,3 +53,20 @@
 - **Students see drafts for normal topics (labelled "awaiting teacher review")** so the loop works live. Restricted topics show nothing until approved.
 - **Simulated students only have quiz history, never resource events**, so the SDG 12 reuse figures always reflect real use.
 - **Mastery bands reuse the CBC rubric terms** so teachers read them without training.
+
+## 2026-11-30 — Funder view (dashboards first, backend later)
+**Changes**
+- `data-science/src/funder_models.py`: country table, problem types, k-means cross-check, pace to 2030, Moran's I/LISA, priority score with weight robustness → `outputs/countries.json`, `outputs/funder_summary.json` (copied to `backend/static/data/`).
+- `data-science/src/map/`: builds ISO3-tagged world shapes and land-border adjacency (Natural Earth via world-atlas).
+- `evidence/evidence_cards.json`: 20 cited evidence cards (Smart Buys 2023, Kenya textbooks trial, Ghana scholarships trial, UN SDG 2026, BU deaf research, Kenya Constitution).
+- `backend/static/funder.js` and routing in `app.js`: public map, findings, ranking and printable country briefs; d3 and topojson-client bundled.
+- `tests/test_funder.py`: 9 data consistency and honesty tests.
+- `docs/FUNDER_TOOL.md`: methods, limits and backend spec.
+
+**Decisions and reasons**
+- Dashboards read static JSON, so they need no backend and can't break if the API is down. The RAG/LLM features are layered on top later.
+- Rule-based types (not clustering) so funders can follow the logic. k-means is reported as a cross-check only.
+- The planned "stay but learn little" type is kept and shown with its count of 0. It is a finding, not hidden.
+- The earlier "94 of 114 too slow" figure counted stale data. With data from 2015 onwards only, it is 85 of 101 (70 too slow, 15 backwards), and Kenya is "data too old".
+- Clustering is claimed only because the permutation test supports it (p < 0.001).
+- Deaf-teacher evidence is labelled expert guidance, not proven.
