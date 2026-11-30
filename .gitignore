@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+.next/
+dist/
+
+# Source PDFs (cite, don't commit)
+*.pdf
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

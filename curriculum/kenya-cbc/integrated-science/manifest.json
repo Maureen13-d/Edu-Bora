@@ -1,0 +1,68 @@
+{
+  "kb_version": "0.1.0",
+  "framework": "Kenya Competency Based Curriculum (CBC)",
+  "level": "Junior School",
+  "subject_code": "IS",
+  "subject": "Integrated Science",
+  "grades": [7, 8, 9],
+  "lessons_per_week": 5,
+  "minutes_per_lesson": 40,
+  "pedagogy": "Inquiry-based learning using the 5Es: engagement, exploration, explanation, elaboration, evaluation",
+  "assessment_levels": ["exceeds_expectations", "meets_expectations", "approaches_expectations", "below_expectations"],
+  "core_competencies": [
+    "communication_and_collaboration",
+    "critical_thinking_and_problem_solving",
+    "creativity_and_imagination",
+    "citizenship",
+    "digital_literacy",
+    "learning_to_learn",
+    "self_efficacy"
+  ],
+  "subject_general_outcomes": [
+    "Acquire scientific knowledge, skills, values and attitudes to make informed career pathway choices at Senior School",
+    "Select, improvise and safely use basic scientific tools, apparatus, materials and chemicals",
+    "Explore, manipulate, manage and conserve the environment for learning and sustainable development",
+    "Practise relevant hygiene, sanitation and nutrition skills to promote good health",
+    "Apply understanding of body systems to promote and maintain good health",
+    "Develop capacity for scientific inquiry and problem solving",
+    "Appreciate the use of scientific knowledge, skills, principles and practices in everyday life",
+    "Apply scientific knowledge, skills, principles and practices in everyday life"
+  ],
+  "sources": [
+    {
+      "grade": 7,
+      "file": "grade-7.json",
+      "title": "Junior School Curriculum Design: Integrated Science, Grade 7",
+      "publisher": "Kenya Institute of Curriculum Development (KICD)",
+      "edition": "First published 2022, revised 2024 (formatted April 2024)",
+      "isbn": "978-9914-52-948-7",
+      "url": "https://kicd.ac.ke/wp-content/uploads/2024/06/Integrated-Science-Grade-7-Design-Formatted-April-2024.pdf",
+      "extraction": "structured_from_full_text",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "grade": 8,
+      "file": "grade-8.json",
+      "title": "Junior School Curriculum Design: Integrated Science, Grade 8",
+      "publisher": "Kenya Institute of Curriculum Development (KICD)",
+      "edition": "First published 2023, revised 2024 (formatted April 2024)",
+      "isbn": "978-9914-52-947-0",
+      "url": "https://kicd.ac.ke/wp-content/uploads/2024/06/Integrated-Science-Grade-8-Design-Formatted-April-2024.pdf",
+      "extraction": "structured_from_summary_needs_verification",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "grade": 9,
+      "file": "grade-9.json",
+      "title": "Junior School Curriculum Design: Integrated Science, Grade 9",
+      "publisher": "Kenya Institute of Curriculum Development (KICD)",
+      "edition": "First published 2024 (formatted April 2024)",
+      "isbn": "978-9914-52-946-3",
+      "url": "https://kicd.ac.ke/wp-content/uploads/2024/06/Integrated-Science-Grade-9-Design-Formatted-April-2024.pdf",
+      "extraction": "structured_from_summary_needs_verification",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "rights_note": "KICD designs are 'All rights reserved'. This knowledge base stores structured metadata and paraphrased learning outcomes with source citations. Do not commit or redistribute the original PDFs; do not paste long verbatim passages into generated content.",
+  "annotations": ["annotations/sdg12.json", "annotations/prerequisites.json", "annotations/content-policy.json"]
+}

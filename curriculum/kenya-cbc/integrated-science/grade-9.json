@@ -1,0 +1,332 @@
+{
+  "grade": 9,
+  "subject_code": "IS",
+  "total_suggested_lessons": 150,
+  "strands": [
+    {
+      "id": "IS-G9-1.0",
+      "number": "1.0",
+      "title": "Mixtures, Elements and Compounds",
+      "sub_strands": [
+        {
+          "id": "IS-G9-1.1",
+          "number": "1.1",
+          "title": "Structure of the Atom",
+          "suggested_lessons": 14,
+          "content_scope": [
+            "Subatomic particles",
+            "Atomic number and mass number",
+            "Electron arrangement and dot-and-cross energy level diagrams",
+            "Classifying elements as metals or non-metals"
+          ],
+          "exclusions": ["Elements beyond the first 20", "The periodic table"],
+          "learning_outcomes": [
+            {"id": "IS-G9-1.1-a", "text": "Describe the structure of the atom", "domain": "knowledge"},
+            {"id": "IS-G9-1.1-b", "text": "Determine mass numbers of elements", "domain": "skill"},
+            {"id": "IS-G9-1.1-c", "text": "Draw the electron arrangement of atoms", "domain": "skill"},
+            {"id": "IS-G9-1.1-d", "text": "Classify elements as metals or non-metals", "domain": "skill"},
+            {"id": "IS-G9-1.1-e", "text": "Show interest in the structure of the atom", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": ["How is the structure of the atom important?"],
+          "suggested_experiences": [
+            "Discuss subatomic particles",
+            "Work out mass numbers",
+            "Draw electron arrangements",
+            "Project: model atomic structure from local materials"
+          ],
+          "core_competencies": ["communication_and_collaboration", "creativity_and_imagination"],
+          "values": ["unity", "integrity"],
+          "pcis": ["cyber_security"],
+          "links_to_learning_areas": ["Mathematics"],
+          "assessment_indicators": [
+            "Ability to describe the structure of the atom",
+            "Ability to classify elements as metals or non-metals"
+          ]
+        },
+        {
+          "id": "IS-G9-1.2",
+          "number": "1.2",
+          "title": "Metals and Alloys",
+          "suggested_lessons": 16,
+          "content_scope": [
+            "Physical properties of metals: state, ductility, malleability, electrical and thermal conductivity",
+            "Composition of alloys: steel, stainless steel, bronze, brass, duralumin",
+            "Uses of common metals and alloys",
+            "Rusting: causes, effects and prevention"
+          ],
+          "exclusions": [],
+          "learning_outcomes": [
+            {"id": "IS-G9-1.2-a", "text": "Describe physical properties of metals", "domain": "knowledge"},
+            {"id": "IS-G9-1.2-b", "text": "Describe the composition of common alloys", "domain": "knowledge"},
+            {"id": "IS-G9-1.2-c", "text": "Identify uses of common metals and alloys", "domain": "knowledge"},
+            {"id": "IS-G9-1.2-d", "text": "Explain the effects of rusting", "domain": "knowledge"},
+            {"id": "IS-G9-1.2-e", "text": "Appreciate the uses of common alloys", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": ["How are alloys important in day-to-day life?"],
+          "suggested_experiences": [
+            "Identify metals in the environment",
+            "Experiment on physical properties of metals",
+            "Discuss alloy composition and uses",
+            "Identify locally made alloy items"
+          ],
+          "core_competencies": ["communication_and_collaboration", "digital_literacy"],
+          "values": ["respect", "peace"],
+          "pcis": ["financial_literacy"],
+          "links_to_learning_areas": ["Pre-Technical Studies", "Agriculture"],
+          "assessment_indicators": [
+            "Ability to outline uses of metals and alloys",
+            "Ability to explain rusting"
+          ]
+        },
+        {
+          "id": "IS-G9-1.3",
+          "number": "1.3",
+          "title": "Water Hardness",
+          "suggested_lessons": 14,
+          "content_scope": [
+            "Physical properties of water: taste, colour, odour, boiling point",
+            "Hard and soft water",
+            "Softening temporary hard water: boiling, adding washing soda, distillation",
+            "Advantages and disadvantages of hard and soft water"
+          ],
+          "exclusions": ["Ion exchange softening"],
+          "learning_outcomes": [
+            {"id": "IS-G9-1.3-a", "text": "Describe physical properties of water", "domain": "knowledge"},
+            {"id": "IS-G9-1.3-b", "text": "Distinguish between hard and soft water", "domain": "skill"},
+            {"id": "IS-G9-1.3-c", "text": "Soften hard water using appropriate methods", "domain": "skill"},
+            {"id": "IS-G9-1.3-d", "text": "Outline advantages and disadvantages of hard and soft water", "domain": "knowledge"},
+            {"id": "IS-G9-1.3-e", "text": "Appreciate the uses of hard and soft water", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": [
+            "What is the importance of different types of water?",
+            "Why is hard water preferred for drinking?"
+          ],
+          "suggested_experiences": [
+            "Compare water from different sources (taste only from safe sources)",
+            "Compare lathering with soap",
+            "Carry out softening activities"
+          ],
+          "core_competencies": ["learning_to_learn", "critical_thinking_and_problem_solving"],
+          "values": ["responsibility", "respect"],
+          "pcis": ["financial_literacy"],
+          "links_to_learning_areas": ["Agriculture"],
+          "assessment_indicators": [
+            "Ability to outline advantages and disadvantages of hard and soft water",
+            "Ability to apply methods of softening hard water"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS-G9-2.0",
+      "number": "2.0",
+      "title": "Living Things and their Environment",
+      "sub_strands": [
+        {
+          "id": "IS-G9-2.1",
+          "number": "2.1",
+          "title": "Nutrition in Plants",
+          "suggested_lessons": 18,
+          "content_scope": [
+            "External and internal parts of a leaf",
+            "Leaf adaptations for photosynthesis",
+            "Structure of the chloroplast",
+            "The process of photosynthesis",
+            "Conditions necessary for photosynthesis: light, carbon dioxide, chlorophyll (starch test)"
+          ],
+          "exclusions": ["Light-dependent and light-independent reactions"],
+          "learning_outcomes": [
+            {"id": "IS-G9-2.1-a", "text": "Identify external and internal parts of a leaf", "domain": "knowledge"},
+            {"id": "IS-G9-2.1-b", "text": "Explain leaf adaptations for photosynthesis", "domain": "knowledge"},
+            {"id": "IS-G9-2.1-c", "text": "Describe the process of photosynthesis", "domain": "knowledge"},
+            {"id": "IS-G9-2.1-d", "text": "Investigate conditions necessary for photosynthesis", "domain": "skill"},
+            {"id": "IS-G9-2.1-e", "text": "Appreciate the importance of photosynthesis", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": ["What is the importance of photosynthesis in nature?"],
+          "suggested_experiences": [
+            "Observe leaves with a hand lens",
+            "Study chloroplast structure",
+            "Run starch-test experiments on light, carbon dioxide and chlorophyll"
+          ],
+          "core_competencies": ["learning_to_learn", "self_efficacy"],
+          "values": ["social_justice", "integrity"],
+          "pcis": ["environmental_conservation", "safety"],
+          "links_to_learning_areas": ["Agriculture"],
+          "assessment_indicators": []
+        },
+        {
+          "id": "IS-G9-2.2",
+          "number": "2.2",
+          "title": "Nutrition in Animals",
+          "suggested_lessons": 16,
+          "content_scope": [
+            "Modes of nutrition: parasitic, saprophytic, symbiotic, holozoic",
+            "Dentition: homodont and heterodont; carnivorous, herbivorous and omnivorous",
+            "Types of teeth and their functions",
+            "Stages of human digestion: ingestion, digestion, absorption, assimilation, egestion"
+          ],
+          "exclusions": [],
+          "learning_outcomes": [
+            {"id": "IS-G9-2.2-a", "text": "Outline modes of nutrition in animals", "domain": "knowledge"},
+            {"id": "IS-G9-2.2-b", "text": "Describe types of teeth and their functions", "domain": "knowledge"},
+            {"id": "IS-G9-2.2-c", "text": "Classify animals by dentition", "domain": "skill"},
+            {"id": "IS-G9-2.2-d", "text": "Describe the process of digestion in human beings", "domain": "knowledge"},
+            {"id": "IS-G9-2.2-e", "text": "Appreciate the varied ways animals feed", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": [
+            "How do different animals feed?",
+            "How is food digested in the human body?"
+          ],
+          "suggested_experiences": [
+            "Research modes of nutrition and digestion",
+            "Identify and draw teeth from specimens or models",
+            "Study dentition in different animals"
+          ],
+          "core_competencies": ["communication_and_collaboration"],
+          "values": ["unity", "respect"],
+          "pcis": ["animal_welfare"],
+          "links_to_learning_areas": ["Agriculture"],
+          "assessment_indicators": []
+        },
+        {
+          "id": "IS-G9-2.3",
+          "number": "2.3",
+          "title": "Reproduction in Plants",
+          "suggested_lessons": 20,
+          "content_scope": [
+            "Parts of a flower and their functions",
+            "Pollination and its types",
+            "Adaptations of flowers to wind and insect pollination",
+            "Fertilisation, fruit and seed formation",
+            "Seed and fruit dispersal",
+            "Effects of agrochemicals on pollinators"
+          ],
+          "exclusions": ["Double fertilisation", "Factors affecting self-pollination"],
+          "learning_outcomes": [
+            {"id": "IS-G9-2.3-a", "text": "Outline functions of parts of a flower", "domain": "knowledge"},
+            {"id": "IS-G9-2.3-b", "text": "Describe pollination", "domain": "knowledge"},
+            {"id": "IS-G9-2.3-c", "text": "Outline adaptations of flowers to pollination", "domain": "knowledge"},
+            {"id": "IS-G9-2.3-d", "text": "Explain fertilisation and fruit formation", "domain": "knowledge"},
+            {"id": "IS-G9-2.3-e", "text": "Categorise fruits and seeds by mode of dispersal", "domain": "skill"},
+            {"id": "IS-G9-2.3-f", "text": "Recognise the role of flowers in nature", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": ["How does reproduction in plants occur?"],
+          "suggested_experiences": [
+            "Study flower samples",
+            "Observe pollinators in the school compound or animations",
+            "Research effects of agrochemicals on pollinators",
+            "Sort local fruits and seeds by dispersal method"
+          ],
+          "core_competencies": ["learning_to_learn", "digital_literacy"],
+          "values": ["social_justice"],
+          "pcis": ["biodiversity", "safety_and_security"],
+          "links_to_learning_areas": ["Agriculture"],
+          "assessment_indicators": []
+        },
+        {
+          "id": "IS-G9-2.4",
+          "number": "2.4",
+          "title": "The Interdependence of Life",
+          "suggested_lessons": 18,
+          "content_scope": [
+            "Biotic factors: predation, parasitism, symbiosis, competition, saprophytism",
+            "Abiotic factors: temperature, light, water, wind, atmospheric pressure, pH, salinity",
+            "Energy flow through food chains and food webs; decomposers and nutrient recycling",
+            "Human impact: habitat change, hunting and poaching, introduction of new species"
+          ],
+          "exclusions": [],
+          "learning_outcomes": [
+            {"id": "IS-G9-2.4-a", "text": "Explain the effects of biotic and abiotic factors on living things", "domain": "knowledge"},
+            {"id": "IS-G9-2.4-b", "text": "Construct food chains and food webs", "domain": "skill"},
+            {"id": "IS-G9-2.4-c", "text": "Describe human effects on the environment", "domain": "knowledge"},
+            {"id": "IS-G9-2.4-d", "text": "Appreciate the interdependence of life", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": ["What is the role of living and non-living factors in environments?"],
+          "suggested_experiences": [
+            "Investigate local biotic interactions",
+            "Research Kenyan national parks and game reserves",
+            "Construct food chains and webs",
+            "Discuss decomposers and nutrient recycling"
+          ],
+          "core_competencies": ["citizenship", "communication_and_collaboration"],
+          "values": ["patriotism", "peace"],
+          "pcis": ["environmental_conservation"],
+          "links_to_learning_areas": ["Agriculture"],
+          "assessment_indicators": []
+        }
+      ]
+    },
+    {
+      "id": "IS-G9-3.0",
+      "number": "3.0",
+      "title": "Force and Energy",
+      "sub_strands": [
+        {
+          "id": "IS-G9-3.1",
+          "number": "3.1",
+          "title": "Curved Mirrors",
+          "suggested_lessons": 18,
+          "content_scope": [
+            "Types: concave, convex, parabolic",
+            "Terms: aperture, pole, centre of curvature, principal axis, radius of curvature, principal focus, focal length, focal plane",
+            "Locating images with ray diagrams; image characteristics for different object positions",
+            "Applications: headlamps, telescopes, surveillance mirrors"
+          ],
+          "exclusions": [],
+          "learning_outcomes": [
+            {"id": "IS-G9-3.1-a", "text": "Describe types of curved mirrors", "domain": "knowledge"},
+            {"id": "IS-G9-3.1-b", "text": "Draw ray diagrams to locate images", "domain": "skill"},
+            {"id": "IS-G9-3.1-c", "text": "Describe characteristics of images formed", "domain": "knowledge"},
+            {"id": "IS-G9-3.1-d", "text": "Explain uses of curved mirrors", "domain": "knowledge"},
+            {"id": "IS-G9-3.1-e", "text": "Appreciate applications of curved mirrors", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": ["How are curved mirrors used in day-to-day life?"],
+          "suggested_experiences": [
+            "Discuss mirror types and terms",
+            "Locate and illustrate image positions",
+            "Research applications"
+          ],
+          "core_competencies": ["self_efficacy", "communication_and_collaboration"],
+          "values": ["social_justice", "responsibility"],
+          "pcis": ["socio_economic_issues"],
+          "links_to_learning_areas": ["Pre-Technical Studies"],
+          "assessment_indicators": []
+        },
+        {
+          "id": "IS-G9-3.2",
+          "number": "3.2",
+          "title": "Waves",
+          "suggested_lessons": 16,
+          "content_scope": [
+            "Generation of waves",
+            "Longitudinal and transverse waves",
+            "Characteristics: amplitude, wavelength, frequency, period, speed, phase",
+            "The wave equation",
+            "Remote sensing",
+            "Applications in medicine, communication and cooking"
+          ],
+          "exclusions": [],
+          "learning_outcomes": [
+            {"id": "IS-G9-3.2-a", "text": "Describe how waves are generated", "domain": "knowledge"},
+            {"id": "IS-G9-3.2-b", "text": "Classify waves as longitudinal or transverse", "domain": "skill"},
+            {"id": "IS-G9-3.2-c", "text": "Describe characteristics of waves", "domain": "knowledge"},
+            {"id": "IS-G9-3.2-d", "text": "Describe remote sensing", "domain": "knowledge"},
+            {"id": "IS-G9-3.2-e", "text": "Describe applications of waves", "domain": "knowledge"},
+            {"id": "IS-G9-3.2-f", "text": "Appreciate applications of waves", "domain": "attitude"}
+          ],
+          "key_inquiry_questions": ["How are waves applied in our day-to-day life?"],
+          "suggested_experiences": [
+            "Demonstrate waves with slinky springs, ropes, water basins and sound sources",
+            "Research remote sensing",
+            "Discuss real-life applications"
+          ],
+          "core_competencies": ["learning_to_learn", "creativity_and_imagination"],
+          "values": ["respect", "peace"],
+          "pcis": ["learner_support"],
+          "links_to_learning_areas": ["Creative Arts and Sports"],
+          "assessment_indicators": []
+        }
+      ]
+    }
+  ]
+}

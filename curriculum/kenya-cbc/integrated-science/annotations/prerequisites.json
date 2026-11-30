@@ -1,0 +1,23 @@
+{
+  "_about": "TEAM ANNOTATION, not KICD content. Directed prerequisite edges used by the adaptive engine: if a learner struggles on 'to', recommend reviewing 'from'. Inferred from content overlap; teacher-editable. type 'hard' = needed to make sense of the later topic; 'soft' = helpful background.",
+  "edges": [
+    {"from": "IS-G7-1.2", "to": "IS-G7-2.2", "type": "hard", "reason": "Safe handling of chemicals before acid/base practicals"},
+    {"from": "IS-G7-1.3", "to": "IS-G8-2.1", "type": "hard", "reason": "Light microscope parts and care before preparing slides"},
+    {"from": "IS-G7-1.3", "to": "IS-G8-3.2", "type": "soft", "reason": "SI units and derived quantities underpin pressure"},
+    {"from": "IS-G7-2.1", "to": "IS-G8-1.1", "type": "hard", "reason": "Mixtures before elements and compounds"},
+    {"from": "IS-G7-2.1", "to": "IS-G8-1.2", "type": "soft", "reason": "Pure vs impure substances and boiling points"},
+    {"from": "IS-G7-2.1", "to": "IS-G9-1.3", "type": "soft", "reason": "Distillation used to soften water"},
+    {"from": "IS-G8-1.1", "to": "IS-G9-1.1", "type": "hard", "reason": "Atoms and elements before atomic structure"},
+    {"from": "IS-G9-1.1", "to": "IS-G9-1.2", "type": "soft", "reason": "Metal vs non-metal classification"},
+    {"from": "IS-G8-1.2", "to": "IS-G8-2.2", "type": "hard", "reason": "Particle movement and diffusion"},
+    {"from": "IS-G8-2.1", "to": "IS-G8-2.2", "type": "hard", "reason": "Cell structure before movement across membranes"},
+    {"from": "IS-G8-2.1", "to": "IS-G9-2.1", "type": "hard", "reason": "Cell organelles before chloroplast and leaf structure"},
+    {"from": "IS-G8-2.2", "to": "IS-G9-2.1", "type": "soft", "reason": "Diffusion of gases in leaves"},
+    {"from": "IS-G8-2.2", "to": "IS-G9-2.2", "type": "soft", "reason": "Absorption of digested food"},
+    {"from": "IS-G7-3.1", "to": "IS-G8-2.3", "type": "hard", "reason": "Reproductive system parts before menstrual cycle and fertilisation"},
+    {"from": "IS-G9-2.1", "to": "IS-G9-2.4", "type": "hard", "reason": "Producers in food chains"},
+    {"from": "IS-G9-2.2", "to": "IS-G9-2.4", "type": "soft", "reason": "Modes of nutrition map to feeding relationships"},
+    {"from": "IS-G7-4.1", "to": "IS-G8-3.1", "type": "hard", "reason": "Electrical energy before energy transformation"},
+    {"from": "IS-G8-3.1", "to": "IS-G9-3.2", "type": "soft", "reason": "Energy carried by waves"}
+  ]
+}
