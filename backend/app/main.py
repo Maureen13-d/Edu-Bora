@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException
@@ -9,7 +10,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import auth, config, learning
+from . import auth, config, learning, study
 from .ai import bank
 from .ai.generator import JSON_FIELDS, create_resource, generate_pack, get_lesson, personalisation_key
 from .ai.prompts import INTERESTS
@@ -28,11 +29,26 @@ class LoginIn(BaseModel):
     password: str
 
 
+AVATARS = ["lion", "elephant", "giraffe", "zebra", "cheetah", "rhino", "hippo", "monkey", "owl", "flamingo",
+           "robot", "astronaut"]
+
+
 class ProfileIn(BaseModel):
     grade: int = Field(ge=7, le=9)
-    interest: str
+    interests: list[str] = []          # 1 to 3; the first is the default for lessons
+    interest: str | None = None        # older clients send a single interest
+    avatar: str | None = None
     language: str = "en"
     difficult_topics: list[str] = []
+
+
+class StudyStartIn(BaseModel):
+    sub_strand_id: str
+    resource_id: int | None = None
+
+
+class StudyTickIn(BaseModel):
+    seconds: int
 
 
 class AnswersIn(BaseModel):
@@ -67,7 +83,7 @@ class AssignIn(BaseModel):
 # ---------- helpers ----------
 def _profile(user_id: int) -> dict | None:
     return row_to_dict(get_conn().execute("SELECT * FROM student_profiles WHERE user_id=?", (user_id,)).fetchone(),
-                       ("difficult_topics",))
+                       ("difficult_topics", "interests"))
 
 
 def _require_profile(user: dict) -> dict:
@@ -122,7 +138,7 @@ def me(user: dict = Depends(auth.current_user)):
 @app.get("/api/options")
 def options():
     return {"interests": {k: v.split(" such as")[0].capitalize() for k, v in INTERESTS.items()},
-            "languages": {"en": "English", "sw": "Kiswahili"}}
+            "languages": {"en": "English", "sw": "Kiswahili"}, "avatars": AVATARS}
 
 
 @app.get("/api/curriculum/{grade}")
@@ -146,17 +162,21 @@ def analytics():
 # ---------- student ----------
 @app.post("/api/student/profile")
 def save_profile(body: ProfileIn, user: dict = Depends(auth.require_student)):
-    if body.interest not in INTERESTS:
-        raise HTTPException(status_code=422, detail="Unknown interest")
+    interests = list(dict.fromkeys(body.interests or ([body.interest] if body.interest else [])))
+    if not 1 <= len(interests) <= 3 or any(i not in INTERESTS for i in interests):
+        raise HTTPException(status_code=422, detail="Choose 1 to 3 interests from the list")
+    if body.avatar is not None and body.avatar not in AVATARS:
+        raise HTTPException(status_code=422, detail="Unknown avatar")
     if body.language not in ("en", "sw"):
         raise HTTPException(status_code=422, detail="Language must be en or sw")
     conn = get_conn()
     conn.execute(
-        """INSERT INTO student_profiles (user_id, grade, interest, language, difficult_topics, updated_at)
-           VALUES (?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET grade=excluded.grade,
-           interest=excluded.interest, language=excluded.language,
+        """INSERT INTO student_profiles (user_id, grade, interest, interests, avatar, language, difficult_topics, updated_at)
+           VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET grade=excluded.grade,
+           interest=excluded.interest, interests=excluded.interests, avatar=excluded.avatar, language=excluded.language,
            difficult_topics=excluded.difficult_topics, updated_at=excluded.updated_at""",
-        (user["id"], body.grade, body.interest, body.language, json.dumps(body.difficult_topics), now()))
+        (user["id"], body.grade, interests[0], json.dumps(interests), body.avatar, body.language,
+         json.dumps(body.difficult_topics), now()))
     conn.commit()
     return _profile(user["id"])
 
@@ -200,12 +220,13 @@ def progress(user: dict = Depends(auth.require_student)):
     attempts = [dict(r) for r in get_conn().execute(
         "SELECT id, sub_strand_id, kind, score, total, created_at FROM attempts WHERE user_id=? ORDER BY id DESC LIMIT 10",
         (user["id"],))]
-    return {"profile": p, "topics": topics, "recent_attempts": attempts,
+    return {"profile": p, "topics": topics, "recent_attempts": attempts, "study": study.summary(user["id"]),
             "recommendation": learning.recommend(user["id"], p["grade"], p["difficult_topics"])}
 
 
 @app.get("/api/student/lesson/{sub_strand_id}")
-def lesson(sub_strand_id: str, level: str | None = None, user: dict = Depends(auth.require_student)):
+def lesson(sub_strand_id: str, level: str | None = None, interest: str | None = None,
+           user: dict = Depends(auth.require_student)):
     p = _require_profile(user)
     kb = get_kb()
     try:
@@ -214,7 +235,10 @@ def lesson(sub_strand_id: str, level: str | None = None, user: dict = Depends(au
         raise HTTPException(status_code=404, detail="Unknown topic")
     lvl = level if level in ("foundation", "core", "stretch") else \
         learning.level_for(learning.sub_strand_mastery(user["id"]).get(sub_strand_id))
-    out = get_lesson(user["id"], sub_strand_id, p["interest"], lvl, p["language"])
+    chosen = p.get("interests") or [p["interest"]]
+    use_interest = interest if interest in chosen else chosen[0]
+    out = get_lesson(user["id"], sub_strand_id, use_interest, lvl, p["language"])
+    out["interest"], out["interests"] = use_interest, chosen
     out["topic"] = {"id": s.id, "title": s.title, "grade": s.grade, "strand": s.strand_title,
                     "outcomes": list(s.learning_outcomes)}
     out["level"] = lvl
@@ -246,12 +270,31 @@ def submit_quiz(resource_id: int, body: AnswersIn, user: dict = Depends(auth.req
             "recommendation": learning.recommend(user["id"], p["grade"], p["difficult_topics"])}
 
 
+@app.post("/api/student/study/start")
+def study_start(body: StudyStartIn, user: dict = Depends(auth.require_student)):
+    try:
+        get_kb().get(body.sub_strand_id)
+    except KeyError:
+        raise HTTPException(status_code=404, detail="Unknown topic")
+    return {"session_id": study.start(user["id"], body.sub_strand_id, body.resource_id)}
+
+
+@app.post("/api/student/study/{session_id}")
+def study_tick(session_id: int, body: StudyTickIn, user: dict = Depends(auth.require_student)):
+    total = study.add_seconds(user["id"], session_id, body.seconds)
+    if total is None:
+        raise HTTPException(status_code=404, detail="Study session not found")
+    return {"seconds": total}
+
+
 # ---------- teacher ----------
 @app.get("/api/teacher/overview")
 def teacher_overview(user: dict = Depends(auth.require_teacher)):
     conn, kb = get_conn(), get_kb()
     students = []
-    for s in conn.execute("""SELECT u.id, u.display_name, u.is_simulated, p.grade, p.interest, p.language
+    minutes = {r["user_id"]: round(r["s"] / 60, 1) for r in conn.execute(
+        "SELECT user_id, SUM(seconds) AS s FROM study_sessions GROUP BY user_id")}
+    for s in conn.execute("""SELECT u.id, u.display_name, u.is_simulated, p.grade, p.interest, p.avatar, p.language
                              FROM users u LEFT JOIN student_profiles p ON p.user_id = u.id
                              WHERE u.role='student' ORDER BY u.display_name"""):
         m = learning.sub_strand_mastery(s["id"])
@@ -262,7 +305,8 @@ def teacher_overview(user: dict = Depends(auth.require_teacher)):
                                    "below_expectations": weak,
                                    # flag: overall below 50%, or two or more topics below expectations
                                    "needs_support": (avg is not None and avg < 0.5) or len(weak) >= 2,
-                                   "last_active": last})
+                                   "last_active": last, "study_minutes": minutes.get(s["id"], 0),
+                                   "improvement": _improvement(s["id"])})
     topics = []
     for r in conn.execute("""SELECT sub_strand_id, AVG(m) AS avg_m, COUNT(*) AS n,
                              SUM(CASE WHEN m < 0.6 THEN 1 ELSE 0 END) AS struggling
@@ -284,6 +328,60 @@ def teacher_overview(user: dict = Depends(auth.require_teacher)):
             "approved": st.get("approved", 0), "awaiting_review": st.get("draft", 0), "rejected": st.get("rejected", 0),
         },
         "ai": provider_status(),
+        "class": _class_stats(students),
+    }
+
+
+def _improvement(user_id: int) -> float | None:
+    """Average change in quiz score (first vs latest attempt) across topics tried at least twice."""
+    by_topic: dict[str, list[float]] = {}
+    for r in get_conn().execute("SELECT sub_strand_id, score, total FROM attempts WHERE user_id=? AND kind='quiz' "
+                                "AND total > 0 ORDER BY id", (user_id,)):
+        by_topic.setdefault(r["sub_strand_id"], []).append(r["score"] / r["total"])
+    deltas = [v[-1] - v[0] for v in by_topic.values() if len(v) >= 2]
+    return round(sum(deltas) / len(deltas), 3) if deltas else None
+
+
+def _class_stats(students: list[dict]) -> dict:
+    conn, kb = get_conn(), get_kb()
+    grades: dict[str, int] = {}
+    for st in students:
+        key = f"Grade {st['grade']}" if st["grade"] else "Not set up"
+        grades[key] = grades.get(key, 0) + 1
+    strand_results: dict[str, dict] = {}
+    for r in conn.execute("SELECT sub_strand_id, score, total FROM attempts WHERE kind='quiz' AND total > 0"):
+        strand = kb.get(r["sub_strand_id"]).strand_title
+        ratio = r["score"] / r["total"]
+        b = strand_results.setdefault(strand, {"mastered": 0, "getting_there": 0, "needs_help": 0})
+        b["mastered" if ratio >= 0.8 else "getting_there" if ratio >= 0.5 else "needs_help"] += 1
+    strand_mastery: dict[str, list[float]] = {}
+    for r in conn.execute("SELECT sub_strand_id, AVG(mastery) AS m FROM outcome_mastery GROUP BY user_id, sub_strand_id"):
+        strand_mastery.setdefault(kb.get(r["sub_strand_id"]).strand_title, []).append(r["m"])
+    scored = [s for s in students if s["avg_mastery"] is not None]
+
+    def pick(key, reverse=True, cond=lambda s: True):
+        pool = [s for s in students if s.get(key) is not None and cond(s)]
+        return max(pool, key=lambda s: s[key]) if reverse and pool else (min(pool, key=lambda s: s[key]) if pool else None)
+
+    week_ago = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat(timespec="seconds")
+    active = {r["user_id"] for r in conn.execute(
+        "SELECT user_id FROM attempts WHERE created_at >= ? UNION SELECT user_id FROM study_sessions WHERE started_at >= ?",
+        (week_ago, week_ago))}
+    card = lambda s, key: s and {"id": s["id"], "name": s["display_name"], "avatar": s["avatar"], "grade": s["grade"],
+                                 "value": s[key], "is_simulated": s["is_simulated"]}
+    return {
+        "avg_mastery": round(sum(s["avg_mastery"] for s in scored) / len(scored), 3) if scored else None,
+        "minutes_this_week": study.minutes_since(None, 7),
+        "active_this_week": len(active),
+        "grades": grades,
+        "strand_results": strand_results,
+        "strand_mastery": {k: round(sum(v) / len(v), 3) for k, v in strand_mastery.items()},
+        "spotlight": {
+            "top_mastery": card(pick("avg_mastery"), "avg_mastery"),
+            "most_improved": card(pick("improvement", cond=lambda s: s["improvement"] > 0), "improvement"),
+            "most_time": card(pick("study_minutes", cond=lambda s: s["study_minutes"] > 0), "study_minutes"),
+            "needs_most": card(pick("avg_mastery", reverse=False), "avg_mastery"),
+        },
     }
 
 
@@ -306,6 +404,7 @@ def teacher_student(student_id: int, user: dict = Depends(auth.require_teacher))
     assignments = [dict(r) for r in conn.execute("SELECT * FROM assignments WHERE student_id=? ORDER BY id DESC",
                                                  (student_id,))]
     return {"student": dict(u), "profile": p, "topics": topics, "attempts": attempts, "assignments": assignments,
+            "study": study.summary(student_id),
             "recommendation": learning.recommend(student_id, grade, p["difficult_topics"] if p else [])}
 
 

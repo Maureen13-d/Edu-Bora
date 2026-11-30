@@ -8,24 +8,26 @@ All JSON. Authenticated calls send `Authorization: Bearer <token>` from `/api/au
 | GET | /api/health | Status and active AI provider |
 | POST | /api/auth/login | `{username, password}` → `{token, role, display_name, user_id}` |
 | GET | /api/me | Current user (+ profile for students) |
-| GET | /api/options | Interest and language choices |
+| GET | /api/options | Interest, language and avatar choices |
 | GET | /api/curriculum/{grade} | Sub-strands with outcomes, restricted flag, SDG 12 hook |
 | GET | /api/analytics | Dataset findings (`data-science/outputs/analytics.json`) |
 
 ## Student
 | Method | Path | Purpose |
 |---|---|---|
-| POST | /api/student/profile | `{grade, interest, language, difficult_topics[]}` |
+| POST | /api/student/profile | `{grade, interests[1–3], avatar, language, difficult_topics[]}`. The first interest is the default for lessons. `interest` (single) is still accepted |
 | GET | /api/student/diagnostic | One question per topic in the grade (no answers sent) |
 | POST | /api/student/diagnostic | `{answers: {question_id: option_index}}` → results + recommendation |
-| GET | /api/student/progress | Mastery per topic, recent attempts, recommendation |
-| GET | /api/student/lesson/{sub_strand_id}?level= | Reused or newly generated lesson pack (quiz answers removed) |
+| GET | /api/student/progress | Mastery per topic, recent attempts, recommendation, `study` (total minutes, minutes per strand, top topics, 16-week calendar, sessions this month, streak) |
+| GET | /api/student/lesson/{sub_strand_id}?level=&interest= | Reused or newly generated lesson pack (quiz answers removed); `interest` must be one of the learner's interests |
+| POST | /api/student/study/start | `{sub_strand_id, resource_id}` → `{session_id}`: starts timing a lesson |
+| POST | /api/student/study/{session_id} | `{seconds}` adds visible time (max 120 s per call, 3 h per session) |
 | POST | /api/student/quiz/{resource_id} | `{answers: [option_index]}` → per-question feedback, mastery before/after, recommendation |
 
 ## Teacher
 | Method | Path | Purpose |
 |---|---|---|
-| GET | /api/teacher/overview | Students, needs-support flags, hardest topics, resource-efficiency metrics |
+| GET | /api/teacher/overview | Students (with avatar, study minutes, improvement), needs-support flags, hardest topics, resource efficiency, `class` (grades, quiz results by strand, mastery by strand, spotlight, study this week) |
 | GET | /api/teacher/students/{id} | Mastery per topic, weakest outcomes, attempts, assignments |
 | GET | /api/teacher/resources?status= | Library list with times served |
 | GET | /api/teacher/resources/{id} | Full pack incl. answers and warnings |

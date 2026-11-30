@@ -63,4 +63,5 @@ Branch per task, open a pull request, merge after review. Read `docs/HANDOVER.md
 Code is MIT-licensed (see `LICENSE`). **Exceptions:**
 - `curriculum/` is structured from KICD curriculum designs, © Kenya Institute of Curriculum Development, all rights reserved. It is included for educational, non-commercial hackathon use with citations and is **not** covered by the MIT licence. Do not commit the KICD PDFs.
 - `data-science/datasets/raw/` holds datasets provided by the hackathon organisers; their original terms apply.
+- Avatars in `backend/static/avatars.js` are original drawings made for Edu-Bora. Fonts (Baloo 2, Nunito) load from Google Fonts under the SIL Open Font License.
 - `backend/static/chart.umd.min.js` is Chart.js (MIT); `d3.min.js` is d3 (ISC); `topojson-client.min.js` is topojson-client (ISC); `world-110m.json` is derived from Natural Earth via world-atlas (public domain).
