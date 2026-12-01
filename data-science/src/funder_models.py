@@ -13,7 +13,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans
-from sklearn.metrics import adjusted_rand_score
+from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
+from sklearn.metrics import accuracy_score, adjusted_rand_score
 
 ROOT = Path(__file__).resolve().parents[1]
 PROC = ROOT / "datasets" / "processed"
@@ -165,6 +166,152 @@ def pace(t: pd.DataFrame) -> pd.DataFrame:
     return t.join(p)
 
 
+def _panel() -> pd.DataFrame:
+    """Country-years from 2000 on, with the sex split kept. Placeholder back-casts (0.01) are dropped.
+
+    Learning-adjusted years and the out-of-school sex split are joined from the other files
+    only when that country already has a figure in an earlier or equal year. They are not used
+    to fill a missing enrolment rate.
+    """
+    g = pd.read_csv(PROC / "gender_edu_gap.csv")
+    g = g[g.is_country & (g.year >= TREND_FROM)].dropna(subset=["secondary_ner_f", "secondary_ner_m"])
+    g = g[(g.secondary_ner_f > 0.5) & (g.secondary_ner_m > 0.5)].copy()
+    g["sec"] = (g.secondary_ner_f + g.secondary_ner_m) / 2
+    g["gap"] = g.secondary_ner_f - g.secondary_ner_m
+
+    lays = pd.read_csv(PROC / "learning_adjusted_years.csv")
+    lays = lays[lays.is_country].dropna(subset=["lays"])[["code", "year", "lays"]].sort_values("year")
+    oos = pd.read_csv(PROC / "out_of_school_children.csv")
+    oos = oos[oos.is_country].dropna(subset=["oosc_f", "oosc_m"])
+    oos = oos[(oos.oosc_f + oos.oosc_m) > 0].copy()
+    oos["girls_share"] = oos.oosc_f / (oos.oosc_f + oos.oosc_m)
+    oos = oos.sort_values("year")[["code", "year", "girls_share"]]
+
+    def asof(table: pd.DataFrame, value: str, code: str, year: int):
+        hit = table[(table.code == code) & (table.year <= year)]
+        if hit.empty:
+            return None
+        return float(hit.iloc[-1][value])
+
+    rows = []
+    for code, d in g.groupby("code"):
+        d = d.sort_values("year")
+        prev = None
+        seen = []
+        for rec in d.itertuples(index=False):
+            if prev is not None:
+                lays_v = asof(lays, "lays", code, int(prev.year))
+                girls_v = asof(oos, "girls_share", code, int(prev.year))
+                delta = (prev.sec - seen[-2]) if len(seen) >= 2 else 0.0
+                rows.append({
+                    "code": code, "year": int(rec.year), "sec": float(rec.sec),
+                    "prev_sec": float(prev.sec), "prev_gap": float(prev.gap), "prev_year": int(prev.year),
+                    "delta": float(delta), "has_delta": int(len(seen) >= 2),
+                    "n_obs": len(seen), "span": int(prev.year) - int(seen and d.year.iloc[0]),
+                    "lays": 0.0 if lays_v is None else lays_v, "has_lays": int(lays_v is not None),
+                    "girls_share": 0.0 if girls_v is None else girls_v, "has_oos": int(girls_v is not None),
+                    "declined": int(float(rec.sec) < float(prev.sec) - 0.5),
+                    "gap_now": float(rec.gap),
+                })
+            seen.append(float(rec.sec))
+            prev = rec
+    return pd.DataFrame(rows)
+
+
+FEATURES = ["prev_sec", "prev_gap", "prev_year", "delta", "has_delta", "n_obs", "span", "lays", "has_lays", "girls_share", "has_oos"]
+
+
+def forecast_check() -> dict:
+    """Hold out each country's latest secondary enrolment year.
+
+    A straight line fitted on that country's earlier years is the baseline. A small random forest
+    sees those earlier years across countries, plus learning-adjusted years and the out-of-school
+    sex split where an earlier figure exists. The map's pace is not replaced by either guess.
+    """
+    panel = _panel()
+    if panel.empty:
+        return {"ok": False, "note": "No country-years to check."}
+    last_year = panel.groupby("code")["year"].transform("max")
+    test = panel[panel.year == last_year].copy()
+    # Enough history, and a recent held-out year, matching the countries the pace line is willing to judge.
+    keep = []
+    for code, d in panel.groupby("code"):
+        held = d[d.year == d.year.max()]
+        earlier = d[d.year < d.year.max()]
+        if held.empty or int(held.year.iloc[0]) < RECENT_FROM:
+            continue
+        if len(earlier) < TREND_MIN_POINTS or (earlier.year.max() - earlier.year.min()) < TREND_MIN_SPAN:
+            continue
+        keep.append(code)
+    test = test[test.code.isin(keep)]
+    line_err, forest_err, declined_true, declined_hat, base_hat, scored = [], [], [], [], [], []
+    for year, group in test.groupby("year"):
+        # Earlier years only, including earlier years of the countries being tested. Their hidden year is not in here.
+        train = panel[panel.year < year]
+        if len(train) < 40:
+            continue
+        reg = RandomForestRegressor(n_estimators=300, max_depth=5, min_samples_leaf=8, random_state=SEED, n_jobs=1)
+        clf = RandomForestClassifier(n_estimators=300, max_depth=5, min_samples_leaf=8, random_state=SEED, n_jobs=1)
+        reg.fit(train[FEATURES], train["sec"])
+        clf.fit(train[FEATURES], train["declined"])
+        majority = int(train["declined"].mean() >= 0.5)
+        pred = reg.predict(group[FEATURES])
+        klass = clf.predict(group[FEATURES])
+        for i, rec in enumerate(group.itertuples(index=False)):
+            hist = panel[(panel.code == rec.code) & (panel.year < rec.year)].sort_values("year")
+            slope = float(np.polyfit(hist.prev_year, hist.prev_sec, 1)[0]) if len(hist) >= 2 else 0.0
+            # The line continues from the last observed rate, one step of the fitted yearly change.
+            guess = float(hist.prev_sec.iloc[-1]) + slope * (rec.year - int(hist.prev_year.iloc[-1]))
+            line_err.append(abs(guess - rec.sec))
+            forest_err.append(abs(float(pred[i]) - rec.sec))
+            scored.append(rec.code)
+            declined_true.append(int(rec.declined))
+            declined_hat.append(int(klass[i]))
+            base_hat.append(majority)
+    if not line_err:
+        return {"ok": False, "note": "Not enough history for a held-out check."}
+    mae_line = float(np.mean(line_err))
+    mae_forest = float(np.mean(forest_err))
+    acc_forest = float(accuracy_score(declined_true, declined_hat))
+    acc_base = float(accuracy_score(declined_true, base_hat))
+    right_forest = int(np.sum(np.array(declined_true) == np.array(declined_hat)))
+    right_base = int(np.sum(np.array(declined_true) == np.array(base_hat)))
+    winner = "random forest" if mae_forest + 0.05 < mae_line else "straight line"
+    used = "The pace on the map stays the straight line. The check does not relabel any country."
+    # Girls at least 5 points behind boys in the held-out year, from the sex columns in the enrolment file.
+    girls_behind = int((test[test.code.isin(scored)]["gap_now"] <= -5).sum())
+    mae_line_r, mae_forest_r = round(mae_line, 2), round(mae_forest, 2)
+    acc_f_r, acc_b_r = round(acc_forest, 2), round(acc_base, 2)
+    n = len(line_err)
+    fell = int(sum(declined_true))
+    sentences = [
+        f"We hid the latest secondary enrolment year for {n} countries and asked two methods to guess it.",
+        f"A straight line through the earlier years missed by {mae_line_r} points on average. A random forest missed by {mae_forest_r} points. It used those earlier years, and, where an earlier figure exists, learning-adjusted years and the out-of-school sex split from the other files.",
+        f"The closer guess is the {winner}. {used}",
+        f"Enrolment fell in the hidden year in {fell} of {n} countries. The forest got {right_forest} of {n} right. Guessing the more common answer got {right_base} of {n} right.",
+        f"Girls' secondary enrolment was at least 5 points below boys' in {girls_behind} of {n} countries. That split is already in the enrolment file. It does not change the pace colours.",
+    ]
+    if right_forest <= right_base:
+        sentences.append("The forest does not beat that simple guess, so it is not used to label a country.")
+    return {
+        "ok": True,
+        "countries": n,
+        "mae_line": mae_line_r,
+        "mae_forest": mae_forest_r,
+        "winner": winner,
+        "declined": fell,
+        "accuracy_forest": acc_f_r,
+        "accuracy_majority": acc_b_r,
+        "right_forest": right_forest,
+        "right_majority": right_base,
+        "forest_beats_majority": right_forest > right_base,
+        "girls_behind_by_5": girls_behind,
+        "features": FEATURES,
+        "rules": "Latest year held out. Training uses only earlier years. Placeholder rates at or below 0.5 are dropped. A fall is more than 0.5 points. The map pace is unchanged.",
+        "sentences": sentences,
+    }
+
+
 def morans_i(values: pd.Series, adjacency: dict, perms: int, rng) -> dict:
     codes = [c for c in values.index if any(n in values.index for n in adjacency.get(c, []))]
     idx = {c: i for i, c in enumerate(codes)}
@@ -287,6 +434,7 @@ def main():
                  "data_too_old": int((t.pace_status == "data_too_old").sum())},
         "clustering": {k: {kk: vv for kk, vv in v.items() if kk != "local"} for k, v in clustering.items()},
         "hotspots": sorted(c for c, v in clustering["priority_score"]["local"].items() if v["cluster"] == "high-high"),
+        "forecast_check": forecast_check(),
         "counts": {"countries_listed": len(countries), "complete": int(len(complete))},
         "caveats": [
             "Enrolment drop-off compares primary and secondary net enrolment rates in the latest year since 2015. "

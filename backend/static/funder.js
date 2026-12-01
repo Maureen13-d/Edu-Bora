@@ -51,26 +51,49 @@ function legendHtml(layer) {
 
 function drawMap(el, layer) {
   el.innerHTML = "";
-  const width = el.clientWidth || 900, height = Math.round(width * 0.5);
+  const width = el.clientWidth || 900;
+  const height = Math.round(Math.min(width * 0.72, 560));
   const geo = topojson.feature(FD.world, FD.world.objects.countries);
   geo.features = geo.features.filter(f => f.properties.name !== "Antarctica");
-  const proj = d3.geoNaturalEarth1().fitSize([width, height], geo);
+  const proj = d3.geoOrthographic().scale(height * 0.46).translate([width / 2, height / 2]).clipAngle(90).rotate([-22, -6]);
   const path = d3.geoPath(proj);
   const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${width} ${height}`).attr("width", "100%").attr("role", "img")
-    .attr("aria-label", "World map of education priorities");
+    .attr("aria-label", "Globe of education priorities. Drag to turn it.");
   const tip = d3.select(el).append("div").attr("class", "maptip hidden");
-  svg.append("g").selectAll("path").data(geo.features).join("path")
-    .attr("d", path).attr("fill", f => countryColor(FD.byCode[f.properties.iso3], layer))
-    .attr("stroke", "#fff").attr("stroke-width", 0.5)
-    .style("cursor", f => FD.byCode[f.properties.iso3] ? "pointer" : "default")
-    .on("mousemove", (ev, f) => {
+  svg.append("defs").append("radialGradient").attr("id", "ocean").attr("cx", "38%").attr("cy", "36%")
+    .html(`<stop offset="0%" stop-color="#f4fbff"/><stop offset="55%" stop-color="#c5ddf5"/><stop offset="100%" stop-color="#8fb4d8"/>`);
+  svg.append("circle").attr("class", "globe-sea").attr("cx", width / 2).attr("cy", height / 2).attr("r", proj.scale())
+    .attr("fill", "url(#ocean)").attr("stroke", "#6f97bf").attr("stroke-width", 1.5);
+  const graticule = svg.append("path").datum(d3.geoGraticule10()).attr("fill", "none").attr("stroke", "#d5e4f4").attr("stroke-width", 0.6);
+  const countries = svg.append("g").selectAll("path").data(geo.features).join("path")
+    .attr("class", "country")
+    .attr("fill", f => countryColor(FD.byCode[f.properties.iso3], layer))
+    .attr("stroke", f => {
+      const c = FD.byCode[f.properties.iso3];
+      return layer === "pace" && c && c.pace && (c.pace.status === "too_slow" || c.pace.status === "going_backwards") ? "#4a2c22" : "#fff";
+    })
+    .attr("stroke-width", f => {
+      const c = FD.byCode[f.properties.iso3];
+      return layer === "pace" && c && c.pace && (c.pace.status === "going_backwards") ? 1.1 : 0.4;
+    })
+    .style("cursor", f => FD.byCode[f.properties.iso3] ? "pointer" : "default");
+  const redraw = () => { graticule.attr("d", path); countries.attr("d", path); };
+  redraw();
+  let moved = 0;
+  countries.on("mousemove", (ev, f) => {
       const c = FD.byCode[f.properties.iso3];
       const [x, y] = d3.pointer(ev, el);
       tip.classed("hidden", false).style("left", (x + 12) + "px").style("top", (y + 12) + "px")
         .html(`<b>${esc(c?.name || f.properties.name)}</b><br>${tipLine(c, layer)}`);
     })
     .on("mouseleave", () => tip.classed("hidden", true))
-    .on("click", (ev, f) => { if (FD.byCode[f.properties.iso3]) go("brief", f.properties.iso3); });
+    .on("click", (ev, f) => { if (moved < 5 && FD.byCode[f.properties.iso3]) go("brief", f.properties.iso3); });
+  svg.call(d3.drag().on("start", () => { moved = 0; tip.classed("hidden", true); }).on("drag", (ev) => {
+    moved += Math.abs(ev.dx) + Math.abs(ev.dy);
+    const r = proj.rotate();
+    proj.rotate([r[0] + ev.dx * 0.4, Math.max(-70, Math.min(70, r[1] - ev.dy * 0.35))]);
+    redraw();
+  }));
 }
 
 function tipLine(c, layer) {
@@ -81,7 +104,7 @@ function tipLine(c, layer) {
   return c.hotspot ? esc(c.hotspot) : "Not scored";
 }
 
-async function viewFunders(layer = "type") {
+async function viewFunders(layer = "pace") {
   const token = routeToken;
   navFor("funders");
   $app.innerHTML = `<div class="card"><p>Loading country data…</p></div>`;
@@ -100,12 +123,18 @@ async function viewFunders(layer = "type") {
       <div class="kpi"><div class="v" style="color:var(--ae)">${offPace} of ${p.assessed}</div><div class="l">too slow or going backwards for universal secondary by 2030</div></div>
       <div class="kpi"><div class="v">${cl.clustered ? "Yes" : "No"}</div><div class="l">do the worst-off countries cluster? (Moran's I ${cl.I}, p ${cl.p_value < 0.001 ? "< 0.001" : "= " + cl.p_value})</div></div>
     </div>
+    ${s.forecast_check && s.forecast_check.ok ? `<div class="card"><h2 style="margin-top:0">The latest year, checked</h2>
+      ${s.forecast_check.sentences.map(x => `<p>${esc(x)}</p>`).join("")}
+      <p class="muted small">${esc(s.forecast_check.rules)}</p>
+      <button class="btn secondary" id="insight-go">Ask a model to rephrase this</button>
+      <div id="insight-out"></div></div>` : ""}
     <div class="card">
-      <div class="row spread"><h2 style="margin:0">Map</h2>
+      <div class="row spread"><h2 style="margin:0">Globe</h2>
         <div class="chips" id="layers">${[["type", "Problem type"], ["priority", "Priority score"], ["pace", "Pace to 2030"], ["hotspot", "Hot spots"]].map(([k, l]) => `<button class="chip ${k === layer ? "on" : ""}" data-l="${k}">${l}</button>`).join("")}</div></div>
       <div class="row" style="margin-top:10px">
         <input id="csearch" list="clist" placeholder="Find a country…" style="max-width:280px"><datalist id="clist">${FD.countries.map(c => `<option value="${esc(c.name)}">`).join("")}</datalist>
       </div>
+      <p class="small" style="margin:8px 0 0">Drag the globe. On the pace colours, amber is too slow for 2030 and red is going backwards. Those countries are still behind. Click one for its brief.</p>
       <div id="map" class="mapbox"></div>
       <div class="row" style="flex-wrap:wrap;margin-top:8px">${legendHtml(layer)}</div>
     </div>
@@ -138,6 +167,8 @@ async function viewFunders(layer = "type") {
     <div class="card"><h3>What this data cannot tell you</h3><ul class="limits">${s.caveats.map(c => `<li>${esc(c)}</li>`).join("")}<li>${esc(FD.evidence.cards.find(x => x.id === "D01").finding)}</li></ul></div>`;
 
   drawMap(document.getElementById("map"), layer);
+  const insight = document.getElementById("insight-go");
+  if (insight) insight.onclick = () => loadForecastInsight(insight);
   bindAsk();
   $app.querySelectorAll("#layers .chip").forEach(b => b.onclick = () => viewFunders(b.dataset.l));
   $app.querySelectorAll("[data-c]").forEach(el => el.onclick = (ev) => { ev.preventDefault(); go("brief", el.dataset.c); });
@@ -151,6 +182,19 @@ async function viewFunders(layer = "type") {
     data: { labels: ["Countries"], datasets: keys.map(k => ({ label: PACE_LABELS[k][0], data: [p[k]], backgroundColor: PACE_LABELS[k][1] })) },
     options: { indexAxis: "y", plugins: { legend: { position: "bottom" } }, scales: { x: { stacked: true }, y: { stacked: true, display: false } } },
   }));
+}
+
+async function loadForecastInsight(btn) {
+  const out = document.getElementById("insight-out");
+  btn.disabled = true; btn.textContent = "Asking…";
+  try {
+    const r = await (await fetch("/api/funder/insight", { method: "POST" })).json();
+    if (r.detail) throw new Error(r.detail);
+    const fromModel = r.source && r.source !== "check";
+    out.innerHTML = `<p style="margin-top:12px"><span class="pill ${fromModel ? "" : "gray"}">${fromModel ? "Rephrased by " + esc(r.source) : "No model is connected. The sentences above are the check, and no number was added."}</span></p>`
+      + (fromModel ? (r.sentences || []).map(s => `<p>${esc(s)}</p>`).join("") : "");
+    btn.textContent = "Done";
+  } catch (e) { toast(e.message); btn.disabled = false; btn.textContent = "Ask a model to rephrase this"; }
 }
 
 function cardHtml(card) {

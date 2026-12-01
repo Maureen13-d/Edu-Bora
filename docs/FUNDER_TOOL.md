@@ -23,6 +23,7 @@ A public page (no sign-in) that helps a funder or programme officer decide **whi
 | Pace | Linear trend of secondary net enrolment since 2000 (≥ 3 points over ≥ 8 years); needed pace = (100 − latest) ÷ (2030 − latest year) | Of 101 assessable: 16 on pace, 70 too slow, 15 going backwards; 33 have data too old |
 | Priority score | Mean of three min-max scaled measures (drop-off, learning gap, adults with no schooling), scaled 0–100 | Robust top 15 (≥ 80% of 2,000 random weightings): 12 countries |
 | Clustering | Global Moran's I with row-standardised land-border weights and 9,999 permutations; local Moran (LISA) with 999 conditional permutations, p < 0.05 | Priority I = 0.90, learning-adjusted years I = 0.78, drop-off I = 0.76, all p < 0.001; 12 hot spots |
+| Held-out check | Each country's latest secondary enrolment year is hidden. A straight line on the earlier years is compared with a random forest (depth 5) that may also use learning-adjusted years and the out-of-school sex split from the other files, and only from earlier years. A fall is classified the same way and compared with the majority guess. | Line misses by 2.68 points, forest by 1.85, on 101 countries. The forest does not beat the majority guess on whether enrolment fell (79 of 101 either way). The globe still uses the straight line. |
 
 ## Headline figures: where each one comes from
 Every figure below is recomputed by `python data-science/src/pipeline.py && python data-science/src/funder_models.py` from the raw CSVs.

@@ -72,6 +72,19 @@ def test_kenya_is_flagged_not_scored(data):
     assert any("2009" in n for n in ken["data_notes"])
 
 
+def test_forecast_check_does_not_relabel_the_map(data):
+    _, summary, _ = data
+    fc = summary["forecast_check"]
+    assert fc["ok"] is True
+    assert fc["countries"] == summary["pace"]["assessed"]
+    closer = "random forest" if fc["mae_forest"] + 0.05 < fc["mae_line"] else "straight line"
+    assert fc["winner"] == closer
+    assert fc["forest_beats_majority"] == (fc["right_forest"] > fc["right_majority"])
+    text = " ".join(fc["sentences"])
+    assert "does not relabel" in text
+    assert str(fc["mae_line"]) in text and str(fc["mae_forest"]) in text
+
+
 def test_clustering_claim_backed_by_test(data):
     _, summary, _ = data
     c = summary["clustering"]["priority_score"]

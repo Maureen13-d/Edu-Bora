@@ -214,6 +214,13 @@ def funder_brief(code: str, request: Request):
     return evidence.brief(code.upper())
 
 
+@app.post("/api/funder/insight")
+def funder_insight(request: Request):
+    if evidence.rate_limited("insight:" + (request.client.host if request.client else "?"), limit=10):
+        raise HTTPException(status_code=429, detail="Too many requests, try again in a minute")
+    return evidence.explain_check()
+
+
 @app.post("/api/funder/ask")
 def funder_ask(body: AskIn, request: Request):
     if evidence.rate_limited("ask:" + (request.client.host if request.client else "?")):

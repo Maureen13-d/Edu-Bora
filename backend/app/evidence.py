@@ -22,6 +22,7 @@ from .db import get_conn, now
 
 EVIDENCE_PATH = config.REPO_ROOT / "evidence" / "evidence_cards.json"
 COUNTRIES_PATH = config.REPO_ROOT / "data-science" / "outputs" / "countries.json"
+SUMMARY_PATH = config.REPO_ROOT / "data-science" / "outputs" / "funder_summary.json"
 PROMPT_VERSION = "funder-brief-v1"
 ASK_MIN_SCORE = 2.0          # below this, the library has nothing relevant: say so instead of guessing
 MAX_QUESTION = 300
@@ -288,3 +289,37 @@ def ask(question: str) -> dict:
                         "source": f"{provider.name}:{provider.model}", "scores": {c["id"]: s for c, s in hits}}
     return {"answer": None, "message": "Most relevant evidence from our library:", "cards": cards, "source": "search",
             "scores": {c["id"]: s for c, s in hits}}
+
+
+INSIGHT_SYSTEM = """You rephrase a finished data check for an education funder.
+Rules: use only the sentences provided. Do not add a number, a country, or a claim that is not already there.
+Keep the point that the map still uses the straight line and that the forest does not relabel a country.
+Reply with ONE JSON object: {"sentences": ["string", "string", "string"]}."""
+
+
+def explain_check() -> dict:
+    """Plain sentences from the held-out check. A model may rephrase them, but not add a number."""
+    if not SUMMARY_PATH.exists():
+        return {"source": "check", "sentences": ["The forecast check has not been run."]}
+    check = json.loads(SUMMARY_PATH.read_text(encoding="utf-8")).get("forecast_check") or {}
+    sentences = [str(s) for s in check.get("sentences") or []]
+    base = {"source": "check", "sentences": sentences or ["The forecast check has not been run."]}
+    try:
+        provider = get_provider()
+    except ProviderError:
+        provider = MockProvider()
+    if isinstance(provider, MockProvider):
+        return base
+    allowed = set(re.findall(r"\d+(?:\.\d+)?", " ".join(sentences)))
+    try:
+        cand = provider.generate(INSIGHT_SYSTEM, "SENTENCES:\n" + "\n".join(sentences))
+    except ProviderError:
+        return base
+    fresh = cand.get("sentences") if isinstance(cand, dict) else None
+    if not isinstance(fresh, list) or not fresh:
+        return base
+    fresh = [str(s).strip() for s in fresh[:6] if str(s).strip()]
+    used = set(re.findall(r"\d+(?:\.\d+)?", " ".join(fresh)))
+    if not fresh or not used <= allowed:
+        return base
+    return {"source": f"{provider.name}:{getattr(provider, 'model', '')}", "sentences": fresh}

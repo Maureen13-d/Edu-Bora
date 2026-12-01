@@ -177,6 +177,42 @@
     "TZA",
     "ZAF"
   ],
+  "forecast_check": {
+    "ok": true,
+    "countries": 101,
+    "mae_line": 2.68,
+    "mae_forest": 1.85,
+    "winner": "random forest",
+    "declined": 22,
+    "accuracy_forest": 0.78,
+    "accuracy_majority": 0.78,
+    "right_forest": 79,
+    "right_majority": 79,
+    "forest_beats_majority": false,
+    "girls_behind_by_5": 7,
+    "features": [
+      "prev_sec",
+      "prev_gap",
+      "prev_year",
+      "delta",
+      "has_delta",
+      "n_obs",
+      "span",
+      "lays",
+      "has_lays",
+      "girls_share",
+      "has_oos"
+    ],
+    "rules": "Latest year held out. Training uses only earlier years. Placeholder rates at or below 0.5 are dropped. A fall is more than 0.5 points. The map pace is unchanged.",
+    "sentences": [
+      "We hid the latest secondary enrolment year for 101 countries and asked two methods to guess it.",
+      "A straight line through the earlier years missed by 2.68 points on average. A random forest missed by 1.85 points. It used those earlier years, and, where an earlier figure exists, learning-adjusted years and the out-of-school sex split from the other files.",
+      "The closer guess is the random forest. The pace on the map stays the straight line. The check does not relabel any country.",
+      "Enrolment fell in the hidden year in 22 of 101 countries. The forest got 79 of 101 right. Guessing the more common answer got 79 of 101 right.",
+      "Girls' secondary enrolment was at least 5 points below boys' in 7 of 101 countries. That split is already in the enrolment file. It does not change the pace colours.",
+      "The forest does not beat that simple guess, so it is not used to label a country."
+    ]
+  },
   "counts": {
     "countries_listed": 209,
     "complete": 79

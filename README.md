@@ -16,7 +16,7 @@ A funder has the opposite problem. The public files are country totals. They can
 
 ## The solution
 
-**1. The map (public, no sign-in).** Open [the funder view](https://edu-bora.fly.dev/#funders). Pick a country. The brief keeps the year on every number, shows whether secondary enrolment is on pace for 2030, and recommends a package: teach at the right level, and do not buy devices alone. Each recommendation comes from an evidence card. A summary can be written from those cards. If a number is not in that country's data, the check drops it.
+**1. The map (public, no sign-in).** Open [the funder view](https://edu-bora.fly.dev/#funders). The first view is a globe you can drag. Amber is too slow for 2030. Red is going backwards. Pick a country. The brief keeps the year on every number, shows whether secondary enrolment is on pace for 2030, and recommends a package: teach at the right level, and do not buy devices alone. Each recommendation comes from an evidence card. A summary can be written from those cards. If a number is not in that country's data, the check drops it.
 
 Kenya's brief is here: [https://edu-bora.fly.dev/#brief/KEN](https://edu-bora.fly.dev/#brief/KEN). Kenya is not scored. The 2009 count and the 2020 learning figure stay on the page as separate facts.
 
@@ -38,6 +38,7 @@ These figures are recomputed from the four hackathon files. The method notes are
 - **29** of those 79 lose learners after primary and have learning-adjusted years under 7.
 - **85 of 101** enrolment trends are too slow or going backwards for 2030 (70 too slow, 15 backwards). **16** are on pace. Pace is secondary enrolment, not completion.
 - The priority of the worst-off countries clusters across land borders (Moran's I **0.90**).
+- A random forest was checked by hiding each country's latest secondary enrolment year. It missed that year by **1.85** points on average. The straight line missed by **2.68**. The forest was no better than a simple guess at saying whether enrolment fell, so the globe still uses the straight line.
 - Kenya stays unscored. Out of school in **2009: 1,923,965** children, **56.4%** of them girls. Learning-adjusted years in **2020: 8.47**. The years are not mixed.
 
 The classroom covers **26** sub-strands and **121** outcomes. Grade 7 follows the full KICD text. Grades 8 and 9 still need a line-by-line check against the PDF.
