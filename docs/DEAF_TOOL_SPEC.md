@@ -2,6 +2,8 @@
 
 **Status: built** (2026-11-30) in `backend/app/ai/signready.py`, endpoints in `backend/app/main.py`, screens in `backend/static/app.js`, tests in `tests/test_signready.py`.
 
+A classroom signer is also built (`backend/static/asl.js`). It plays six How2Sign pose clips: Hi, How are you, Are you ready, Thank you, See you in the next step, Take care. The packets are in `backend/static/signing/asl/packets/`. Each clip keeps its own sentence on screen. The label says ASL research, not Kenyan Sign Language, not a reviewed classroom message. The science glossary stays blank. The hands are not attached to photosynthesis or any other science word. License: Duarte et al., How2Sign, CVPR 2021, CC BY-NC 4.0.
+
 ## Goal
 Many deaf learners read English or Kiswahili as a second language; their first language is sign. The tool turns an existing lesson into a **sign-ready version** (plain language, picture cues, a list of science words that may need a sign) for Deaf educators to work with. It never invents signs and never claims a learning gain (evidence card D06 is expert guidance).
 

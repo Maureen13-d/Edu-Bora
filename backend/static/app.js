@@ -39,6 +39,7 @@ const TEACHER_NAV = [["home", "Class"], ["insights", "Insights"], ["library", "R
 let routeToken = 0;  // increases on every navigation; slow pages check it before drawing
 function go(route, arg) {
   routeToken++;
+  stopAslPlayer();
   studyTimer.stop();
   clearCharts();
   window.scrollTo(0, 0);
@@ -392,6 +393,7 @@ async function viewLesson({ id, level, interest }) {
       ${(c.sections || []).length ? `<div class="learn-map"><div class="small" style="font-weight:800">In this lesson you will learn:</div>
         <ol>${c.sections.map(s => `<li>${esc(s.heading)}</li>`).join("")}</ol></div>` : ""}
     </div>
+    ${aslCardHtml()}
     ${stepsHtml(c.sections || [])}
     ${(TOPIC_FIGURES[id] || []).length ? `<h2 class="sec-h">🔎 Look closer <span class="muted small">tap the drawings</span></h2>
       ${TOPIC_FIGURES[id].map((k, i) => `<div class="card">${figureHtml(k, i)}</div>`).join("")}` : ""}
@@ -407,6 +409,7 @@ async function viewLesson({ id, level, interest }) {
       <button class="btn sun" id="submit">Check my answers</button></div>
     <div id="result"></div>`;
   studyTimer.start(id, r.id, document.getElementById("timer"));
+  mountAslPlayer();
   const srBtn = document.getElementById("sr-open");
   if (srBtn) srBtn.onclick = () => go("signready", { id: L.sign_ready_id, lesson: { id, level: L.level, interest: L.interest } });
   $app.querySelectorAll("[data-int]").forEach(b => b.onclick = () => go("lesson", { id, level: L.level, interest: b.dataset.int }));
@@ -762,6 +765,7 @@ function signReadyHtml(c, teacher) {
       ${(s.sentences || []).map(t => `<div class="sr-line"><span class="sr-emo" aria-hidden="true">${esc(t.emoji)}</span><div><div class="sr-text">${esc(t.text)}</div>
         ${teacher && t.draw ? `<div class="sr-draw">✏️ Draw: ${esc(t.draw)}</div>` : ""}</div></div>`).join("")}</div>`).join("")}
     <div class="card"><h3>📘 Science words</h3>${teacher ? `<p class="small muted">${esc(c.sign_status)}</p>` : `<p class="small">Ask your teacher to show you the sign for each word.</p>`}
+      <p class="small">The signer on this page does not sign these words. A Deaf educator agrees any sign. Until then the sign column stays blank.</p>
       <div class="sr-terms">${(c.terms || []).map(t => `<div class="sr-term"><span class="sr-emo">${esc(t.emoji)}</span><div><b>${esc(t.term)}</b>
         <div class="small">${t.meaning ? esc(t.meaning) : (teacher ? `<span class="muted">Add a meaning in class</span>` : "")}</div>
         <span class="sr-flag">🖐️ Sign: check with a Deaf educator</span></div></div>`).join("")}</div></div>`;
@@ -789,8 +793,10 @@ function viewSignReadyReview(r) {
       <div class="notice">${esc(c.limits)}</div>
       <p class="small muted">Check every sentence still says what the full lesson says. Sign-ready versions are approved or rejected, not edited: to change one, edit the full lesson and make a new version.</p>
     </div>
+    ${aslCardHtml()}
     ${signReadyHtml(c, true)}
     ${glossaryHtml(c)}`;
+  mountAslPlayer();
   const review = async (action) => { try { await api(`/api/teacher/resources/${id}/review`, { method: "POST", body: { action } }); toast(action === "approve" ? "Approved: learners now see a “Simple words + pictures” button" : "Rejected"); go("resource", id); } catch (e) { toast(e.message); } };
   document.getElementById("approve").onclick = () => review("approve");
   document.getElementById("reject").onclick = () => review("reject");
@@ -808,9 +814,11 @@ async function viewStudentSignReady({ id, lesson }) {
     <div class="row spread"><button class="btn secondary" id="back">← Full lesson and quiz</button><span class="timer" id="timer">⏱ 0:00 on this lesson</span></div>
     <div class="card" style="margin-top:12px"><span class="pill EE">Teacher-approved</span>
       <h1 style="margin-top:8px">🖐️ ${esc(c.title)}</h1><p class="small">Short sentences with pictures. When you are ready, go back for the quiz.</p></div>
+    ${aslCardHtml()}
     ${signReadyHtml(c, false)}
     <button class="btn sun" id="back2">I'm ready for the quiz 🎯</button>`;
   studyTimer.start(R.sub_strand_id, R.lesson_id, document.getElementById("timer"));
+  mountAslPlayer();
   const back = () => go("lesson", lesson || { id: R.sub_strand_id });
   document.getElementById("back").onclick = back;
   document.getElementById("back2").onclick = back;

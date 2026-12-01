@@ -1,0 +1,16 @@
+{
+  "label": "ASL research: a How2Sign sentence. Not Kenyan Sign Language. Not a reviewed classroom message.",
+  "citation": "Duarte et al. How2Sign: A Large-scale Multimodal Dataset for Continuous American Sign Language. CVPR 2021. Motion: How2Sign-MV3D. CC BY-NC 4.0.",
+  "license": "CC BY-NC 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "source_url": "https://how2sign.github.io/",
+  "note": "The words under the figure are the words in the research clip. The hands are that clip. They are not the Kenyan Sign Language for the science words in the lesson.",
+  "clips": [
+    {"id": "FzQPg4aqNYc_0-1", "sentence": "Hi!"},
+    {"id": "1xKU91ggLeI_2-5", "sentence": "How are you?"},
+    {"id": "cQBrXCcfDyc_22-5", "sentence": "Are you ready?"},
+    {"id": "-0N0jbyBW6g_11-5", "sentence": "Thank you."},
+    {"id": "Cu1rDgWOZ9w_15-8", "sentence": "See you in the next step."},
+    {"id": "5dodEz2r56M_16-8", "sentence": "Take care."}
+  ]
+}

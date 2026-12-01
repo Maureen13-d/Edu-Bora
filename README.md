@@ -26,6 +26,8 @@ Sensitive topics stay with the teacher. They are not rewritten around a learner'
 
 **3. Deaf learners.** The four files do not count deaf children, so every country brief carries the same caution. In the classroom, a teacher can make a sign-ready version of an approved lesson: shorter sentences, a picture cue, and a glossary. The sign column is left blank. There is no Kenyan Sign Language dictionary here, and the tool does not claim a learning gain. Students see "Simple words + pictures" only after the teacher approves it.
 
+A lesson also shows a signer for a few classroom sentences: Hi, How are you, Are you ready, Thank you, See you in the next step, Take care. The motion is How2Sign, a published American Sign Language research set (CC BY-NC 4.0). The figure is drawn from that clip's own joints. The words under the figure are the words in the clip. The hands are that clip. They are not Kenyan Sign Language, and they are not the sign for the science words.
+
 **4. A look at a Kenyan school roof.** The four files have no school and no coordinates. This copy of the code adds a second list, labeled as a new source, on the Kenya brief only. It is OpenStreetMap, exported by the Humanitarian OpenStreetMap Team on 2 November 2026 (Open Database License): **7,141 named schools**. Type a name, such as Limuru Town Primary School. A satellite photo (Esri World Imagery) is centred on that mapped point. When the photo is sharp, a large bright roof can be seen. A missing sheet, rust, or a sag needs a closer picture. The photo does not show a child, and it does not change Kenya's score. Try it on the [Kenya brief](https://edu-bora.fly.dev/#brief/KEN).
 
 ## What the files support

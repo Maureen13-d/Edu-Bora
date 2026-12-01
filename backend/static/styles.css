@@ -217,6 +217,8 @@ button.choice { width: 100%; font: 700 15px var(--font-body); text-align: left; 
 .sr-terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
 .sr-term { display: flex; gap: 10px; padding: 12px; border-radius: 14px; background: var(--sky, #f4f2ff); }
 .sr-term b { font-size: 18px; }
+.asl-canvas { width: 100%; max-width: 520px; height: 360px; border-radius: 16px; display: block; margin-top: 12px; background: #f7f3ee; }
+.asl-caption { font-size: 22px; font-weight: 800; margin: 10px 0 4px; }
 .sr-flag { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 800; color: #3b2a7a;
   background: #ffe9a8; border-radius: 999px; padding: 2px 8px; }
 .glossary { background: #fff; border-radius: 16px; padding: 16px; margin-top: 16px; }
