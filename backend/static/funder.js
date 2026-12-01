@@ -229,6 +229,17 @@ async function viewBrief(code) {
       <div id="ai-out"></div></div>
     <div class="card"><h2 style="margin-top:0">Pace to 2030</h2><p>${esc(paceText)}</p>${pace && pace.series.length > 1 ? `<canvas id="bpace" height="110"></canvas>` : ""}
       <p class="muted small">Measures secondary net enrolment, not completion: the datasets do not include completion rates.</p></div>
+    ${code === "KEN" ? `<div class="card" id="schools">
+      <h2 style="margin-top:0">Schools on the map</h2>
+      <p>A second list, kept beside this brief. It is OpenStreetMap, not one of the four files, and it is not the Ministry register. <b id="school-count">…</b> schools have a name and a point. Many schools are missing. A point is a place someone mapped, not an inspection.</p>
+      <p class="notice small">The picture can show a roof when it is sharp enough. It cannot show a missing sheet, and it cannot show learning. Kenya's score on this page does not use these points.</p>
+      <label for="school-q">School name</label>
+      <input id="school-q" placeholder="Type at least 3 letters" autocomplete="off">
+      <p class="muted small" id="school-match"></p>
+      <div id="school-hits"></div>
+      <div id="school-photo"></div>
+      <p class="muted small">Source: <a href="https://data.humdata.org/dataset/hotosm_ken_education_facilities" target="_blank" rel="noopener">Humanitarian OpenStreetMap Team, Kenya education facilities</a>, snapshot 2 November 2026. © OpenStreetMap contributors, <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>. Picture: Esri World Imagery.</p>
+    </div>` : ""}
     <div class="card"><h2 style="margin-top:0">Recommended package</h2>
       ${c.type ? "" : `<p class="notice small">General package: not tailored to ${esc(c.name)} because its data is missing or too old. Check local data before choosing.</p>`}
       <h3>1 · Learning</h3>${pk.learning.map(cardHtml).join("")}
@@ -251,6 +262,63 @@ async function viewBrief(code) {
       options: { animation: false, scales: { x: { type: "linear", min: 2000, max: 2030, ticks: { stepSize: 5, callback: v => String(v) } }, y: { min: 0, max: 100 } } },
     }));
   }
+  if (code === "KEN") mountKenyaSchools(token);
+}
+
+let KENYA_SCHOOLS = null;
+function mountKenyaSchools(token) {
+  const q = document.getElementById("school-q");
+  const hits = document.getElementById("school-hits");
+  const photo = document.getElementById("school-photo");
+  if (!q || !hits) return;
+  const ready = KENYA_SCHOOLS ? Promise.resolve(KENYA_SCHOOLS) : fetch("/static/data/kenya_schools.json").then(r => {
+    if (!r.ok) throw new Error("School list did not load");
+    return r.json();
+  });
+  ready.then(data => {
+    if (token !== routeToken) return;
+    KENYA_SCHOOLS = data;
+    const count = document.getElementById("school-count");
+    if (count) count.textContent = Number(data.named_schools).toLocaleString();
+    q.oninput = () => {
+      const needle = q.value.trim().toLowerCase();
+      photo.innerHTML = "";
+      if (needle.length < 3) {
+        hits.innerHTML = "";
+        document.getElementById("school-match").textContent = "";
+        return;
+      }
+      const list = data.schools.filter(s => s[0].toLowerCase().includes(needle));
+      document.getElementById("school-match").textContent = list.length
+        ? `${list.length.toLocaleString()} mapped name${list.length === 1 ? "" : "s"} match. Showing ${Math.min(12, list.length)}.`
+        : "No mapped school with that name.";
+      hits.innerHTML = list.slice(0, 12).map((s, i) =>
+        `<button type="button" class="choice" data-i="${i}">${esc(s[0])}<span class="muted"> · ${esc(s[3])}${s[4] ? ", " + esc(s[4]) : ""}</span></button>`
+      ).join("");
+      hits.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => showSchoolPhoto(list[Number(btn.dataset.i)], data);
+      });
+    };
+  }).catch(() => {
+    if (hits) hits.innerHTML = `<p class="muted small">The school list did not load.</p>`;
+  });
+}
+
+function showSchoolPhoto(s, data) {
+  const photo = document.getElementById("school-photo");
+  if (!photo) return;
+  const [name, lat, lon, county, sub] = s;
+  const d = 0.0012;
+  const bbox = [lon - d, lat - d, lon + d, lat + d].map(n => n.toFixed(5)).join(",");
+  const img = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox="
+    + bbox + "&bboxSR=4326&imageSR=4326&size=640,420&format=jpg&f=image";
+  const osm = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=18/${lat}/${lon}`;
+  photo.innerHTML = `
+    <h3 style="margin-top:14px">${esc(name)}</h3>
+    <p class="muted small">${esc(county)}${sub ? ", " + esc(sub) : ""} · ${Number(lat).toFixed(5)}, ${Number(lon).toFixed(5)}</p>
+    <img alt="Satellite photo centred on the mapped point for ${esc(name)}" src="${img}" width="640" height="420">
+    <p class="small">When this photo is sharp, a large bright roof can be seen. A missing sheet, rust, or a sagging classroom needs a closer picture than this. The photo does not show a child, and it does not change Kenya's score.</p>
+    <p class="muted small">Picture: ${esc(data.imagery_credit)}. Point: OpenStreetMap contributors, ODbL, snapshot ${esc(data.snapshot)}. <a href="${osm}" target="_blank" rel="noopener">Open the point on OpenStreetMap</a>.</p>`;
 }
 
 function tile(label, v, unit, year) {

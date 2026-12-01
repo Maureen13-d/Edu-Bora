@@ -10,6 +10,7 @@ A public page (no sign-in) that helps a funder or programme officer decide **whi
   3. The worst-off countries sit next to each other.
 - **Priority ranking** with rank ranges and a "Robust" badge.
 - **Country brief:** headline, indicators with years, priority and robustness, pace chart against the path needed to reach 100% by 2030, a recommended package (learning, access, avoid) built from evidence cards, a deaf-learners section, and caveats. Printable.
+- **Kenya schools (separate source):** the Kenya brief can look up a named school from an OpenStreetMap extract and show a satellite photo centred on that point. The list is not one of the four files and is not used in the score. See below.
 - **Pipeline:** `data-science/src/funder_models.py` writes `outputs/countries.json` and `outputs/funder_summary.json`, then copies them and `evidence/evidence_cards.json` into `backend/static/data/`.
 - **Map data:** `data-science/src/map/build_map_data.js` (Natural Earth 1:110m via world-atlas, public domain) adds ISO3 codes to the country shapes and builds the land-border list.
 
@@ -42,6 +43,12 @@ Every figure below is recomputed by `python data-science/src/pipeline.py && pyth
 - No population or spending data, so the tool says where to look first, not how many children or dollars are involved.
 - Deaf learners are absent from all four datasets.
 - Two evidence cards (D04 deaf teachers, D06 visual lessons) are marked "source to verify".
+- Kenya school points are a second list (OpenStreetMap via the Humanitarian OpenStreetMap Team, snapshot 2 November 2026, ODbL). They are not a Ministry register, many schools are missing, and a photo of a roof is not a survey of the building and not a learning result. The points are not used in priority, pace, or problem type.
+
+## Kenya school points (built, Kenya brief only)
+`backend/static/data/kenya_schools.json` holds 7,141 named schools (`amenity=school` with a name and a point inside Kenya) from the HOT export of OpenStreetMap education facilities, [HDX `hotosm_ken_education_facilities`](https://data.humdata.org/dataset/hotosm_ken_education_facilities), snapshot 2026-11-02. The extract had 15,111 education features; unnamed points and kindergartens, colleges, and universities were left out. Fields are name, latitude, longitude, county, and sub-county, as mapped, not as an official register.
+
+The photo is an Esri World Imagery export about 250 metres across, centred on the mapped point. Credit the picture to Esri, Maxar, Earthstar Geographics, and the GIS User Community, and the points to OpenStreetMap contributors under the Open Database License. A sharp frame can show a large bright roof. It cannot show a missing sheet, rust, or a sag. It does not show a child.
 
 ## AI layer (built: `backend/app/evidence.py`)
 - **Retrieval:** BM25 over card title and finding (no embedding model needed for ~20 cards), filtered by the country's problem type. The top 8 recommendations are sent, plus **all** caution cards (what not to fund always appears), and deaf cards stay in their own section.

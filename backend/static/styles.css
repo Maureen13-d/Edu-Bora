@@ -80,6 +80,8 @@ textarea.code { min-height: 320px; }
 .section-body { white-space: pre-wrap; }
 canvas { max-height: 320px; }
 .limits li { color: var(--muted); font-size: 13px; }
+button.choice { width: 100%; font: 700 15px var(--font-body); text-align: left; }
+#school-photo img { width: 100%; max-width: 640px; height: auto; border-radius: 16px; margin-top: 8px; background: #efeef4; display: block; }
 .avatar { flex: none; display: block; }
 
 /* chips and choices */
